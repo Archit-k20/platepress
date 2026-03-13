@@ -5422,3 +5422,2715 @@ export const SIGNATURE_PRESETS: SignaturePreset[] = [
         "sheet": "S011",
         "outerPair": [
           58,
+          11
+        ],
+        "innerPair": [
+          12,
+          57
+        ]
+      },
+      {
+        "sheet": "S012",
+        "outerPair": [
+          57,
+          12
+        ],
+        "innerPair": [
+          13,
+          56
+        ]
+      },
+      {
+        "sheet": "S013",
+        "outerPair": [
+          56,
+          13
+        ],
+        "innerPair": [
+          14,
+          55
+        ]
+      },
+      {
+        "sheet": "S014",
+        "outerPair": [
+          55,
+          14
+        ],
+        "innerPair": [
+          15,
+          54
+        ]
+      },
+      {
+        "sheet": "S015",
+        "outerPair": [
+          54,
+          15
+        ],
+        "innerPair": [
+          16,
+          53
+        ]
+      },
+      {
+        "sheet": "S016",
+        "outerPair": [
+          53,
+          16
+        ],
+        "innerPair": [
+          17,
+          52
+        ]
+      },
+      {
+        "sheet": "S017",
+        "outerPair": [
+          52,
+          17
+        ],
+        "innerPair": [
+          18,
+          51
+        ]
+      }
+    ]
+  },
+  {
+    "name": "68pp-nested-3",
+    "pages": 68,
+    "sheetCount": 17,
+    "workStyle": "sheetwise",
+    "nesting": "foot-to-foot",
+    "allowBlanks": false,
+    "trimMicrons": {
+      "width": 149360,
+      "height": 211020
+    },
+    "panels": [
+      {
+        "sheet": "S001",
+        "outerPair": [
+          68,
+          1
+        ],
+        "innerPair": [
+          2,
+          67
+        ]
+      },
+      {
+        "sheet": "S002",
+        "outerPair": [
+          67,
+          2
+        ],
+        "innerPair": [
+          3,
+          66
+        ]
+      },
+      {
+        "sheet": "S003",
+        "outerPair": [
+          66,
+          3
+        ],
+        "innerPair": [
+          4,
+          65
+        ]
+      },
+      {
+        "sheet": "S004",
+        "outerPair": [
+          65,
+          4
+        ],
+        "innerPair": [
+          5,
+          64
+        ]
+      },
+      {
+        "sheet": "S005",
+        "outerPair": [
+          64,
+          5
+        ],
+        "innerPair": [
+          6,
+          63
+        ]
+      },
+      {
+        "sheet": "S006",
+        "outerPair": [
+          63,
+          6
+        ],
+        "innerPair": [
+          7,
+          62
+        ]
+      },
+      {
+        "sheet": "S007",
+        "outerPair": [
+          62,
+          7
+        ],
+        "innerPair": [
+          8,
+          61
+        ]
+      },
+      {
+        "sheet": "S008",
+        "outerPair": [
+          61,
+          8
+        ],
+        "innerPair": [
+          9,
+          60
+        ]
+      },
+      {
+        "sheet": "S009",
+        "outerPair": [
+          60,
+          9
+        ],
+        "innerPair": [
+          10,
+          59
+        ]
+      },
+      {
+        "sheet": "S010",
+        "outerPair": [
+          59,
+          10
+        ],
+        "innerPair": [
+          11,
+          58
+        ]
+      },
+      {
+        "sheet": "S011",
+        "outerPair": [
+          58,
+          11
+        ],
+        "innerPair": [
+          12,
+          57
+        ]
+      },
+      {
+        "sheet": "S012",
+        "outerPair": [
+          57,
+          12
+        ],
+        "innerPair": [
+          13,
+          56
+        ]
+      },
+      {
+        "sheet": "S013",
+        "outerPair": [
+          56,
+          13
+        ],
+        "innerPair": [
+          14,
+          55
+        ]
+      },
+      {
+        "sheet": "S014",
+        "outerPair": [
+          55,
+          14
+        ],
+        "innerPair": [
+          15,
+          54
+        ]
+      },
+      {
+        "sheet": "S015",
+        "outerPair": [
+          54,
+          15
+        ],
+        "innerPair": [
+          16,
+          53
+        ]
+      },
+      {
+        "sheet": "S016",
+        "outerPair": [
+          53,
+          16
+        ],
+        "innerPair": [
+          17,
+          52
+        ]
+      },
+      {
+        "sheet": "S017",
+        "outerPair": [
+          52,
+          17
+        ],
+        "innerPair": [
+          18,
+          51
+        ]
+      }
+    ]
+  },
+  {
+    "name": "72pp-nested-1",
+    "pages": 72,
+    "sheetCount": 18,
+    "workStyle": "sheetwise",
+    "nesting": "outside-in",
+    "allowBlanks": false,
+    "trimMicrons": {
+      "width": 149440,
+      "height": 211080
+    },
+    "panels": [
+      {
+        "sheet": "S001",
+        "outerPair": [
+          72,
+          1
+        ],
+        "innerPair": [
+          2,
+          71
+        ]
+      },
+      {
+        "sheet": "S002",
+        "outerPair": [
+          71,
+          2
+        ],
+        "innerPair": [
+          3,
+          70
+        ]
+      },
+      {
+        "sheet": "S003",
+        "outerPair": [
+          70,
+          3
+        ],
+        "innerPair": [
+          4,
+          69
+        ]
+      },
+      {
+        "sheet": "S004",
+        "outerPair": [
+          69,
+          4
+        ],
+        "innerPair": [
+          5,
+          68
+        ]
+      },
+      {
+        "sheet": "S005",
+        "outerPair": [
+          68,
+          5
+        ],
+        "innerPair": [
+          6,
+          67
+        ]
+      },
+      {
+        "sheet": "S006",
+        "outerPair": [
+          67,
+          6
+        ],
+        "innerPair": [
+          7,
+          66
+        ]
+      },
+      {
+        "sheet": "S007",
+        "outerPair": [
+          66,
+          7
+        ],
+        "innerPair": [
+          8,
+          65
+        ]
+      },
+      {
+        "sheet": "S008",
+        "outerPair": [
+          65,
+          8
+        ],
+        "innerPair": [
+          9,
+          64
+        ]
+      },
+      {
+        "sheet": "S009",
+        "outerPair": [
+          64,
+          9
+        ],
+        "innerPair": [
+          10,
+          63
+        ]
+      },
+      {
+        "sheet": "S010",
+        "outerPair": [
+          63,
+          10
+        ],
+        "innerPair": [
+          11,
+          62
+        ]
+      },
+      {
+        "sheet": "S011",
+        "outerPair": [
+          62,
+          11
+        ],
+        "innerPair": [
+          12,
+          61
+        ]
+      },
+      {
+        "sheet": "S012",
+        "outerPair": [
+          61,
+          12
+        ],
+        "innerPair": [
+          13,
+          60
+        ]
+      },
+      {
+        "sheet": "S013",
+        "outerPair": [
+          60,
+          13
+        ],
+        "innerPair": [
+          14,
+          59
+        ]
+      },
+      {
+        "sheet": "S014",
+        "outerPair": [
+          59,
+          14
+        ],
+        "innerPair": [
+          15,
+          58
+        ]
+      },
+      {
+        "sheet": "S015",
+        "outerPair": [
+          58,
+          15
+        ],
+        "innerPair": [
+          16,
+          57
+        ]
+      },
+      {
+        "sheet": "S016",
+        "outerPair": [
+          57,
+          16
+        ],
+        "innerPair": [
+          17,
+          56
+        ]
+      },
+      {
+        "sheet": "S017",
+        "outerPair": [
+          56,
+          17
+        ],
+        "innerPair": [
+          18,
+          55
+        ]
+      },
+      {
+        "sheet": "S018",
+        "outerPair": [
+          55,
+          18
+        ],
+        "innerPair": [
+          19,
+          54
+        ]
+      }
+    ]
+  },
+  {
+    "name": "72pp-nested-2",
+    "pages": 72,
+    "sheetCount": 18,
+    "workStyle": "sheetwise",
+    "nesting": "foot-to-foot",
+    "allowBlanks": true,
+    "trimMicrons": {
+      "width": 149440,
+      "height": 211080
+    },
+    "panels": [
+      {
+        "sheet": "S001",
+        "outerPair": [
+          72,
+          1
+        ],
+        "innerPair": [
+          2,
+          71
+        ]
+      },
+      {
+        "sheet": "S002",
+        "outerPair": [
+          71,
+          2
+        ],
+        "innerPair": [
+          3,
+          70
+        ]
+      },
+      {
+        "sheet": "S003",
+        "outerPair": [
+          70,
+          3
+        ],
+        "innerPair": [
+          4,
+          69
+        ]
+      },
+      {
+        "sheet": "S004",
+        "outerPair": [
+          69,
+          4
+        ],
+        "innerPair": [
+          5,
+          68
+        ]
+      },
+      {
+        "sheet": "S005",
+        "outerPair": [
+          68,
+          5
+        ],
+        "innerPair": [
+          6,
+          67
+        ]
+      },
+      {
+        "sheet": "S006",
+        "outerPair": [
+          67,
+          6
+        ],
+        "innerPair": [
+          7,
+          66
+        ]
+      },
+      {
+        "sheet": "S007",
+        "outerPair": [
+          66,
+          7
+        ],
+        "innerPair": [
+          8,
+          65
+        ]
+      },
+      {
+        "sheet": "S008",
+        "outerPair": [
+          65,
+          8
+        ],
+        "innerPair": [
+          9,
+          64
+        ]
+      },
+      {
+        "sheet": "S009",
+        "outerPair": [
+          64,
+          9
+        ],
+        "innerPair": [
+          10,
+          63
+        ]
+      },
+      {
+        "sheet": "S010",
+        "outerPair": [
+          63,
+          10
+        ],
+        "innerPair": [
+          11,
+          62
+        ]
+      },
+      {
+        "sheet": "S011",
+        "outerPair": [
+          62,
+          11
+        ],
+        "innerPair": [
+          12,
+          61
+        ]
+      },
+      {
+        "sheet": "S012",
+        "outerPair": [
+          61,
+          12
+        ],
+        "innerPair": [
+          13,
+          60
+        ]
+      },
+      {
+        "sheet": "S013",
+        "outerPair": [
+          60,
+          13
+        ],
+        "innerPair": [
+          14,
+          59
+        ]
+      },
+      {
+        "sheet": "S014",
+        "outerPair": [
+          59,
+          14
+        ],
+        "innerPair": [
+          15,
+          58
+        ]
+      },
+      {
+        "sheet": "S015",
+        "outerPair": [
+          58,
+          15
+        ],
+        "innerPair": [
+          16,
+          57
+        ]
+      },
+      {
+        "sheet": "S016",
+        "outerPair": [
+          57,
+          16
+        ],
+        "innerPair": [
+          17,
+          56
+        ]
+      },
+      {
+        "sheet": "S017",
+        "outerPair": [
+          56,
+          17
+        ],
+        "innerPair": [
+          18,
+          55
+        ]
+      },
+      {
+        "sheet": "S018",
+        "outerPair": [
+          55,
+          18
+        ],
+        "innerPair": [
+          19,
+          54
+        ]
+      }
+    ]
+  },
+  {
+    "name": "72pp-nested-3",
+    "pages": 72,
+    "sheetCount": 18,
+    "workStyle": "work-and-tumble",
+    "nesting": "outside-in",
+    "allowBlanks": true,
+    "trimMicrons": {
+      "width": 149440,
+      "height": 211080
+    },
+    "panels": [
+      {
+        "sheet": "S001",
+        "outerPair": [
+          72,
+          1
+        ],
+        "innerPair": [
+          2,
+          71
+        ]
+      },
+      {
+        "sheet": "S002",
+        "outerPair": [
+          71,
+          2
+        ],
+        "innerPair": [
+          3,
+          70
+        ]
+      },
+      {
+        "sheet": "S003",
+        "outerPair": [
+          70,
+          3
+        ],
+        "innerPair": [
+          4,
+          69
+        ]
+      },
+      {
+        "sheet": "S004",
+        "outerPair": [
+          69,
+          4
+        ],
+        "innerPair": [
+          5,
+          68
+        ]
+      },
+      {
+        "sheet": "S005",
+        "outerPair": [
+          68,
+          5
+        ],
+        "innerPair": [
+          6,
+          67
+        ]
+      },
+      {
+        "sheet": "S006",
+        "outerPair": [
+          67,
+          6
+        ],
+        "innerPair": [
+          7,
+          66
+        ]
+      },
+      {
+        "sheet": "S007",
+        "outerPair": [
+          66,
+          7
+        ],
+        "innerPair": [
+          8,
+          65
+        ]
+      },
+      {
+        "sheet": "S008",
+        "outerPair": [
+          65,
+          8
+        ],
+        "innerPair": [
+          9,
+          64
+        ]
+      },
+      {
+        "sheet": "S009",
+        "outerPair": [
+          64,
+          9
+        ],
+        "innerPair": [
+          10,
+          63
+        ]
+      },
+      {
+        "sheet": "S010",
+        "outerPair": [
+          63,
+          10
+        ],
+        "innerPair": [
+          11,
+          62
+        ]
+      },
+      {
+        "sheet": "S011",
+        "outerPair": [
+          62,
+          11
+        ],
+        "innerPair": [
+          12,
+          61
+        ]
+      },
+      {
+        "sheet": "S012",
+        "outerPair": [
+          61,
+          12
+        ],
+        "innerPair": [
+          13,
+          60
+        ]
+      },
+      {
+        "sheet": "S013",
+        "outerPair": [
+          60,
+          13
+        ],
+        "innerPair": [
+          14,
+          59
+        ]
+      },
+      {
+        "sheet": "S014",
+        "outerPair": [
+          59,
+          14
+        ],
+        "innerPair": [
+          15,
+          58
+        ]
+      },
+      {
+        "sheet": "S015",
+        "outerPair": [
+          58,
+          15
+        ],
+        "innerPair": [
+          16,
+          57
+        ]
+      },
+      {
+        "sheet": "S016",
+        "outerPair": [
+          57,
+          16
+        ],
+        "innerPair": [
+          17,
+          56
+        ]
+      },
+      {
+        "sheet": "S017",
+        "outerPair": [
+          56,
+          17
+        ],
+        "innerPair": [
+          18,
+          55
+        ]
+      },
+      {
+        "sheet": "S018",
+        "outerPair": [
+          55,
+          18
+        ],
+        "innerPair": [
+          19,
+          54
+        ]
+      }
+    ]
+  },
+  {
+    "name": "76pp-half-fold-1",
+    "pages": 76,
+    "sheetCount": 19,
+    "workStyle": "work-and-tumble",
+    "nesting": "outside-in",
+    "allowBlanks": false,
+    "trimMicrons": {
+      "width": 149520,
+      "height": 211140
+    },
+    "panels": [
+      {
+        "sheet": "S001",
+        "outerPair": [
+          76,
+          1
+        ],
+        "innerPair": [
+          2,
+          75
+        ]
+      },
+      {
+        "sheet": "S002",
+        "outerPair": [
+          75,
+          2
+        ],
+        "innerPair": [
+          3,
+          74
+        ]
+      },
+      {
+        "sheet": "S003",
+        "outerPair": [
+          74,
+          3
+        ],
+        "innerPair": [
+          4,
+          73
+        ]
+      },
+      {
+        "sheet": "S004",
+        "outerPair": [
+          73,
+          4
+        ],
+        "innerPair": [
+          5,
+          72
+        ]
+      },
+      {
+        "sheet": "S005",
+        "outerPair": [
+          72,
+          5
+        ],
+        "innerPair": [
+          6,
+          71
+        ]
+      },
+      {
+        "sheet": "S006",
+        "outerPair": [
+          71,
+          6
+        ],
+        "innerPair": [
+          7,
+          70
+        ]
+      },
+      {
+        "sheet": "S007",
+        "outerPair": [
+          70,
+          7
+        ],
+        "innerPair": [
+          8,
+          69
+        ]
+      },
+      {
+        "sheet": "S008",
+        "outerPair": [
+          69,
+          8
+        ],
+        "innerPair": [
+          9,
+          68
+        ]
+      },
+      {
+        "sheet": "S009",
+        "outerPair": [
+          68,
+          9
+        ],
+        "innerPair": [
+          10,
+          67
+        ]
+      },
+      {
+        "sheet": "S010",
+        "outerPair": [
+          67,
+          10
+        ],
+        "innerPair": [
+          11,
+          66
+        ]
+      },
+      {
+        "sheet": "S011",
+        "outerPair": [
+          66,
+          11
+        ],
+        "innerPair": [
+          12,
+          65
+        ]
+      },
+      {
+        "sheet": "S012",
+        "outerPair": [
+          65,
+          12
+        ],
+        "innerPair": [
+          13,
+          64
+        ]
+      },
+      {
+        "sheet": "S013",
+        "outerPair": [
+          64,
+          13
+        ],
+        "innerPair": [
+          14,
+          63
+        ]
+      },
+      {
+        "sheet": "S014",
+        "outerPair": [
+          63,
+          14
+        ],
+        "innerPair": [
+          15,
+          62
+        ]
+      },
+      {
+        "sheet": "S015",
+        "outerPair": [
+          62,
+          15
+        ],
+        "innerPair": [
+          16,
+          61
+        ]
+      },
+      {
+        "sheet": "S016",
+        "outerPair": [
+          61,
+          16
+        ],
+        "innerPair": [
+          17,
+          60
+        ]
+      },
+      {
+        "sheet": "S017",
+        "outerPair": [
+          60,
+          17
+        ],
+        "innerPair": [
+          18,
+          59
+        ]
+      },
+      {
+        "sheet": "S018",
+        "outerPair": [
+          59,
+          18
+        ],
+        "innerPair": [
+          19,
+          58
+        ]
+      },
+      {
+        "sheet": "S019",
+        "outerPair": [
+          58,
+          19
+        ],
+        "innerPair": [
+          20,
+          57
+        ]
+      }
+    ]
+  },
+  {
+    "name": "76pp-half-fold-2",
+    "pages": 76,
+    "sheetCount": 19,
+    "workStyle": "work-and-turn",
+    "nesting": "outside-in",
+    "allowBlanks": false,
+    "trimMicrons": {
+      "width": 149520,
+      "height": 211140
+    },
+    "panels": [
+      {
+        "sheet": "S001",
+        "outerPair": [
+          76,
+          1
+        ],
+        "innerPair": [
+          2,
+          75
+        ]
+      },
+      {
+        "sheet": "S002",
+        "outerPair": [
+          75,
+          2
+        ],
+        "innerPair": [
+          3,
+          74
+        ]
+      },
+      {
+        "sheet": "S003",
+        "outerPair": [
+          74,
+          3
+        ],
+        "innerPair": [
+          4,
+          73
+        ]
+      },
+      {
+        "sheet": "S004",
+        "outerPair": [
+          73,
+          4
+        ],
+        "innerPair": [
+          5,
+          72
+        ]
+      },
+      {
+        "sheet": "S005",
+        "outerPair": [
+          72,
+          5
+        ],
+        "innerPair": [
+          6,
+          71
+        ]
+      },
+      {
+        "sheet": "S006",
+        "outerPair": [
+          71,
+          6
+        ],
+        "innerPair": [
+          7,
+          70
+        ]
+      },
+      {
+        "sheet": "S007",
+        "outerPair": [
+          70,
+          7
+        ],
+        "innerPair": [
+          8,
+          69
+        ]
+      },
+      {
+        "sheet": "S008",
+        "outerPair": [
+          69,
+          8
+        ],
+        "innerPair": [
+          9,
+          68
+        ]
+      },
+      {
+        "sheet": "S009",
+        "outerPair": [
+          68,
+          9
+        ],
+        "innerPair": [
+          10,
+          67
+        ]
+      },
+      {
+        "sheet": "S010",
+        "outerPair": [
+          67,
+          10
+        ],
+        "innerPair": [
+          11,
+          66
+        ]
+      },
+      {
+        "sheet": "S011",
+        "outerPair": [
+          66,
+          11
+        ],
+        "innerPair": [
+          12,
+          65
+        ]
+      },
+      {
+        "sheet": "S012",
+        "outerPair": [
+          65,
+          12
+        ],
+        "innerPair": [
+          13,
+          64
+        ]
+      },
+      {
+        "sheet": "S013",
+        "outerPair": [
+          64,
+          13
+        ],
+        "innerPair": [
+          14,
+          63
+        ]
+      },
+      {
+        "sheet": "S014",
+        "outerPair": [
+          63,
+          14
+        ],
+        "innerPair": [
+          15,
+          62
+        ]
+      },
+      {
+        "sheet": "S015",
+        "outerPair": [
+          62,
+          15
+        ],
+        "innerPair": [
+          16,
+          61
+        ]
+      },
+      {
+        "sheet": "S016",
+        "outerPair": [
+          61,
+          16
+        ],
+        "innerPair": [
+          17,
+          60
+        ]
+      },
+      {
+        "sheet": "S017",
+        "outerPair": [
+          60,
+          17
+        ],
+        "innerPair": [
+          18,
+          59
+        ]
+      },
+      {
+        "sheet": "S018",
+        "outerPair": [
+          59,
+          18
+        ],
+        "innerPair": [
+          19,
+          58
+        ]
+      },
+      {
+        "sheet": "S019",
+        "outerPair": [
+          58,
+          19
+        ],
+        "innerPair": [
+          20,
+          57
+        ]
+      }
+    ]
+  },
+  {
+    "name": "76pp-quarter-fold-3",
+    "pages": 76,
+    "sheetCount": 19,
+    "workStyle": "sheetwise",
+    "nesting": "foot-to-foot",
+    "allowBlanks": true,
+    "trimMicrons": {
+      "width": 149520,
+      "height": 211140
+    },
+    "panels": [
+      {
+        "sheet": "S001",
+        "outerPair": [
+          76,
+          1
+        ],
+        "innerPair": [
+          2,
+          75
+        ]
+      },
+      {
+        "sheet": "S002",
+        "outerPair": [
+          75,
+          2
+        ],
+        "innerPair": [
+          3,
+          74
+        ]
+      },
+      {
+        "sheet": "S003",
+        "outerPair": [
+          74,
+          3
+        ],
+        "innerPair": [
+          4,
+          73
+        ]
+      },
+      {
+        "sheet": "S004",
+        "outerPair": [
+          73,
+          4
+        ],
+        "innerPair": [
+          5,
+          72
+        ]
+      },
+      {
+        "sheet": "S005",
+        "outerPair": [
+          72,
+          5
+        ],
+        "innerPair": [
+          6,
+          71
+        ]
+      },
+      {
+        "sheet": "S006",
+        "outerPair": [
+          71,
+          6
+        ],
+        "innerPair": [
+          7,
+          70
+        ]
+      },
+      {
+        "sheet": "S007",
+        "outerPair": [
+          70,
+          7
+        ],
+        "innerPair": [
+          8,
+          69
+        ]
+      },
+      {
+        "sheet": "S008",
+        "outerPair": [
+          69,
+          8
+        ],
+        "innerPair": [
+          9,
+          68
+        ]
+      },
+      {
+        "sheet": "S009",
+        "outerPair": [
+          68,
+          9
+        ],
+        "innerPair": [
+          10,
+          67
+        ]
+      },
+      {
+        "sheet": "S010",
+        "outerPair": [
+          67,
+          10
+        ],
+        "innerPair": [
+          11,
+          66
+        ]
+      },
+      {
+        "sheet": "S011",
+        "outerPair": [
+          66,
+          11
+        ],
+        "innerPair": [
+          12,
+          65
+        ]
+      },
+      {
+        "sheet": "S012",
+        "outerPair": [
+          65,
+          12
+        ],
+        "innerPair": [
+          13,
+          64
+        ]
+      },
+      {
+        "sheet": "S013",
+        "outerPair": [
+          64,
+          13
+        ],
+        "innerPair": [
+          14,
+          63
+        ]
+      },
+      {
+        "sheet": "S014",
+        "outerPair": [
+          63,
+          14
+        ],
+        "innerPair": [
+          15,
+          62
+        ]
+      },
+      {
+        "sheet": "S015",
+        "outerPair": [
+          62,
+          15
+        ],
+        "innerPair": [
+          16,
+          61
+        ]
+      },
+      {
+        "sheet": "S016",
+        "outerPair": [
+          61,
+          16
+        ],
+        "innerPair": [
+          17,
+          60
+        ]
+      },
+      {
+        "sheet": "S017",
+        "outerPair": [
+          60,
+          17
+        ],
+        "innerPair": [
+          18,
+          59
+        ]
+      },
+      {
+        "sheet": "S018",
+        "outerPair": [
+          59,
+          18
+        ],
+        "innerPair": [
+          19,
+          58
+        ]
+      },
+      {
+        "sheet": "S019",
+        "outerPair": [
+          58,
+          19
+        ],
+        "innerPair": [
+          20,
+          57
+        ]
+      }
+    ]
+  },
+  {
+    "name": "80pp-half-fold-1",
+    "pages": 80,
+    "sheetCount": 20,
+    "workStyle": "work-and-turn",
+    "nesting": "foot-to-foot",
+    "allowBlanks": false,
+    "trimMicrons": {
+      "width": 149600,
+      "height": 211200
+    },
+    "panels": [
+      {
+        "sheet": "S001",
+        "outerPair": [
+          80,
+          1
+        ],
+        "innerPair": [
+          2,
+          79
+        ]
+      },
+      {
+        "sheet": "S002",
+        "outerPair": [
+          79,
+          2
+        ],
+        "innerPair": [
+          3,
+          78
+        ]
+      },
+      {
+        "sheet": "S003",
+        "outerPair": [
+          78,
+          3
+        ],
+        "innerPair": [
+          4,
+          77
+        ]
+      },
+      {
+        "sheet": "S004",
+        "outerPair": [
+          77,
+          4
+        ],
+        "innerPair": [
+          5,
+          76
+        ]
+      },
+      {
+        "sheet": "S005",
+        "outerPair": [
+          76,
+          5
+        ],
+        "innerPair": [
+          6,
+          75
+        ]
+      },
+      {
+        "sheet": "S006",
+        "outerPair": [
+          75,
+          6
+        ],
+        "innerPair": [
+          7,
+          74
+        ]
+      },
+      {
+        "sheet": "S007",
+        "outerPair": [
+          74,
+          7
+        ],
+        "innerPair": [
+          8,
+          73
+        ]
+      },
+      {
+        "sheet": "S008",
+        "outerPair": [
+          73,
+          8
+        ],
+        "innerPair": [
+          9,
+          72
+        ]
+      },
+      {
+        "sheet": "S009",
+        "outerPair": [
+          72,
+          9
+        ],
+        "innerPair": [
+          10,
+          71
+        ]
+      },
+      {
+        "sheet": "S010",
+        "outerPair": [
+          71,
+          10
+        ],
+        "innerPair": [
+          11,
+          70
+        ]
+      },
+      {
+        "sheet": "S011",
+        "outerPair": [
+          70,
+          11
+        ],
+        "innerPair": [
+          12,
+          69
+        ]
+      },
+      {
+        "sheet": "S012",
+        "outerPair": [
+          69,
+          12
+        ],
+        "innerPair": [
+          13,
+          68
+        ]
+      },
+      {
+        "sheet": "S013",
+        "outerPair": [
+          68,
+          13
+        ],
+        "innerPair": [
+          14,
+          67
+        ]
+      },
+      {
+        "sheet": "S014",
+        "outerPair": [
+          67,
+          14
+        ],
+        "innerPair": [
+          15,
+          66
+        ]
+      },
+      {
+        "sheet": "S015",
+        "outerPair": [
+          66,
+          15
+        ],
+        "innerPair": [
+          16,
+          65
+        ]
+      },
+      {
+        "sheet": "S016",
+        "outerPair": [
+          65,
+          16
+        ],
+        "innerPair": [
+          17,
+          64
+        ]
+      },
+      {
+        "sheet": "S017",
+        "outerPair": [
+          64,
+          17
+        ],
+        "innerPair": [
+          18,
+          63
+        ]
+      },
+      {
+        "sheet": "S018",
+        "outerPair": [
+          63,
+          18
+        ],
+        "innerPair": [
+          19,
+          62
+        ]
+      },
+      {
+        "sheet": "S019",
+        "outerPair": [
+          62,
+          19
+        ],
+        "innerPair": [
+          20,
+          61
+        ]
+      },
+      {
+        "sheet": "S020",
+        "outerPair": [
+          61,
+          20
+        ],
+        "innerPair": [
+          21,
+          60
+        ]
+      }
+    ]
+  },
+  {
+    "name": "80pp-quarter-fold-2",
+    "pages": 80,
+    "sheetCount": 20,
+    "workStyle": "sheetwise",
+    "nesting": "foot-to-foot",
+    "allowBlanks": false,
+    "trimMicrons": {
+      "width": 149600,
+      "height": 211200
+    },
+    "panels": [
+      {
+        "sheet": "S001",
+        "outerPair": [
+          80,
+          1
+        ],
+        "innerPair": [
+          2,
+          79
+        ]
+      },
+      {
+        "sheet": "S002",
+        "outerPair": [
+          79,
+          2
+        ],
+        "innerPair": [
+          3,
+          78
+        ]
+      },
+      {
+        "sheet": "S003",
+        "outerPair": [
+          78,
+          3
+        ],
+        "innerPair": [
+          4,
+          77
+        ]
+      },
+      {
+        "sheet": "S004",
+        "outerPair": [
+          77,
+          4
+        ],
+        "innerPair": [
+          5,
+          76
+        ]
+      },
+      {
+        "sheet": "S005",
+        "outerPair": [
+          76,
+          5
+        ],
+        "innerPair": [
+          6,
+          75
+        ]
+      },
+      {
+        "sheet": "S006",
+        "outerPair": [
+          75,
+          6
+        ],
+        "innerPair": [
+          7,
+          74
+        ]
+      },
+      {
+        "sheet": "S007",
+        "outerPair": [
+          74,
+          7
+        ],
+        "innerPair": [
+          8,
+          73
+        ]
+      },
+      {
+        "sheet": "S008",
+        "outerPair": [
+          73,
+          8
+        ],
+        "innerPair": [
+          9,
+          72
+        ]
+      },
+      {
+        "sheet": "S009",
+        "outerPair": [
+          72,
+          9
+        ],
+        "innerPair": [
+          10,
+          71
+        ]
+      },
+      {
+        "sheet": "S010",
+        "outerPair": [
+          71,
+          10
+        ],
+        "innerPair": [
+          11,
+          70
+        ]
+      },
+      {
+        "sheet": "S011",
+        "outerPair": [
+          70,
+          11
+        ],
+        "innerPair": [
+          12,
+          69
+        ]
+      },
+      {
+        "sheet": "S012",
+        "outerPair": [
+          69,
+          12
+        ],
+        "innerPair": [
+          13,
+          68
+        ]
+      },
+      {
+        "sheet": "S013",
+        "outerPair": [
+          68,
+          13
+        ],
+        "innerPair": [
+          14,
+          67
+        ]
+      },
+      {
+        "sheet": "S014",
+        "outerPair": [
+          67,
+          14
+        ],
+        "innerPair": [
+          15,
+          66
+        ]
+      },
+      {
+        "sheet": "S015",
+        "outerPair": [
+          66,
+          15
+        ],
+        "innerPair": [
+          16,
+          65
+        ]
+      },
+      {
+        "sheet": "S016",
+        "outerPair": [
+          65,
+          16
+        ],
+        "innerPair": [
+          17,
+          64
+        ]
+      },
+      {
+        "sheet": "S017",
+        "outerPair": [
+          64,
+          17
+        ],
+        "innerPair": [
+          18,
+          63
+        ]
+      },
+      {
+        "sheet": "S018",
+        "outerPair": [
+          63,
+          18
+        ],
+        "innerPair": [
+          19,
+          62
+        ]
+      },
+      {
+        "sheet": "S019",
+        "outerPair": [
+          62,
+          19
+        ],
+        "innerPair": [
+          20,
+          61
+        ]
+      },
+      {
+        "sheet": "S020",
+        "outerPair": [
+          61,
+          20
+        ],
+        "innerPair": [
+          21,
+          60
+        ]
+      }
+    ]
+  },
+  {
+    "name": "80pp-quarter-fold-3",
+    "pages": 80,
+    "sheetCount": 20,
+    "workStyle": "work-and-turn",
+    "nesting": "head-to-head",
+    "allowBlanks": false,
+    "trimMicrons": {
+      "width": 149600,
+      "height": 211200
+    },
+    "panels": [
+      {
+        "sheet": "S001",
+        "outerPair": [
+          80,
+          1
+        ],
+        "innerPair": [
+          2,
+          79
+        ]
+      },
+      {
+        "sheet": "S002",
+        "outerPair": [
+          79,
+          2
+        ],
+        "innerPair": [
+          3,
+          78
+        ]
+      },
+      {
+        "sheet": "S003",
+        "outerPair": [
+          78,
+          3
+        ],
+        "innerPair": [
+          4,
+          77
+        ]
+      },
+      {
+        "sheet": "S004",
+        "outerPair": [
+          77,
+          4
+        ],
+        "innerPair": [
+          5,
+          76
+        ]
+      },
+      {
+        "sheet": "S005",
+        "outerPair": [
+          76,
+          5
+        ],
+        "innerPair": [
+          6,
+          75
+        ]
+      },
+      {
+        "sheet": "S006",
+        "outerPair": [
+          75,
+          6
+        ],
+        "innerPair": [
+          7,
+          74
+        ]
+      },
+      {
+        "sheet": "S007",
+        "outerPair": [
+          74,
+          7
+        ],
+        "innerPair": [
+          8,
+          73
+        ]
+      },
+      {
+        "sheet": "S008",
+        "outerPair": [
+          73,
+          8
+        ],
+        "innerPair": [
+          9,
+          72
+        ]
+      },
+      {
+        "sheet": "S009",
+        "outerPair": [
+          72,
+          9
+        ],
+        "innerPair": [
+          10,
+          71
+        ]
+      },
+      {
+        "sheet": "S010",
+        "outerPair": [
+          71,
+          10
+        ],
+        "innerPair": [
+          11,
+          70
+        ]
+      },
+      {
+        "sheet": "S011",
+        "outerPair": [
+          70,
+          11
+        ],
+        "innerPair": [
+          12,
+          69
+        ]
+      },
+      {
+        "sheet": "S012",
+        "outerPair": [
+          69,
+          12
+        ],
+        "innerPair": [
+          13,
+          68
+        ]
+      },
+      {
+        "sheet": "S013",
+        "outerPair": [
+          68,
+          13
+        ],
+        "innerPair": [
+          14,
+          67
+        ]
+      },
+      {
+        "sheet": "S014",
+        "outerPair": [
+          67,
+          14
+        ],
+        "innerPair": [
+          15,
+          66
+        ]
+      },
+      {
+        "sheet": "S015",
+        "outerPair": [
+          66,
+          15
+        ],
+        "innerPair": [
+          16,
+          65
+        ]
+      },
+      {
+        "sheet": "S016",
+        "outerPair": [
+          65,
+          16
+        ],
+        "innerPair": [
+          17,
+          64
+        ]
+      },
+      {
+        "sheet": "S017",
+        "outerPair": [
+          64,
+          17
+        ],
+        "innerPair": [
+          18,
+          63
+        ]
+      },
+      {
+        "sheet": "S018",
+        "outerPair": [
+          63,
+          18
+        ],
+        "innerPair": [
+          19,
+          62
+        ]
+      },
+      {
+        "sheet": "S019",
+        "outerPair": [
+          62,
+          19
+        ],
+        "innerPair": [
+          20,
+          61
+        ]
+      },
+      {
+        "sheet": "S020",
+        "outerPair": [
+          61,
+          20
+        ],
+        "innerPair": [
+          21,
+          60
+        ]
+      }
+    ]
+  },
+  {
+    "name": "84pp-quarter-fold-1",
+    "pages": 84,
+    "sheetCount": 21,
+    "workStyle": "work-and-tumble",
+    "nesting": "outside-in",
+    "allowBlanks": true,
+    "trimMicrons": {
+      "width": 149680,
+      "height": 211260
+    },
+    "panels": [
+      {
+        "sheet": "S001",
+        "outerPair": [
+          84,
+          1
+        ],
+        "innerPair": [
+          2,
+          83
+        ]
+      },
+      {
+        "sheet": "S002",
+        "outerPair": [
+          83,
+          2
+        ],
+        "innerPair": [
+          3,
+          82
+        ]
+      },
+      {
+        "sheet": "S003",
+        "outerPair": [
+          82,
+          3
+        ],
+        "innerPair": [
+          4,
+          81
+        ]
+      },
+      {
+        "sheet": "S004",
+        "outerPair": [
+          81,
+          4
+        ],
+        "innerPair": [
+          5,
+          80
+        ]
+      },
+      {
+        "sheet": "S005",
+        "outerPair": [
+          80,
+          5
+        ],
+        "innerPair": [
+          6,
+          79
+        ]
+      },
+      {
+        "sheet": "S006",
+        "outerPair": [
+          79,
+          6
+        ],
+        "innerPair": [
+          7,
+          78
+        ]
+      },
+      {
+        "sheet": "S007",
+        "outerPair": [
+          78,
+          7
+        ],
+        "innerPair": [
+          8,
+          77
+        ]
+      },
+      {
+        "sheet": "S008",
+        "outerPair": [
+          77,
+          8
+        ],
+        "innerPair": [
+          9,
+          76
+        ]
+      },
+      {
+        "sheet": "S009",
+        "outerPair": [
+          76,
+          9
+        ],
+        "innerPair": [
+          10,
+          75
+        ]
+      },
+      {
+        "sheet": "S010",
+        "outerPair": [
+          75,
+          10
+        ],
+        "innerPair": [
+          11,
+          74
+        ]
+      },
+      {
+        "sheet": "S011",
+        "outerPair": [
+          74,
+          11
+        ],
+        "innerPair": [
+          12,
+          73
+        ]
+      },
+      {
+        "sheet": "S012",
+        "outerPair": [
+          73,
+          12
+        ],
+        "innerPair": [
+          13,
+          72
+        ]
+      },
+      {
+        "sheet": "S013",
+        "outerPair": [
+          72,
+          13
+        ],
+        "innerPair": [
+          14,
+          71
+        ]
+      },
+      {
+        "sheet": "S014",
+        "outerPair": [
+          71,
+          14
+        ],
+        "innerPair": [
+          15,
+          70
+        ]
+      },
+      {
+        "sheet": "S015",
+        "outerPair": [
+          70,
+          15
+        ],
+        "innerPair": [
+          16,
+          69
+        ]
+      },
+      {
+        "sheet": "S016",
+        "outerPair": [
+          69,
+          16
+        ],
+        "innerPair": [
+          17,
+          68
+        ]
+      },
+      {
+        "sheet": "S017",
+        "outerPair": [
+          68,
+          17
+        ],
+        "innerPair": [
+          18,
+          67
+        ]
+      },
+      {
+        "sheet": "S018",
+        "outerPair": [
+          67,
+          18
+        ],
+        "innerPair": [
+          19,
+          66
+        ]
+      },
+      {
+        "sheet": "S019",
+        "outerPair": [
+          66,
+          19
+        ],
+        "innerPair": [
+          20,
+          65
+        ]
+      },
+      {
+        "sheet": "S020",
+        "outerPair": [
+          65,
+          20
+        ],
+        "innerPair": [
+          21,
+          64
+        ]
+      },
+      {
+        "sheet": "S021",
+        "outerPair": [
+          64,
+          21
+        ],
+        "innerPair": [
+          22,
+          63
+        ]
+      }
+    ]
+  },
+  {
+    "name": "84pp-nested-2",
+    "pages": 84,
+    "sheetCount": 21,
+    "workStyle": "work-and-tumble",
+    "nesting": "head-to-head",
+    "allowBlanks": false,
+    "trimMicrons": {
+      "width": 149680,
+      "height": 211260
+    },
+    "panels": [
+      {
+        "sheet": "S001",
+        "outerPair": [
+          84,
+          1
+        ],
+        "innerPair": [
+          2,
+          83
+        ]
+      },
+      {
+        "sheet": "S002",
+        "outerPair": [
+          83,
+          2
+        ],
+        "innerPair": [
+          3,
+          82
+        ]
+      },
+      {
+        "sheet": "S003",
+        "outerPair": [
+          82,
+          3
+        ],
+        "innerPair": [
+          4,
+          81
+        ]
+      },
+      {
+        "sheet": "S004",
+        "outerPair": [
+          81,
+          4
+        ],
+        "innerPair": [
+          5,
+          80
+        ]
+      },
+      {
+        "sheet": "S005",
+        "outerPair": [
+          80,
+          5
+        ],
+        "innerPair": [
+          6,
+          79
+        ]
+      },
+      {
+        "sheet": "S006",
+        "outerPair": [
+          79,
+          6
+        ],
+        "innerPair": [
+          7,
+          78
+        ]
+      },
+      {
+        "sheet": "S007",
+        "outerPair": [
+          78,
+          7
+        ],
+        "innerPair": [
+          8,
+          77
+        ]
+      },
+      {
+        "sheet": "S008",
+        "outerPair": [
+          77,
+          8
+        ],
+        "innerPair": [
+          9,
+          76
+        ]
+      },
+      {
+        "sheet": "S009",
+        "outerPair": [
+          76,
+          9
+        ],
+        "innerPair": [
+          10,
+          75
+        ]
+      },
+      {
+        "sheet": "S010",
+        "outerPair": [
+          75,
+          10
+        ],
+        "innerPair": [
+          11,
+          74
+        ]
+      },
+      {
+        "sheet": "S011",
+        "outerPair": [
+          74,
+          11
+        ],
+        "innerPair": [
+          12,
+          73
+        ]
+      },
+      {
+        "sheet": "S012",
+        "outerPair": [
+          73,
+          12
+        ],
+        "innerPair": [
+          13,
+          72
+        ]
+      },
+      {
+        "sheet": "S013",
+        "outerPair": [
+          72,
+          13
+        ],
+        "innerPair": [
+          14,
+          71
+        ]
+      },
+      {
+        "sheet": "S014",
+        "outerPair": [
+          71,
+          14
+        ],
+        "innerPair": [
+          15,
+          70
+        ]
+      },
+      {
+        "sheet": "S015",
+        "outerPair": [
+          70,
+          15
+        ],
+        "innerPair": [
+          16,
+          69
+        ]
+      },
+      {
+        "sheet": "S016",
+        "outerPair": [
+          69,
+          16
+        ],
+        "innerPair": [
