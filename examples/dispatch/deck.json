@@ -1,0 +1,26 @@
+{
+  "id": "half-pallet",
+  "deck": {
+    "width": 800000,
+    "depth": 600000,
+    "height": 130000
+  },
+  "tareGrams": 8000,
+  "maxGrossGrams": 180000,
+  "maxLoadedHeight": 1250000,
+  "edgeInset": 5000,
+  "gap": 1000,
+  "interlayer": 1000,
+  "constraints": [
+    {
+      "carton": "small",
+      "maxLayers": 6,
+      "maxAboveGrams": 25000
+    },
+    {
+      "carton": "large",
+      "maxLayers": 5,
+      "maxAboveGrams": 30000
+    }
+  ]
+}
