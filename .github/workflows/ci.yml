@@ -1,0 +1,14 @@
+name: Offline press checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build --target test -t platepress-test .
+      - run: docker run --rm --network none platepress-test npm run check
+      - run: docker build -t platepress .
+      - run: docker run --rm --network none -v "$PWD/examples:/jobs:ro" platepress plan /jobs/fold-check/job.json
