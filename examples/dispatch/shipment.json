@@ -1,0 +1,72 @@
+{
+  "id": "spring-books",
+  "product": {
+    "id": "programme",
+    "width": 100000,
+    "depth": 150000,
+    "height": 11000,
+    "grams": 160,
+    "maxStack": 12
+  },
+  "copies": 80,
+  "cartons": [
+    {
+      "id": "small",
+      "inside": {
+        "width": 215000,
+        "depth": 165000,
+        "height": 110000
+      },
+      "outside": {
+        "width": 225000,
+        "depth": 175000,
+        "height": 120000
+      },
+      "tareGrams": 210,
+      "maxGrossGrams": 5000,
+      "cost": 80
+    },
+    {
+      "id": "large",
+      "inside": {
+        "width": 310000,
+        "depth": 215000,
+        "height": 140000
+      },
+      "outside": {
+        "width": 320000,
+        "depth": 225000,
+        "height": 150000
+      },
+      "tareGrams": 320,
+      "maxGrossGrams": 8000,
+      "cost": 130
+    }
+  ],
+  "tariff": {
+    "id": "zone-1",
+    "currency": "USD",
+    "weightStep": 500,
+    "cubicCmPerKg": 5000,
+    "maximumSide": 900000,
+    "maximumLengthGirth": 1800000,
+    "tiers": [
+      {
+        "throughGrams": 2000,
+        "price": 300
+      },
+      {
+        "throughGrams": 3500,
+        "price": 440
+      },
+      {
+        "throughGrams": 5000,
+        "price": 700
+      },
+      {
+        "throughGrams": 8000,
+        "price": 840
+      }
+    ]
+  }
+}
