@@ -1,0 +1,6 @@
+{
+  "segments": [
+    { "first": { "fromEnd": 1 }, "last": { "fromEnd": 4 }, "parity": "odd" }
+  ],
+  "order": "document"
+}
