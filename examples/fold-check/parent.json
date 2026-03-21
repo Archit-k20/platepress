@@ -1,0 +1,11 @@
+{
+  "stock": "text",
+  "width": 450000,
+  "height": 320000,
+  "margins": { "left": 8000, "right": 4000, "top": 5000, "bottom": 7000 },
+  "gap": 3000,
+  "orientations": "mixed",
+  "flip": "side-turn",
+  "order": "cut-stack",
+  "copies": 3
+}
