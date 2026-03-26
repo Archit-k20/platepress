@@ -1,0 +1,68 @@
+{
+  "id": "day-shift",
+  "currency": "USD",
+  "machines": [
+    {
+      "id": "press",
+      "hour": 7200,
+      "operatorHour": 2400,
+      "roundMinutes": 5
+    },
+    {
+      "id": "binder",
+      "hour": 3600,
+      "operatorHour": 2200
+    }
+  ],
+  "stocks": [
+    {
+      "id": "text",
+      "sheetsPerPack": 500,
+      "packCost": 3000,
+      "front": {
+        "machine": "press",
+        "ratePerHour": 1800,
+        "setupMinutes": 6,
+        "setupSheets": 4,
+        "spoilageBps": 200,
+        "plates": 1,
+        "plateEach": 600
+      },
+      "back": {
+        "machine": "press",
+        "ratePerHour": 1800,
+        "setupMinutes": 5,
+        "setupSheets": 3,
+        "spoilageBps": 500,
+        "plates": 1,
+        "plateEach": 600
+      }
+    }
+  ],
+  "finishing": [
+    {
+      "id": "stitch",
+      "machine": "binder",
+      "ratePerHour": 600,
+      "setupMinutes": 3,
+      "setupUnits": 1,
+      "spoilageBps": 1000,
+      "costPerThousand": 800
+    }
+  ],
+  "services": [
+    {
+      "id": "cartons",
+      "basis": "finished-batch",
+      "batchSize": 50,
+      "unitNet": 125
+    }
+  ],
+  "overheadBps": 1250,
+  "pricing": {
+    "targetMarginBps": 2500,
+    "commissionBps": 300,
+    "discountBps": 500,
+    "roundListTo": 25
+  }
+}
