@@ -1,0 +1,10 @@
+{
+  "width": 900,
+  "cell": 850,
+  "foot": 5000,
+  "head": 5000,
+  "steps": 12,
+  "stepHeight": 4000,
+  "stepGap": 1000,
+  "guardGap": 3000
+}
