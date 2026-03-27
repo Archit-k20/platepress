@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "id": "fold-check",
+  "trim": {
+    "width": 100000,
+    "height": 140000
+  },
+  "binding": "left",
+  "back": "upright",
+  "distribution": "balance",
+  "fit": "exact",
+  "stocks": [
+    {
+      "id": "text",
+      "width": 210000,
+      "height": 148000,
+      "maxSheets": 3,
+      "creepPerSheet": 100
+    }
+  ],
+  "sources": [
+    {
+      "id": "target",
+      "file": "target.pdf",
+      "pages": 12,
+      "sha256": "d6fe8c47c9a8a5eed97ee4b4bd8e215f6cdd7014858b8d376d1fe655a9eec5b9"
+    }
+  ],
+  "sections": [
+    {
+      "id": "sequence",
+      "stock": "text",
+      "source": "target",
+      "ranges": [
+        {
+          "first": 1,
+          "last": 12
+        }
+      ]
+    }
+  ]
+}
