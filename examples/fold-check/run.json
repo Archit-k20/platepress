@@ -1,0 +1,6 @@
+{
+  "copies": 100,
+  "stocks": [
+    { "id": "text", "onHand": 280, "packSize": 50, "setup": 4, "spoilageBps": 150 }
+  ]
+}
