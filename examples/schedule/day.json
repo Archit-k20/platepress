@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "start": "2026-11-20T07:00Z",
+  "end": "2026-11-23T18:00Z",
+  "calendars": [
+    {"id":"shop","availability":{"week":[{"weekdays":[1,2,3,4,5],"start":"07:00","end":"17:00"}],
+      "closures":[{"start":"2026-11-20T12:00Z","end":"2026-11-20T12:30Z"}]}}
+  ],
+  "machines": [
+    {"id":"press","calendar":"shop","changeover":20,"restartMinutes":5},
+    {"id":"folder","calendar":"shop","changeover":10}
+  ],
+  "operations": [
+    {"id":"proof-front","order":"check","family":"text","units":1000,"split":"batches","routes":[{"machine":"press","batchUnits":20,"batchMinutes":3}]},
+    {"id":"proof-back","order":"check","family":"text","units":1000,"split":"batches",
+      "predecessors":[{"operation":"proof-front","lagMinutes":30}],"routes":[{"machine":"press","batchUnits":20,"batchMinutes":3}]},
+    {"id":"fold","order":"check","family":"text","units":1000,"due":"2026-11-20T16:00Z","predecessors":[{"operation":"proof-back","lagMinutes":30}],
+      "routes":[{"machine":"folder","batchUnits":10,"batchMinutes":1}]}
+  ]
+}
