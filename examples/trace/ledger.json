@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "transactions": [
+    {
+      "id": "paper-cart",
+      "at": "2026-02-18T08:00:00Z",
+      "operations": [
+        {
+          "kind": "receive",
+          "lot": "mill-A",
+          "bin": "press",
+          "stock": "text",
+          "quantity": 100
+        },
+        {
+          "kind": "reserve",
+          "lot": "mill-A",
+          "bin": "press",
+          "order": "press-016",
+          "quantity": 60
+        },
+        {
+          "kind": "issue",
+          "lot": "mill-A",
+          "bin": "press",
+          "order": "press-016",
+          "quantity": 60,
+          "issue": "draw-1"
+        }
+      ]
+    }
+  ]
+}
