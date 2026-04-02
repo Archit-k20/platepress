@@ -1,0 +1,19 @@
+{
+  "order": "spring-proof",
+  "originals": true,
+  "proofs": [
+    "S001-01"
+  ],
+  "run": {
+    "copies": 120,
+    "stocks": [
+      {
+        "id": "text",
+        "onHand": 100,
+        "packSize": 500,
+        "setup": 3,
+        "spoilageBps": 200
+      }
+    ]
+  }
+}
