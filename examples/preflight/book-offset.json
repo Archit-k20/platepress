@@ -1,0 +1,20 @@
+{
+  "name": "uncoated-illustrated-annual",
+  "minimumPpi": 260,
+  "minimumMaskPpi": 900,
+  "minimumBleedPt": 8.5,
+  "minimumTextPt": 5,
+  "minimumStrokePt": 0.22,
+  "maximumInkPercent": 280,
+  "uniformTrim": "match-first",
+  "explicitTrim": true,
+  "requireOutputIntent": true,
+  "requireOutputProfile": true,
+  "allowedColorSpaces": ["DeviceCMYK", "DeviceGray", "ICCBased", "Separation", "DeviceN", "Indexed"],
+  "allowedSpotColors": ["Clear coating"],
+  "overrides": {
+    "font-unembedded": "error",
+    "white-overprint": "error",
+    "registration-color": "error"
+  }
+}
