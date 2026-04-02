@@ -1,0 +1,142 @@
+{
+  "version": 1,
+  "order": "press-016",
+  "fingerprint": "2fbac264438cc443425a9fbfa64be557a036481088538ca6d0e449726dc62ce9",
+  "events": [
+    {
+      "id": "face-1",
+      "at": "2026-02-18T08:00:00Z",
+      "kind": "front",
+      "issue": "draw-1",
+      "sheet": "S001-01",
+      "good": 16,
+      "scrap": 1,
+      "bin": "press"
+    },
+    {
+      "id": "duplex-1",
+      "at": "2026-02-18T08:00:00Z",
+      "kind": "back",
+      "sheet": "S001-01",
+      "picks": [
+        {
+          "batch": "face-1",
+          "quantity": 16
+        }
+      ],
+      "good": 15,
+      "scrap": 1,
+      "bin": "feeder"
+    },
+    {
+      "id": "face-2",
+      "at": "2026-02-18T08:00:00Z",
+      "kind": "front",
+      "issue": "draw-1",
+      "sheet": "S001-02",
+      "good": 16,
+      "scrap": 1,
+      "bin": "press"
+    },
+    {
+      "id": "duplex-2",
+      "at": "2026-02-18T08:00:00Z",
+      "kind": "back",
+      "sheet": "S001-02",
+      "picks": [
+        {
+          "batch": "face-2",
+          "quantity": 16
+        }
+      ],
+      "good": 15,
+      "scrap": 1,
+      "bin": "feeder"
+    },
+    {
+      "id": "face-3",
+      "at": "2026-02-18T08:00:00Z",
+      "kind": "front",
+      "issue": "draw-1",
+      "sheet": "S001-03",
+      "good": 16,
+      "scrap": 1,
+      "bin": "press"
+    },
+    {
+      "id": "duplex-3",
+      "at": "2026-02-18T08:00:00Z",
+      "kind": "back",
+      "sheet": "S001-03",
+      "picks": [
+        {
+          "batch": "face-3",
+          "quantity": 16
+        }
+      ],
+      "good": 15,
+      "scrap": 1,
+      "bin": "feeder"
+    },
+    {
+      "id": "gather-A",
+      "at": "2026-02-18T08:00:00Z",
+      "kind": "gather",
+      "signature": 1,
+      "picks": [
+        {
+          "batch": "duplex-1",
+          "quantity": 15
+        },
+        {
+          "batch": "duplex-2",
+          "quantity": 15
+        },
+        {
+          "batch": "duplex-3",
+          "quantity": 15
+        }
+      ],
+      "good": 14,
+      "scrap": 1,
+      "bin": "bindery"
+    },
+    {
+      "id": "bound-A",
+      "at": "2026-02-18T09:00:00Z",
+      "kind": "bind",
+      "picks": [
+        {
+          "batch": "gather-A",
+          "quantity": 14
+        }
+      ],
+      "good": 13,
+      "scrap": 1,
+      "bin": "wrap"
+    },
+    {
+      "id": "carton-A",
+      "at": "2026-02-18T09:00:00Z",
+      "kind": "pack",
+      "picks": [
+        {
+          "batch": "bound-A",
+          "quantity": 10
+        }
+      ],
+      "tag": "SPRING-01",
+      "bin": "dock"
+    },
+    {
+      "id": "deliver-1",
+      "at": "2026-02-18T09:00:00Z",
+      "kind": "ship",
+      "packages": [
+        "SPRING-01"
+      ],
+      "destination": "bookshop",
+      "delivery": "note-16"
+    }
+  ]
+}
