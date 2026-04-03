@@ -1,0 +1,6 @@
+{
+  "channels": [
+    {"name":"Black","tintField":"CMYK_K","densityField":"D_BLACK","zeroFields":["CMYK_C","CMYK_M","CMYK_Y"]}
+  ],
+  "steps": [0,10,20,30,40,50,60,70,80,90,100]
+}
