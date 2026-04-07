@@ -175,3 +175,179 @@ async function prepare(bytes: Uint8Array, spec: unknown) {
     source,
     items: [],
     blocked: [],
+    printableCandidates: 0,
+    canApply: false,
+    unresolved: cfg.unresolved,
+  };
+  const ready = new Map<number, Ready[]>();
+  for (const page of new Set(selected)) {
+    const candidates: Ready[] = [];
+    for (const [i, obj] of elements(entry(doc.getPage(page - 1).node, "Annots")).entries()) {
+      const a = asDict(obj),
+        f = numberAt(a, "F") ?? 0,
+        subtype = nameAt(a, "Subtype") ?? "Unknown";
+      if (!a || !(f & 4) || f & 3 || (cfg.subtypes && !cfg.subtypes.includes(subtype))) continue;
+      plan.printableCandidates++;
+      try {
+        candidates.push(prepareItem(doc, a, page, i + 1, subtype));
+      } catch (e) {
+        plan.blocked.push({
+          page,
+          annotation: i + 1,
+          subtype,
+          reason: e instanceof Error ? e.message : String(e),
+        });
+      }
+    }
+    if (!candidates.length) continue;
+    // Remaining annotations always render above page artwork. Moving an annotation
+    // below an earlier unflattened printable one would invert their stacking order.
+    const earlier = elements(entry(doc.getPage(page - 1).node, "Annots"));
+    const acceptedIds = new Set(candidates.map((c) => c.item.annotation));
+    const boundary = earlier.findIndex((obj, i) => {
+      const flags = numberAt(asDict(obj), "F") ?? 0;
+      return !!(flags & 4) && !(flags & 3) && !acceptedIds.has(i + 1);
+    });
+    const safe =
+      boundary === -1
+        ? candidates
+        : candidates.filter((c) => {
+            if (c.item.annotation <= boundary) return true;
+            plan.blocked.push({
+              page,
+              annotation: c.item.annotation,
+              subtype: c.item.subtype,
+              reason: "Earlier printable annotation must retain stacking order",
+            });
+            return false;
+          });
+    if (!safe.length) continue;
+    try {
+      checkedContents(doc, page);
+    } catch (e) {
+      for (const { item } of safe)
+        plan.blocked.push({
+          page,
+          annotation: item.annotation,
+          subtype: item.subtype,
+          reason: e instanceof Error ? e.message : String(e),
+        });
+      continue;
+    }
+    plan.items.push(...safe.map((c) => c.item));
+    ready.set(page, safe);
+  }
+  plan.canApply = !plan.blocked.length || cfg.unresolved === "keep";
+  return { doc, ready, plan };
+}
+export async function previewAnnotationFlatten(bytes: Uint8Array, spec: unknown) {
+  return (await prepare(bytes, spec)).plan;
+}
+function detachFields(doc: PDFDocument, removedWidgets: Set<PDFDict>) {
+  if (!removedWidgets.size) return;
+  const acro = dictAt(doc.catalog, "AcroForm"),
+    roots = entry(acro, "Fields");
+  if (!acro || !(roots instanceof PDFArray)) return;
+  const pruned = new Set<PDFDict>(),
+    active = new Set<PDFDict>();
+  function filter(input: PDFArray, depth: number): PDFArray {
+    if (depth > 64) throw new Error("Cannot prune an over-deep form tree");
+    const out = PDFArray.withContext(doc.context);
+    for (const raw of input.asArray()) {
+      const node = asDict(doc.context.lookup(raw));
+      if (!node) {
+        out.push(raw);
+        continue;
+      }
+      if (active.has(node)) throw new Error("Cannot prune a cyclic form tree");
+      if (removedWidgets.has(node)) {
+        pruned.add(node);
+        continue;
+      }
+      const kids = entry(node, "Kids");
+      if (kids instanceof PDFArray && kids.size()) {
+        active.add(node);
+        const child = filter(kids, depth + 1);
+        active.delete(node);
+        if (child.size() !== kids.size()) {
+          if (!child.size()) {
+            pruned.add(node);
+            continue;
+          }
+          node.set(PDFName.of("Kids"), child);
+        }
+      }
+      out.push(raw);
+    }
+    return out;
+  }
+  acro.set(PDFName.of("Fields"), filter(roots, 0));
+  const calc = entry(acro, "CO");
+  if (calc instanceof PDFArray) {
+    const keep = PDFArray.withContext(doc.context);
+    for (const raw of calc.asArray())
+      if (!pruned.has(asDict(doc.context.lookup(raw))!)) keep.push(raw);
+    acro.set(PDFName.of("CO"), keep);
+  }
+}
+export async function flattenAnnotations(bytes: Uint8Array, spec: unknown) {
+  const { doc, plan, ready } = await prepare(bytes, spec);
+  if (!plan.canApply)
+    throw new Error("Cannot flatten all selected appearances: " + plan.blocked[0].reason);
+  if (!plan.items.length) return { bytes: new Uint8Array(bytes), plan };
+  const c = doc.context,
+    removed = new Set<PDFDict>();
+  for (const [page, candidates] of ready) {
+    const leaf = doc.getPage(page - 1).node;
+    const resources = leaf.Resources()?.clone(c) ?? PDFDict.withContext(c);
+    const xobjects = dictAt(resources, "XObject")?.clone(c) ?? PDFDict.withContext(c);
+    const ops: string[] = [];
+    let next = 1;
+    for (const { item, dict, appearance } of candidates) {
+      let name: PDFName;
+      do {
+        name = PDFName.of("PlatepressAppearance" + next++);
+      } while (xobjects.has(name));
+      // Retain the form's original Matrix: placement maps its already
+      // transformed bounding box onto the annotation rectangle.
+      let reference = c.getObjectRef(appearance);
+      if (!reference || !nameAt(appearance.dict, "Subtype")) {
+        const local = appearance.clone(c);
+        local.dict.set(PDFName.of("Subtype"), PDFName.of("Form"));
+        reference = c.register(local);
+      }
+      xobjects.set(name, reference);
+      ops.push(
+        "q " +
+          item.placement.map((v) => PDFNumber.of(v).toString()).join(" ") +
+          " cm " +
+          name.toString() +
+          " Do Q"
+      );
+      if (item.subtype === "Widget") removed.add(dict);
+    }
+    resources.set(PDFName.of("XObject"), xobjects);
+    leaf.set(PDFName.of("Resources"), resources);
+    const src = leaf.get(PDFName.of("Contents")),
+      old = src ? c.lookup(src) : undefined,
+      arr = PDFArray.withContext(c);
+    if (src && old) {
+      arr.push(c.register(c.flateStream("q\n")));
+      if (old instanceof PDFArray) old.asArray().forEach((v) => arr.push(v));
+      else arr.push(src);
+      arr.push(c.register(c.flateStream("\nQ\n")));
+    }
+    arr.push(c.register(c.flateStream(ops.join("\n"))));
+    leaf.set(PDFName.of("Contents"), arr);
+    const annots = leaf.Annots()!,
+      retained = PDFArray.withContext(c),
+      indices = new Set(candidates.map((v) => v.item.annotation));
+    annots.asArray().forEach((v, i) => {
+      if (!indices.has(i + 1)) retained.push(v);
+    });
+    if (retained.size()) leaf.set(PDFName.of("Annots"), retained);
+    else leaf.delete(PDFName.of("Annots"));
+  }
+  detachFields(doc, removed);
+  return { plan, bytes: await doc.save({ addDefaultPage: false, updateFieldAppearances: false }) };
+}
