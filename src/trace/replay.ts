@@ -113,3 +113,116 @@ export function productionTrace(
           raw = issues.get(e.issue);
         if (!sheet || !raw || raw.at > e.at || lots.get(raw.lot)!.stock !== sheet.stock)
           throw new Error("Issued paper does not match front form or order " + e.id);
+        consumed = e.good + e.scrap;
+        if (!consumed || raw.printed + consumed > raw.quantity - raw.returned)
+          throw new Error("Front output exceeds net issued paper " + e.issue);
+        good = e.good;
+        scrap = e.scrap;
+        raw.printed += consumed;
+        const b = produce(e, "front", e.sheet, good, e.bin);
+        b.issue = raw.id;
+        b.stockLot = raw.lot;
+        break;
+      }
+      case "back": {
+        if (!sheets.has(e.sheet)) throw new Error("Unknown reverse form " + e.sheet);
+        consumed = assemble(e, "front", [e.sheet]);
+        good = e.good;
+        scrap = e.scrap;
+        produce(e, "duplex", e.sheet, good, e.bin);
+        break;
+      }
+      case "gather": {
+        const sig = signatures.get(e.signature);
+        if (!sig) throw new Error("Unknown signature " + e.signature);
+        consumed = assemble(e, "duplex", sig.sheetIds);
+        good = e.good;
+        scrap = e.scrap;
+        produce(e, "signature", String(sig.number), good, e.bin);
+        break;
+      }
+      case "bind": {
+        consumed = assemble(
+          e,
+          "signature",
+          plan.signatures.map((s) => String(s.number))
+        );
+        good = e.good;
+        scrap = e.scrap;
+        produce(e, "book", plan.jobId, good, e.bin);
+        break;
+      }
+      case "transfer": {
+        const rows = resolve(e.picks),
+          first = rows[0].batch;
+        if (
+          first.stage === "package" ||
+          rows.some((r) => r.batch.stage !== first.stage || r.batch.part !== first.part)
+        )
+          throw new Error("Only identical unpacked components can share a transfer stack");
+        consumed = use(rows, e.id);
+        good = consumed;
+        produce(e, first.stage, first.part, good, e.bin);
+        break;
+      }
+      case "pack": {
+        if (tags.has(e.tag)) throw new Error("Repeated physical carton tag " + e.tag);
+        const rows = resolve(e.picks);
+        if (rows.some((r) => r.batch.stage !== "book"))
+          throw new Error("Only bound books can enter a carton");
+        consumed = use(rows, e.id);
+        good = consumed;
+        const b = produce(e, "package", plan.jobId, good, e.bin);
+        b.tag = e.tag;
+        tags.set(e.tag, b);
+        break;
+      }
+      case "discard": {
+        const rows = resolve(e.picks, true);
+        if (rows.some((r) => r.batch.stage === "package" && r.quantity !== r.batch.available))
+          throw new Error("Packed cartons must be discarded whole");
+        consumed = use(rows, null, e.id);
+        scrap = consumed;
+        break;
+      }
+      case "inspect": {
+        const b = batches.get(e.batch);
+        if (!b || !b.available) throw new Error("No physical stack remains for inspection");
+        b.held = e.decision === "hold";
+        break;
+      }
+      case "ship": {
+        if (new Set(e.packages).size !== e.packages.length)
+          throw new Error("Duplicate carton tag on delivery");
+        for (const id of e.packages) {
+          const b = tags.get(id);
+          if (!b || b.held || b.available === 0)
+            throw new Error("Carton not available for shipping " + id);
+          b.shippedTo = e.destination;
+          b.delivery = e.delivery;
+          consumed += b.available;
+          b.available = 0;
+        }
+        break;
+      }
+    }
+    activity.push({ id: e.id, at: e.at, kind: e.kind, good, scrap, consumed });
+  }
+  return {
+    fingerprint: plan.fingerprint,
+    order: journal.order,
+    asOf: asOf ?? clock,
+    batches: [...batches.values()],
+    links,
+    activity,
+    withdrawals,
+    issues: [...issues.values()].map((i) => ({
+      issue: i.id,
+      stockLot: i.lot,
+      usable: i.quantity - i.returned,
+      printed: i.printed,
+      unprinted: i.quantity - i.returned - i.printed,
+    })),
+    stockLots: stock.lots.map((l) => ({ id: l.id, origin: l.origin })),
+  };
+}
