@@ -3413,3 +3413,3417 @@ export const PAPER_CATALOG: PaperGrade[] = [
     "sheetSizes": [
       {
         "widthMicrons": 724721,
+        "heightMicrons": 1035388
+      },
+      {
+        "widthMicrons": 651655,
+        "heightMicrons": 920333
+      }
+    ],
+    "opacity": 0.961,
+    "recommendedPress": "sheetfed-toner",
+    "notes": "Certified for two-up 32-page signatures with long grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0156",
+    "name": "vellum book wove 69# short grain",
+    "basisWeightLb": 69,
+    "caliperMicrons": 776,
+    "finish": "matt",
+    "color": "bright-white",
+    "grain": "short",
+    "sheetSizes": [
+      {
+        "widthMicrons": 732799,
+        "heightMicrons": 1055559
+      },
+      {
+        "widthMicrons": 651214,
+        "heightMicrons": 914373
+      }
+    ],
+    "opacity": 0.949,
+    "recommendedPress": "sheetfed-offset",
+    "notes": "Certified for two-up 16-page signatures with short grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0157",
+    "name": "vellum book wove 169# long grain",
+    "basisWeightLb": 169,
+    "caliperMicrons": 1907,
+    "finish": "super-matt",
+    "color": "cream",
+    "grain": "long",
+    "sheetSizes": [
+      {
+        "widthMicrons": 725953,
+        "heightMicrons": 1054982
+      },
+      {
+        "widthMicrons": 639255,
+        "heightMicrons": 926283
+      }
+    ],
+    "opacity": 0.892,
+    "recommendedPress": "sheetfed-offset",
+    "notes": "Certified for two-up 20-page signatures with long grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0158",
+    "name": "vellum book wove 79# short grain",
+    "basisWeightLb": 79,
+    "caliperMicrons": 887,
+    "finish": "lustre",
+    "color": "natural",
+    "grain": "short",
+    "sheetSizes": [
+      {
+        "widthMicrons": 742102,
+        "heightMicrons": 1056717
+      },
+      {
+        "widthMicrons": 649430,
+        "heightMicrons": 915493
+      }
+    ],
+    "opacity": 0.934,
+    "recommendedPress": "half-web",
+    "notes": "Certified for two-up 24-page signatures with short grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0159",
+    "name": "vellum book wove 110# long grain",
+    "basisWeightLb": 110,
+    "caliperMicrons": 1234,
+    "finish": "super-matt",
+    "color": "blue-white",
+    "grain": "long",
+    "sheetSizes": [
+      {
+        "widthMicrons": 757885,
+        "heightMicrons": 1067761
+      },
+      {
+        "widthMicrons": 649366,
+        "heightMicrons": 917494
+      }
+    ],
+    "opacity": 0.883,
+    "recommendedPress": "half-web",
+    "notes": "Certified for two-up 28-page signatures with long grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0160",
+    "name": "vellum book wove 153# long grain",
+    "basisWeightLb": 153,
+    "caliperMicrons": 1719,
+    "finish": "silk",
+    "color": "blue-white",
+    "grain": "long",
+    "sheetSizes": [
+      {
+        "widthMicrons": 752080,
+        "heightMicrons": 1064347
+      },
+      {
+        "widthMicrons": 653202,
+        "heightMicrons": 917321
+      }
+    ],
+    "opacity": 0.955,
+    "recommendedPress": "half-web",
+    "notes": "Certified for two-up 32-page signatures with long grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0161",
+    "name": "vellum book wove 138# long grain",
+    "basisWeightLb": 138,
+    "caliperMicrons": 1549,
+    "finish": "silk",
+    "color": "bright-white",
+    "grain": "long",
+    "sheetSizes": [
+      {
+        "widthMicrons": 754631,
+        "heightMicrons": 1069726
+      },
+      {
+        "widthMicrons": 651289,
+        "heightMicrons": 929891
+      }
+    ],
+    "opacity": 0.925,
+    "recommendedPress": "sheetfed-offset",
+    "notes": "Certified for two-up 16-page signatures with long grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0162",
+    "name": "vellum book wove 140# long grain",
+    "basisWeightLb": 140,
+    "caliperMicrons": 1574,
+    "finish": "lustre",
+    "color": "blue-white",
+    "grain": "long",
+    "sheetSizes": [
+      {
+        "widthMicrons": 753141,
+        "heightMicrons": 1047989
+      },
+      {
+        "widthMicrons": 656698,
+        "heightMicrons": 925088
+      }
+    ],
+    "opacity": 0.933,
+    "recommendedPress": "sheetfed-toner",
+    "notes": "Certified for two-up 20-page signatures with long grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0163",
+    "name": "vellum book wove 146# long grain",
+    "basisWeightLb": 146,
+    "caliperMicrons": 1652,
+    "finish": "silk",
+    "color": "bright-white",
+    "grain": "long",
+    "sheetSizes": [
+      {
+        "widthMicrons": 733609,
+        "heightMicrons": 1033100
+      },
+      {
+        "widthMicrons": 651422,
+        "heightMicrons": 914058
+      }
+    ],
+    "opacity": 0.905,
+    "recommendedPress": "sheetfed-toner",
+    "notes": "Certified for two-up 24-page signatures with long grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0164",
+    "name": "vellum book wove 110# long grain",
+    "basisWeightLb": 110,
+    "caliperMicrons": 1240,
+    "finish": "lustre",
+    "color": "natural",
+    "grain": "long",
+    "sheetSizes": [
+      {
+        "widthMicrons": 750740,
+        "heightMicrons": 1035390
+      },
+      {
+        "widthMicrons": 650168,
+        "heightMicrons": 929306
+      }
+    ],
+    "opacity": 0.891,
+    "recommendedPress": "sheetfed-offset",
+    "notes": "Certified for two-up 28-page signatures with long grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0165",
+    "name": "vellum book wove 74# short grain",
+    "basisWeightLb": 74,
+    "caliperMicrons": 844,
+    "finish": "silk",
+    "color": "natural",
+    "grain": "short",
+    "sheetSizes": [
+      {
+        "widthMicrons": 751674,
+        "heightMicrons": 1032473
+      },
+      {
+        "widthMicrons": 644757,
+        "heightMicrons": 926471
+      }
+    ],
+    "opacity": 0.925,
+    "recommendedPress": "sheetfed-offset",
+    "notes": "Certified for two-up 32-page signatures with short grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0166",
+    "name": "vellum book wove 136# long grain",
+    "basisWeightLb": 136,
+    "caliperMicrons": 1529,
+    "finish": "matt",
+    "color": "natural",
+    "grain": "long",
+    "sheetSizes": [
+      {
+        "widthMicrons": 724007,
+        "heightMicrons": 1031023
+      },
+      {
+        "widthMicrons": 638325,
+        "heightMicrons": 931781
+      }
+    ],
+    "opacity": 0.976,
+    "recommendedPress": "sheetfed-toner",
+    "notes": "Certified for two-up 16-page signatures with long grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0167",
+    "name": "vellum book wove 103# long grain",
+    "basisWeightLb": 103,
+    "caliperMicrons": 1166,
+    "finish": "matt",
+    "color": "blue-white",
+    "grain": "long",
+    "sheetSizes": [
+      {
+        "widthMicrons": 732853,
+        "heightMicrons": 1025185
+      },
+      {
+        "widthMicrons": 653025,
+        "heightMicrons": 914171
+      }
+    ],
+    "opacity": 0.943,
+    "recommendedPress": "sheetfed-toner",
+    "notes": "Certified for two-up 20-page signatures with long grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0168",
+    "name": "vellum book wove 165# short grain",
+    "basisWeightLb": 165,
+    "caliperMicrons": 1866,
+    "finish": "matt",
+    "color": "cream",
+    "grain": "short",
+    "sheetSizes": [
+      {
+        "widthMicrons": 737333,
+        "heightMicrons": 1063381
+      },
+      {
+        "widthMicrons": 647834,
+        "heightMicrons": 922041
+      }
+    ],
+    "opacity": 0.92,
+    "recommendedPress": "half-web",
+    "notes": "Certified for two-up 24-page signatures with short grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0169",
+    "name": "vellum book wove 62# long grain",
+    "basisWeightLb": 62,
+    "caliperMicrons": 697,
+    "finish": "matt",
+    "color": "natural",
+    "grain": "long",
+    "sheetSizes": [
+      {
+        "widthMicrons": 751289,
+        "heightMicrons": 1043073
+      },
+      {
+        "widthMicrons": 643718,
+        "heightMicrons": 917423
+      }
+    ],
+    "opacity": 0.904,
+    "recommendedPress": "sheetfed-toner",
+    "notes": "Certified for two-up 28-page signatures with long grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0170",
+    "name": "vellum book wove 67# long grain",
+    "basisWeightLb": 67,
+    "caliperMicrons": 757,
+    "finish": "lustre",
+    "color": "cream",
+    "grain": "long",
+    "sheetSizes": [
+      {
+        "widthMicrons": 752377,
+        "heightMicrons": 1059460
+      },
+      {
+        "widthMicrons": 651304,
+        "heightMicrons": 922225
+      }
+    ],
+    "opacity": 0.909,
+    "recommendedPress": "sheetfed-offset",
+    "notes": "Certified for two-up 32-page signatures with long grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0171",
+    "name": "vellum book wove 66# long grain",
+    "basisWeightLb": 66,
+    "caliperMicrons": 741,
+    "finish": "matt",
+    "color": "cream",
+    "grain": "long",
+    "sheetSizes": [
+      {
+        "widthMicrons": 749121,
+        "heightMicrons": 1038592
+      },
+      {
+        "widthMicrons": 640850,
+        "heightMicrons": 928647
+      }
+    ],
+    "opacity": 0.916,
+    "recommendedPress": "sheetfed-offset",
+    "notes": "Certified for two-up 16-page signatures with long grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0172",
+    "name": "vellum book wove 82# long grain",
+    "basisWeightLb": 82,
+    "caliperMicrons": 933,
+    "finish": "silk",
+    "color": "blue-white",
+    "grain": "long",
+    "sheetSizes": [
+      {
+        "widthMicrons": 737591,
+        "heightMicrons": 1024831
+      },
+      {
+        "widthMicrons": 648162,
+        "heightMicrons": 926518
+      }
+    ],
+    "opacity": 0.88,
+    "recommendedPress": "sheetfed-toner",
+    "notes": "Certified for two-up 20-page signatures with long grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0173",
+    "name": "vellum book wove 135# short grain",
+    "basisWeightLb": 135,
+    "caliperMicrons": 1519,
+    "finish": "silk",
+    "color": "cream",
+    "grain": "short",
+    "sheetSizes": [
+      {
+        "widthMicrons": 739717,
+        "heightMicrons": 1067354
+      },
+      {
+        "widthMicrons": 655869,
+        "heightMicrons": 928633
+      }
+    ],
+    "opacity": 0.917,
+    "recommendedPress": "sheetfed-offset",
+    "notes": "Certified for two-up 24-page signatures with short grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0174",
+    "name": "vellum book wove 86# short grain",
+    "basisWeightLb": 86,
+    "caliperMicrons": 970,
+    "finish": "silk",
+    "color": "blue-white",
+    "grain": "short",
+    "sheetSizes": [
+      {
+        "widthMicrons": 749256,
+        "heightMicrons": 1064993
+      },
+      {
+        "widthMicrons": 642992,
+        "heightMicrons": 919186
+      }
+    ],
+    "opacity": 0.932,
+    "recommendedPress": "half-web",
+    "notes": "Certified for two-up 28-page signatures with short grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0175",
+    "name": "vellum book wove 91# long grain",
+    "basisWeightLb": 91,
+    "caliperMicrons": 1030,
+    "finish": "lustre",
+    "color": "bright-white",
+    "grain": "long",
+    "sheetSizes": [
+      {
+        "widthMicrons": 746073,
+        "heightMicrons": 1059285
+      },
+      {
+        "widthMicrons": 655134,
+        "heightMicrons": 921763
+      }
+    ],
+    "opacity": 0.948,
+    "recommendedPress": "half-web",
+    "notes": "Certified for two-up 32-page signatures with long grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0176",
+    "name": "vellum book wove 146# short grain",
+    "basisWeightLb": 146,
+    "caliperMicrons": 1638,
+    "finish": "silk",
+    "color": "bright-white",
+    "grain": "short",
+    "sheetSizes": [
+      {
+        "widthMicrons": 740551,
+        "heightMicrons": 1059082
+      },
+      {
+        "widthMicrons": 640828,
+        "heightMicrons": 928882
+      }
+    ],
+    "opacity": 0.913,
+    "recommendedPress": "continuous-web",
+    "notes": "Certified for two-up 16-page signatures with short grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0177",
+    "name": "vellum book wove 60# short grain",
+    "basisWeightLb": 60,
+    "caliperMicrons": 676,
+    "finish": "matt",
+    "color": "cream",
+    "grain": "short",
+    "sheetSizes": [
+      {
+        "widthMicrons": 742083,
+        "heightMicrons": 1027865
+      },
+      {
+        "widthMicrons": 644139,
+        "heightMicrons": 919027
+      }
+    ],
+    "opacity": 0.977,
+    "recommendedPress": "continuous-web",
+    "notes": "Certified for two-up 20-page signatures with short grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0178",
+    "name": "vellum book wove 136# long grain",
+    "basisWeightLb": 136,
+    "caliperMicrons": 1527,
+    "finish": "matt",
+    "color": "natural",
+    "grain": "long",
+    "sheetSizes": [
+      {
+        "widthMicrons": 732967,
+        "heightMicrons": 1055444
+      },
+      {
+        "widthMicrons": 647974,
+        "heightMicrons": 929315
+      }
+    ],
+    "opacity": 0.974,
+    "recommendedPress": "sheetfed-offset",
+    "notes": "Certified for two-up 24-page signatures with long grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0179",
+    "name": "vellum book wove 61# long grain",
+    "basisWeightLb": 61,
+    "caliperMicrons": 684,
+    "finish": "matt",
+    "color": "cream",
+    "grain": "long",
+    "sheetSizes": [
+      {
+        "widthMicrons": 748223,
+        "heightMicrons": 1060274
+      },
+      {
+        "widthMicrons": 640781,
+        "heightMicrons": 919337
+      }
+    ],
+    "opacity": 0.968,
+    "recommendedPress": "sheetfed-offset",
+    "notes": "Certified for two-up 28-page signatures with long grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0180",
+    "name": "vellum book wove 130# long grain",
+    "basisWeightLb": 130,
+    "caliperMicrons": 1460,
+    "finish": "matt",
+    "color": "blue-white",
+    "grain": "long",
+    "sheetSizes": [
+      {
+        "widthMicrons": 758747,
+        "heightMicrons": 1062835
+      },
+      {
+        "widthMicrons": 647572,
+        "heightMicrons": 914404
+      }
+    ],
+    "opacity": 0.9,
+    "recommendedPress": "sheetfed-toner",
+    "notes": "Certified for two-up 32-page signatures with long grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0181",
+    "name": "vellum book wove 127# long grain",
+    "basisWeightLb": 127,
+    "caliperMicrons": 1426,
+    "finish": "super-matt",
+    "color": "natural",
+    "grain": "long",
+    "sheetSizes": [
+      {
+        "widthMicrons": 759623,
+        "heightMicrons": 1020225
+      },
+      {
+        "widthMicrons": 655709,
+        "heightMicrons": 926399
+      }
+    ],
+    "opacity": 0.905,
+    "recommendedPress": "sheetfed-offset",
+    "notes": "Certified for two-up 16-page signatures with long grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0182",
+    "name": "vellum book wove 80# short grain",
+    "basisWeightLb": 80,
+    "caliperMicrons": 897,
+    "finish": "silk",
+    "color": "bright-white",
+    "grain": "short",
+    "sheetSizes": [
+      {
+        "widthMicrons": 735043,
+        "heightMicrons": 1053680
+      },
+      {
+        "widthMicrons": 650055,
+        "heightMicrons": 921036
+      }
+    ],
+    "opacity": 0.975,
+    "recommendedPress": "sheetfed-toner",
+    "notes": "Certified for two-up 20-page signatures with short grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0183",
+    "name": "vellum book wove 72# short grain",
+    "basisWeightLb": 72,
+    "caliperMicrons": 819,
+    "finish": "silk",
+    "color": "natural",
+    "grain": "short",
+    "sheetSizes": [
+      {
+        "widthMicrons": 744767,
+        "heightMicrons": 1059782
+      },
+      {
+        "widthMicrons": 657176,
+        "heightMicrons": 917275
+      }
+    ],
+    "opacity": 0.975,
+    "recommendedPress": "sheetfed-toner",
+    "notes": "Certified for two-up 24-page signatures with short grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0184",
+    "name": "vellum book wove 141# short grain",
+    "basisWeightLb": 141,
+    "caliperMicrons": 1594,
+    "finish": "silk",
+    "color": "blue-white",
+    "grain": "short",
+    "sheetSizes": [
+      {
+        "widthMicrons": 736025,
+        "heightMicrons": 1030482
+      },
+      {
+        "widthMicrons": 657767,
+        "heightMicrons": 914596
+      }
+    ],
+    "opacity": 0.923,
+    "recommendedPress": "continuous-web",
+    "notes": "Certified for two-up 28-page signatures with short grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0185",
+    "name": "vellum book wove 179# short grain",
+    "basisWeightLb": 179,
+    "caliperMicrons": 2020,
+    "finish": "super-matt",
+    "color": "natural",
+    "grain": "short",
+    "sheetSizes": [
+      {
+        "widthMicrons": 737974,
+        "heightMicrons": 1032847
+      },
+      {
+        "widthMicrons": 642765,
+        "heightMicrons": 922343
+      }
+    ],
+    "opacity": 0.889,
+    "recommendedPress": "continuous-web",
+    "notes": "Certified for two-up 32-page signatures with short grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0186",
+    "name": "vellum book wove 124# long grain",
+    "basisWeightLb": 124,
+    "caliperMicrons": 1394,
+    "finish": "lustre",
+    "color": "blue-white",
+    "grain": "long",
+    "sheetSizes": [
+      {
+        "widthMicrons": 722861,
+        "heightMicrons": 1031097
+      },
+      {
+        "widthMicrons": 652232,
+        "heightMicrons": 930669
+      }
+    ],
+    "opacity": 0.974,
+    "recommendedPress": "continuous-web",
+    "notes": "Certified for two-up 16-page signatures with long grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0187",
+    "name": "vellum book wove 115# long grain",
+    "basisWeightLb": 115,
+    "caliperMicrons": 1290,
+    "finish": "super-matt",
+    "color": "natural",
+    "grain": "long",
+    "sheetSizes": [
+      {
+        "widthMicrons": 733067,
+        "heightMicrons": 1044222
+      },
+      {
+        "widthMicrons": 650388,
+        "heightMicrons": 917955
+      }
+    ],
+    "opacity": 0.955,
+    "recommendedPress": "half-web",
+    "notes": "Certified for two-up 20-page signatures with long grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0188",
+    "name": "vellum book wove 64# long grain",
+    "basisWeightLb": 64,
+    "caliperMicrons": 732,
+    "finish": "silk",
+    "color": "bright-white",
+    "grain": "long",
+    "sheetSizes": [
+      {
+        "widthMicrons": 738260,
+        "heightMicrons": 1060825
+      },
+      {
+        "widthMicrons": 641567,
+        "heightMicrons": 924174
+      }
+    ],
+    "opacity": 0.926,
+    "recommendedPress": "sheetfed-toner",
+    "notes": "Certified for two-up 24-page signatures with long grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0189",
+    "name": "vellum book wove 170# short grain",
+    "basisWeightLb": 170,
+    "caliperMicrons": 1915,
+    "finish": "super-matt",
+    "color": "blue-white",
+    "grain": "short",
+    "sheetSizes": [
+      {
+        "widthMicrons": 730606,
+        "heightMicrons": 1058392
+      },
+      {
+        "widthMicrons": 654751,
+        "heightMicrons": 927419
+      }
+    ],
+    "opacity": 0.885,
+    "recommendedPress": "sheetfed-toner",
+    "notes": "Certified for two-up 28-page signatures with short grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0190",
+    "name": "vellum book wove 154# long grain",
+    "basisWeightLb": 154,
+    "caliperMicrons": 1738,
+    "finish": "matt",
+    "color": "cream",
+    "grain": "long",
+    "sheetSizes": [
+      {
+        "widthMicrons": 730090,
+        "heightMicrons": 1042598
+      },
+      {
+        "widthMicrons": 640278,
+        "heightMicrons": 925331
+      }
+    ],
+    "opacity": 0.925,
+    "recommendedPress": "sheetfed-toner",
+    "notes": "Certified for two-up 32-page signatures with long grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0191",
+    "name": "vellum book wove 100# short grain",
+    "basisWeightLb": 100,
+    "caliperMicrons": 1124,
+    "finish": "matt",
+    "color": "bright-white",
+    "grain": "short",
+    "sheetSizes": [
+      {
+        "widthMicrons": 720769,
+        "heightMicrons": 1043504
+      },
+      {
+        "widthMicrons": 643481,
+        "heightMicrons": 930643
+      }
+    ],
+    "opacity": 0.902,
+    "recommendedPress": "sheetfed-offset",
+    "notes": "Certified for two-up 16-page signatures with short grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0192",
+    "name": "vellum book wove 148# short grain",
+    "basisWeightLb": 148,
+    "caliperMicrons": 1675,
+    "finish": "super-matt",
+    "color": "bright-white",
+    "grain": "short",
+    "sheetSizes": [
+      {
+        "widthMicrons": 754685,
+        "heightMicrons": 1057186
+      },
+      {
+        "widthMicrons": 641849,
+        "heightMicrons": 915656
+      }
+    ],
+    "opacity": 0.933,
+    "recommendedPress": "sheetfed-offset",
+    "notes": "Certified for two-up 20-page signatures with short grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0193",
+    "name": "vellum book wove 102# short grain",
+    "basisWeightLb": 102,
+    "caliperMicrons": 1144,
+    "finish": "silk",
+    "color": "cream",
+    "grain": "short",
+    "sheetSizes": [
+      {
+        "widthMicrons": 724733,
+        "heightMicrons": 1039350
+      },
+      {
+        "widthMicrons": 655632,
+        "heightMicrons": 920553
+      }
+    ],
+    "opacity": 0.934,
+    "recommendedPress": "half-web",
+    "notes": "Certified for two-up 24-page signatures with short grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0194",
+    "name": "vellum book wove 179# short grain",
+    "basisWeightLb": 179,
+    "caliperMicrons": 2021,
+    "finish": "matt",
+    "color": "natural",
+    "grain": "short",
+    "sheetSizes": [
+      {
+        "widthMicrons": 758688,
+        "heightMicrons": 1044752
+      },
+      {
+        "widthMicrons": 656525,
+        "heightMicrons": 933519
+      }
+    ],
+    "opacity": 0.915,
+    "recommendedPress": "continuous-web",
+    "notes": "Certified for two-up 28-page signatures with short grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0195",
+    "name": "vellum book wove 162# long grain",
+    "basisWeightLb": 162,
+    "caliperMicrons": 1825,
+    "finish": "super-matt",
+    "color": "bright-white",
+    "grain": "long",
+    "sheetSizes": [
+      {
+        "widthMicrons": 726737,
+        "heightMicrons": 1067868
+      },
+      {
+        "widthMicrons": 640298,
+        "heightMicrons": 924959
+      }
+    ],
+    "opacity": 0.902,
+    "recommendedPress": "sheetfed-offset",
+    "notes": "Certified for two-up 32-page signatures with long grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0196",
+    "name": "vellum book wove 145# short grain",
+    "basisWeightLb": 145,
+    "caliperMicrons": 1633,
+    "finish": "matt",
+    "color": "bright-white",
+    "grain": "short",
+    "sheetSizes": [
+      {
+        "widthMicrons": 730945,
+        "heightMicrons": 1068660
+      },
+      {
+        "widthMicrons": 653635,
+        "heightMicrons": 923786
+      }
+    ],
+    "opacity": 0.91,
+    "recommendedPress": "continuous-web",
+    "notes": "Certified for two-up 16-page signatures with short grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0197",
+    "name": "vellum book wove 179# long grain",
+    "basisWeightLb": 179,
+    "caliperMicrons": 2006,
+    "finish": "silk",
+    "color": "cream",
+    "grain": "long",
+    "sheetSizes": [
+      {
+        "widthMicrons": 730691,
+        "heightMicrons": 1069132
+      },
+      {
+        "widthMicrons": 655927,
+        "heightMicrons": 930722
+      }
+    ],
+    "opacity": 0.957,
+    "recommendedPress": "half-web",
+    "notes": "Certified for two-up 20-page signatures with long grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0198",
+    "name": "vellum book wove 64# short grain",
+    "basisWeightLb": 64,
+    "caliperMicrons": 727,
+    "finish": "lustre",
+    "color": "cream",
+    "grain": "short",
+    "sheetSizes": [
+      {
+        "widthMicrons": 724824,
+        "heightMicrons": 1022661
+      },
+      {
+        "widthMicrons": 657161,
+        "heightMicrons": 923866
+      }
+    ],
+    "opacity": 0.969,
+    "recommendedPress": "continuous-web",
+    "notes": "Certified for two-up 24-page signatures with short grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0199",
+    "name": "vellum book wove 125# long grain",
+    "basisWeightLb": 125,
+    "caliperMicrons": 1416,
+    "finish": "super-matt",
+    "color": "cream",
+    "grain": "long",
+    "sheetSizes": [
+      {
+        "widthMicrons": 755132,
+        "heightMicrons": 1021666
+      },
+      {
+        "widthMicrons": 640977,
+        "heightMicrons": 919183
+      }
+    ],
+    "opacity": 0.959,
+    "recommendedPress": "sheetfed-toner",
+    "notes": "Certified for two-up 28-page signatures with long grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0200",
+    "name": "vellum book wove 94# short grain",
+    "basisWeightLb": 94,
+    "caliperMicrons": 1054,
+    "finish": "super-matt",
+    "color": "blue-white",
+    "grain": "short",
+    "sheetSizes": [
+      {
+        "widthMicrons": 720351,
+        "heightMicrons": 1057319
+      },
+      {
+        "widthMicrons": 643872,
+        "heightMicrons": 927121
+      }
+    ],
+    "opacity": 0.938,
+    "recommendedPress": "continuous-web",
+    "notes": "Certified for two-up 32-page signatures with short grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0201",
+    "name": "vellum book wove 110# long grain",
+    "basisWeightLb": 110,
+    "caliperMicrons": 1244,
+    "finish": "matt",
+    "color": "cream",
+    "grain": "long",
+    "sheetSizes": [
+      {
+        "widthMicrons": 751489,
+        "heightMicrons": 1037599
+      },
+      {
+        "widthMicrons": 652006,
+        "heightMicrons": 925960
+      }
+    ],
+    "opacity": 0.971,
+    "recommendedPress": "sheetfed-offset",
+    "notes": "Certified for two-up 16-page signatures with long grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0202",
+    "name": "vellum book wove 114# long grain",
+    "basisWeightLb": 114,
+    "caliperMicrons": 1285,
+    "finish": "super-matt",
+    "color": "cream",
+    "grain": "long",
+    "sheetSizes": [
+      {
+        "widthMicrons": 747245,
+        "heightMicrons": 1060351
+      },
+      {
+        "widthMicrons": 653238,
+        "heightMicrons": 933801
+      }
+    ],
+    "opacity": 0.915,
+    "recommendedPress": "continuous-web",
+    "notes": "Certified for two-up 20-page signatures with long grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0203",
+    "name": "vellum book wove 127# short grain",
+    "basisWeightLb": 127,
+    "caliperMicrons": 1433,
+    "finish": "matt",
+    "color": "natural",
+    "grain": "short",
+    "sheetSizes": [
+      {
+        "widthMicrons": 736742,
+        "heightMicrons": 1044266
+      },
+      {
+        "widthMicrons": 642490,
+        "heightMicrons": 931502
+      }
+    ],
+    "opacity": 0.893,
+    "recommendedPress": "sheetfed-toner",
+    "notes": "Certified for two-up 24-page signatures with short grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0204",
+    "name": "vellum book wove 107# long grain",
+    "basisWeightLb": 107,
+    "caliperMicrons": 1215,
+    "finish": "super-matt",
+    "color": "bright-white",
+    "grain": "long",
+    "sheetSizes": [
+      {
+        "widthMicrons": 726521,
+        "heightMicrons": 1047431
+      },
+      {
+        "widthMicrons": 649103,
+        "heightMicrons": 932557
+      }
+    ],
+    "opacity": 0.979,
+    "recommendedPress": "half-web",
+    "notes": "Certified for two-up 28-page signatures with long grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0205",
+    "name": "vellum book wove 141# short grain",
+    "basisWeightLb": 141,
+    "caliperMicrons": 1584,
+    "finish": "lustre",
+    "color": "bright-white",
+    "grain": "short",
+    "sheetSizes": [
+      {
+        "widthMicrons": 739994,
+        "heightMicrons": 1055675
+      },
+      {
+        "widthMicrons": 654903,
+        "heightMicrons": 928661
+      }
+    ],
+    "opacity": 0.906,
+    "recommendedPress": "continuous-web",
+    "notes": "Certified for two-up 32-page signatures with short grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0206",
+    "name": "vellum book wove 68# long grain",
+    "basisWeightLb": 68,
+    "caliperMicrons": 778,
+    "finish": "matt",
+    "color": "bright-white",
+    "grain": "long",
+    "sheetSizes": [
+      {
+        "widthMicrons": 736995,
+        "heightMicrons": 1069376
+      },
+      {
+        "widthMicrons": 644513,
+        "heightMicrons": 928139
+      }
+    ],
+    "opacity": 0.934,
+    "recommendedPress": "sheetfed-toner",
+    "notes": "Certified for two-up 16-page signatures with long grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0207",
+    "name": "vellum book wove 78# long grain",
+    "basisWeightLb": 78,
+    "caliperMicrons": 890,
+    "finish": "matt",
+    "color": "cream",
+    "grain": "long",
+    "sheetSizes": [
+      {
+        "widthMicrons": 721174,
+        "heightMicrons": 1050626
+      },
+      {
+        "widthMicrons": 641236,
+        "heightMicrons": 927813
+      }
+    ],
+    "opacity": 0.969,
+    "recommendedPress": "continuous-web",
+    "notes": "Certified for two-up 20-page signatures with long grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0208",
+    "name": "vellum book wove 121# long grain",
+    "basisWeightLb": 121,
+    "caliperMicrons": 1361,
+    "finish": "matt",
+    "color": "cream",
+    "grain": "long",
+    "sheetSizes": [
+      {
+        "widthMicrons": 722132,
+        "heightMicrons": 1048383
+      },
+      {
+        "widthMicrons": 652498,
+        "heightMicrons": 933107
+      }
+    ],
+    "opacity": 0.895,
+    "recommendedPress": "continuous-web",
+    "notes": "Certified for two-up 24-page signatures with long grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0209",
+    "name": "vellum book wove 104# long grain",
+    "basisWeightLb": 104,
+    "caliperMicrons": 1168,
+    "finish": "matt",
+    "color": "bright-white",
+    "grain": "long",
+    "sheetSizes": [
+      {
+        "widthMicrons": 732842,
+        "heightMicrons": 1067496
+      },
+      {
+        "widthMicrons": 653603,
+        "heightMicrons": 929658
+      }
+    ],
+    "opacity": 0.943,
+    "recommendedPress": "sheetfed-toner",
+    "notes": "Certified for two-up 28-page signatures with long grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0210",
+    "name": "vellum book wove 117# long grain",
+    "basisWeightLb": 117,
+    "caliperMicrons": 1315,
+    "finish": "lustre",
+    "color": "blue-white",
+    "grain": "long",
+    "sheetSizes": [
+      {
+        "widthMicrons": 745774,
+        "heightMicrons": 1057195
+      },
+      {
+        "widthMicrons": 642593,
+        "heightMicrons": 933098
+      }
+    ],
+    "opacity": 0.96,
+    "recommendedPress": "sheetfed-offset",
+    "notes": "Certified for two-up 32-page signatures with long grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0211",
+    "name": "vellum book wove 83# long grain",
+    "basisWeightLb": 83,
+    "caliperMicrons": 933,
+    "finish": "silk",
+    "color": "cream",
+    "grain": "long",
+    "sheetSizes": [
+      {
+        "widthMicrons": 743883,
+        "heightMicrons": 1035593
+      },
+      {
+        "widthMicrons": 652829,
+        "heightMicrons": 927526
+      }
+    ],
+    "opacity": 0.95,
+    "recommendedPress": "half-web",
+    "notes": "Certified for two-up 16-page signatures with long grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0212",
+    "name": "vellum book wove 157# short grain",
+    "basisWeightLb": 157,
+    "caliperMicrons": 1765,
+    "finish": "silk",
+    "color": "blue-white",
+    "grain": "short",
+    "sheetSizes": [
+      {
+        "widthMicrons": 735301,
+        "heightMicrons": 1065154
+      },
+      {
+        "widthMicrons": 650863,
+        "heightMicrons": 929164
+      }
+    ],
+    "opacity": 0.962,
+    "recommendedPress": "continuous-web",
+    "notes": "Certified for two-up 20-page signatures with short grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0213",
+    "name": "vellum book wove 178# long grain",
+    "basisWeightLb": 178,
+    "caliperMicrons": 2000,
+    "finish": "lustre",
+    "color": "bright-white",
+    "grain": "long",
+    "sheetSizes": [
+      {
+        "widthMicrons": 735219,
+        "heightMicrons": 1041486
+      },
+      {
+        "widthMicrons": 657307,
+        "heightMicrons": 922087
+      }
+    ],
+    "opacity": 0.977,
+    "recommendedPress": "continuous-web",
+    "notes": "Certified for two-up 24-page signatures with long grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0214",
+    "name": "vellum book wove 109# long grain",
+    "basisWeightLb": 109,
+    "caliperMicrons": 1237,
+    "finish": "matt",
+    "color": "blue-white",
+    "grain": "long",
+    "sheetSizes": [
+      {
+        "widthMicrons": 751332,
+        "heightMicrons": 1024270
+      },
+      {
+        "widthMicrons": 639910,
+        "heightMicrons": 919913
+      }
+    ],
+    "opacity": 0.909,
+    "recommendedPress": "sheetfed-offset",
+    "notes": "Certified for two-up 28-page signatures with long grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0215",
+    "name": "vellum book wove 163# long grain",
+    "basisWeightLb": 163,
+    "caliperMicrons": 1826,
+    "finish": "super-matt",
+    "color": "bright-white",
+    "grain": "long",
+    "sheetSizes": [
+      {
+        "widthMicrons": 737140,
+        "heightMicrons": 1050868
+      },
+      {
+        "widthMicrons": 654635,
+        "heightMicrons": 922775
+      }
+    ],
+    "opacity": 0.929,
+    "recommendedPress": "sheetfed-toner",
+    "notes": "Certified for two-up 32-page signatures with long grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0216",
+    "name": "vellum book wove 89# short grain",
+    "basisWeightLb": 89,
+    "caliperMicrons": 997,
+    "finish": "lustre",
+    "color": "cream",
+    "grain": "short",
+    "sheetSizes": [
+      {
+        "widthMicrons": 738356,
+        "heightMicrons": 1063585
+      },
+      {
+        "widthMicrons": 638502,
+        "heightMicrons": 915735
+      }
+    ],
+    "opacity": 0.881,
+    "recommendedPress": "sheetfed-offset",
+    "notes": "Certified for two-up 16-page signatures with short grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0217",
+    "name": "vellum book wove 111# short grain",
+    "basisWeightLb": 111,
+    "caliperMicrons": 1250,
+    "finish": "silk",
+    "color": "blue-white",
+    "grain": "short",
+    "sheetSizes": [
+      {
+        "widthMicrons": 754948,
+        "heightMicrons": 1039251
+      },
+      {
+        "widthMicrons": 639937,
+        "heightMicrons": 927374
+      }
+    ],
+    "opacity": 0.895,
+    "recommendedPress": "continuous-web",
+    "notes": "Certified for two-up 20-page signatures with short grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0218",
+    "name": "vellum book wove 144# long grain",
+    "basisWeightLb": 144,
+    "caliperMicrons": 1618,
+    "finish": "matt",
+    "color": "natural",
+    "grain": "long",
+    "sheetSizes": [
+      {
+        "widthMicrons": 739312,
+        "heightMicrons": 1054018
+      },
+      {
+        "widthMicrons": 639570,
+        "heightMicrons": 917247
+      }
+    ],
+    "opacity": 0.928,
+    "recommendedPress": "half-web",
+    "notes": "Certified for two-up 24-page signatures with long grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0219",
+    "name": "vellum book wove 100# long grain",
+    "basisWeightLb": 100,
+    "caliperMicrons": 1124,
+    "finish": "matt",
+    "color": "cream",
+    "grain": "long",
+    "sheetSizes": [
+      {
+        "widthMicrons": 745887,
+        "heightMicrons": 1060039
+      },
+      {
+        "widthMicrons": 638354,
+        "heightMicrons": 920128
+      }
+    ],
+    "opacity": 0.889,
+    "recommendedPress": "continuous-web",
+    "notes": "Certified for two-up 28-page signatures with long grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0220",
+    "name": "vellum book wove 179# long grain",
+    "basisWeightLb": 179,
+    "caliperMicrons": 2007,
+    "finish": "matt",
+    "color": "natural",
+    "grain": "long",
+    "sheetSizes": [
+      {
+        "widthMicrons": 749516,
+        "heightMicrons": 1031684
+      },
+      {
+        "widthMicrons": 640524,
+        "heightMicrons": 915469
+      }
+    ],
+    "opacity": 0.909,
+    "recommendedPress": "sheetfed-toner",
+    "notes": "Certified for two-up 32-page signatures with long grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0221",
+    "name": "vellum book wove 127# short grain",
+    "basisWeightLb": 127,
+    "caliperMicrons": 1434,
+    "finish": "matt",
+    "color": "cream",
+    "grain": "short",
+    "sheetSizes": [
+      {
+        "widthMicrons": 733151,
+        "heightMicrons": 1034452
+      },
+      {
+        "widthMicrons": 653966,
+        "heightMicrons": 917739
+      }
+    ],
+    "opacity": 0.921,
+    "recommendedPress": "sheetfed-offset",
+    "notes": "Certified for two-up 16-page signatures with short grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0222",
+    "name": "vellum book wove 75# long grain",
+    "basisWeightLb": 75,
+    "caliperMicrons": 852,
+    "finish": "silk",
+    "color": "bright-white",
+    "grain": "long",
+    "sheetSizes": [
+      {
+        "widthMicrons": 752732,
+        "heightMicrons": 1023848
+      },
+      {
+        "widthMicrons": 647323,
+        "heightMicrons": 929231
+      }
+    ],
+    "opacity": 0.965,
+    "recommendedPress": "sheetfed-toner",
+    "notes": "Certified for two-up 20-page signatures with long grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0223",
+    "name": "vellum book wove 155# short grain",
+    "basisWeightLb": 155,
+    "caliperMicrons": 1741,
+    "finish": "lustre",
+    "color": "natural",
+    "grain": "short",
+    "sheetSizes": [
+      {
+        "widthMicrons": 720118,
+        "heightMicrons": 1066364
+      },
+      {
+        "widthMicrons": 654957,
+        "heightMicrons": 930465
+      }
+    ],
+    "opacity": 0.898,
+    "recommendedPress": "half-web",
+    "notes": "Certified for two-up 24-page signatures with short grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0224",
+    "name": "vellum book wove 150# short grain",
+    "basisWeightLb": 150,
+    "caliperMicrons": 1689,
+    "finish": "lustre",
+    "color": "bright-white",
+    "grain": "short",
+    "sheetSizes": [
+      {
+        "widthMicrons": 753066,
+        "heightMicrons": 1050494
+      },
+      {
+        "widthMicrons": 657711,
+        "heightMicrons": 926716
+      }
+    ],
+    "opacity": 0.956,
+    "recommendedPress": "continuous-web",
+    "notes": "Certified for two-up 28-page signatures with short grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0225",
+    "name": "vellum book wove 118# short grain",
+    "basisWeightLb": 118,
+    "caliperMicrons": 1326,
+    "finish": "super-matt",
+    "color": "blue-white",
+    "grain": "short",
+    "sheetSizes": [
+      {
+        "widthMicrons": 750986,
+        "heightMicrons": 1049583
+      },
+      {
+        "widthMicrons": 652589,
+        "heightMicrons": 916086
+      }
+    ],
+    "opacity": 0.891,
+    "recommendedPress": "sheetfed-toner",
+    "notes": "Certified for two-up 32-page signatures with short grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0226",
+    "name": "vellum book wove 151# short grain",
+    "basisWeightLb": 151,
+    "caliperMicrons": 1704,
+    "finish": "silk",
+    "color": "natural",
+    "grain": "short",
+    "sheetSizes": [
+      {
+        "widthMicrons": 736652,
+        "heightMicrons": 1067633
+      },
+      {
+        "widthMicrons": 656494,
+        "heightMicrons": 930286
+      }
+    ],
+    "opacity": 0.972,
+    "recommendedPress": "sheetfed-offset",
+    "notes": "Certified for two-up 16-page signatures with short grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0227",
+    "name": "vellum book wove 155# long grain",
+    "basisWeightLb": 155,
+    "caliperMicrons": 1754,
+    "finish": "lustre",
+    "color": "cream",
+    "grain": "long",
+    "sheetSizes": [
+      {
+        "widthMicrons": 751607,
+        "heightMicrons": 1022297
+      },
+      {
+        "widthMicrons": 652719,
+        "heightMicrons": 922949
+      }
+    ],
+    "opacity": 0.906,
+    "recommendedPress": "half-web",
+    "notes": "Certified for two-up 20-page signatures with long grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0228",
+    "name": "vellum book wove 75# long grain",
+    "basisWeightLb": 75,
+    "caliperMicrons": 853,
+    "finish": "super-matt",
+    "color": "bright-white",
+    "grain": "long",
+    "sheetSizes": [
+      {
+        "widthMicrons": 739619,
+        "heightMicrons": 1029696
+      },
+      {
+        "widthMicrons": 641164,
+        "heightMicrons": 921694
+      }
+    ],
+    "opacity": 0.955,
+    "recommendedPress": "sheetfed-offset",
+    "notes": "Certified for two-up 24-page signatures with long grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0229",
+    "name": "vellum book wove 120# short grain",
+    "basisWeightLb": 120,
+    "caliperMicrons": 1355,
+    "finish": "super-matt",
+    "color": "bright-white",
+    "grain": "short",
+    "sheetSizes": [
+      {
+        "widthMicrons": 726859,
+        "heightMicrons": 1052721
+      },
+      {
+        "widthMicrons": 638753,
+        "heightMicrons": 915222
+      }
+    ],
+    "opacity": 0.895,
+    "recommendedPress": "half-web",
+    "notes": "Certified for two-up 28-page signatures with short grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0230",
+    "name": "vellum book wove 65# short grain",
+    "basisWeightLb": 65,
+    "caliperMicrons": 733,
+    "finish": "lustre",
+    "color": "blue-white",
+    "grain": "short",
+    "sheetSizes": [
+      {
+        "widthMicrons": 753177,
+        "heightMicrons": 1026125
+      },
+      {
+        "widthMicrons": 645578,
+        "heightMicrons": 921380
+      }
+    ],
+    "opacity": 0.943,
+    "recommendedPress": "sheetfed-offset",
+    "notes": "Certified for two-up 32-page signatures with short grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0231",
+    "name": "vellum book wove 125# long grain",
+    "basisWeightLb": 125,
+    "caliperMicrons": 1400,
+    "finish": "super-matt",
+    "color": "natural",
+    "grain": "long",
+    "sheetSizes": [
+      {
+        "widthMicrons": 722309,
+        "heightMicrons": 1033668
+      },
+      {
+        "widthMicrons": 647730,
+        "heightMicrons": 927750
+      }
+    ],
+    "opacity": 0.96,
+    "recommendedPress": "continuous-web",
+    "notes": "Certified for two-up 16-page signatures with long grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0232",
+    "name": "vellum book wove 101# short grain",
+    "basisWeightLb": 101,
+    "caliperMicrons": 1142,
+    "finish": "silk",
+    "color": "cream",
+    "grain": "short",
+    "sheetSizes": [
+      {
+        "widthMicrons": 739466,
+        "heightMicrons": 1059019
+      },
+      {
+        "widthMicrons": 657333,
+        "heightMicrons": 924574
+      }
+    ],
+    "opacity": 0.901,
+    "recommendedPress": "continuous-web",
+    "notes": "Certified for two-up 20-page signatures with short grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0233",
+    "name": "vellum book wove 107# long grain",
+    "basisWeightLb": 107,
+    "caliperMicrons": 1203,
+    "finish": "matt",
+    "color": "blue-white",
+    "grain": "long",
+    "sheetSizes": [
+      {
+        "widthMicrons": 744668,
+        "heightMicrons": 1032571
+      },
+      {
+        "widthMicrons": 650337,
+        "heightMicrons": 929421
+      }
+    ],
+    "opacity": 0.92,
+    "recommendedPress": "half-web",
+    "notes": "Certified for two-up 24-page signatures with long grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0234",
+    "name": "vellum book wove 90# long grain",
+    "basisWeightLb": 90,
+    "caliperMicrons": 1011,
+    "finish": "matt",
+    "color": "natural",
+    "grain": "long",
+    "sheetSizes": [
+      {
+        "widthMicrons": 755713,
+        "heightMicrons": 1065090
+      },
+      {
+        "widthMicrons": 642910,
+        "heightMicrons": 922646
+      }
+    ],
+    "opacity": 0.973,
+    "recommendedPress": "sheetfed-offset",
+    "notes": "Certified for two-up 28-page signatures with long grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0235",
+    "name": "vellum book wove 83# long grain",
+    "basisWeightLb": 83,
+    "caliperMicrons": 942,
+    "finish": "super-matt",
+    "color": "bright-white",
+    "grain": "long",
+    "sheetSizes": [
+      {
+        "widthMicrons": 725486,
+        "heightMicrons": 1057515
+      },
+      {
+        "widthMicrons": 649630,
+        "heightMicrons": 925967
+      }
+    ],
+    "opacity": 0.958,
+    "recommendedPress": "sheetfed-offset",
+    "notes": "Certified for two-up 32-page signatures with long grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0236",
+    "name": "vellum book wove 88# long grain",
+    "basisWeightLb": 88,
+    "caliperMicrons": 998,
+    "finish": "super-matt",
+    "color": "natural",
+    "grain": "long",
+    "sheetSizes": [
+      {
+        "widthMicrons": 739150,
+        "heightMicrons": 1043831
+      },
+      {
+        "widthMicrons": 648063,
+        "heightMicrons": 923661
+      }
+    ],
+    "opacity": 0.948,
+    "recommendedPress": "continuous-web",
+    "notes": "Certified for two-up 16-page signatures with long grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0237",
+    "name": "vellum book wove 148# long grain",
+    "basisWeightLb": 148,
+    "caliperMicrons": 1666,
+    "finish": "super-matt",
+    "color": "cream",
+    "grain": "long",
+    "sheetSizes": [
+      {
+        "widthMicrons": 750238,
+        "heightMicrons": 1032561
+      },
+      {
+        "widthMicrons": 646998,
+        "heightMicrons": 919516
+      }
+    ],
+    "opacity": 0.941,
+    "recommendedPress": "continuous-web",
+    "notes": "Certified for two-up 20-page signatures with long grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0238",
+    "name": "vellum book wove 128# long grain",
+    "basisWeightLb": 128,
+    "caliperMicrons": 1443,
+    "finish": "silk",
+    "color": "natural",
+    "grain": "long",
+    "sheetSizes": [
+      {
+        "widthMicrons": 728309,
+        "heightMicrons": 1037299
+      },
+      {
+        "widthMicrons": 644686,
+        "heightMicrons": 917842
+      }
+    ],
+    "opacity": 0.905,
+    "recommendedPress": "sheetfed-toner",
+    "notes": "Certified for two-up 24-page signatures with long grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0239",
+    "name": "vellum book wove 135# long grain",
+    "basisWeightLb": 135,
+    "caliperMicrons": 1524,
+    "finish": "matt",
+    "color": "cream",
+    "grain": "long",
+    "sheetSizes": [
+      {
+        "widthMicrons": 735946,
+        "heightMicrons": 1063135
+      },
+      {
+        "widthMicrons": 649781,
+        "heightMicrons": 917196
+      }
+    ],
+    "opacity": 0.909,
+    "recommendedPress": "half-web",
+    "notes": "Certified for two-up 28-page signatures with long grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0240",
+    "name": "vellum book wove 90# short grain",
+    "basisWeightLb": 90,
+    "caliperMicrons": 1013,
+    "finish": "matt",
+    "color": "bright-white",
+    "grain": "short",
+    "sheetSizes": [
+      {
+        "widthMicrons": 753361,
+        "heightMicrons": 1060428
+      },
+      {
+        "widthMicrons": 641954,
+        "heightMicrons": 928176
+      }
+    ],
+    "opacity": 0.883,
+    "recommendedPress": "continuous-web",
+    "notes": "Certified for two-up 32-page signatures with short grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0241",
+    "name": "vellum book wove 110# short grain",
+    "basisWeightLb": 110,
+    "caliperMicrons": 1244,
+    "finish": "matt",
+    "color": "cream",
+    "grain": "short",
+    "sheetSizes": [
+      {
+        "widthMicrons": 756864,
+        "heightMicrons": 1024807
+      },
+      {
+        "widthMicrons": 646065,
+        "heightMicrons": 929763
+      }
+    ],
+    "opacity": 0.939,
+    "recommendedPress": "continuous-web",
+    "notes": "Certified for two-up 16-page signatures with short grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0242",
+    "name": "vellum book wove 145# short grain",
+    "basisWeightLb": 145,
+    "caliperMicrons": 1634,
+    "finish": "matt",
+    "color": "natural",
+    "grain": "short",
+    "sheetSizes": [
+      {
+        "widthMicrons": 744289,
+        "heightMicrons": 1059285
+      },
+      {
+        "widthMicrons": 641685,
+        "heightMicrons": 929870
+      }
+    ],
+    "opacity": 0.964,
+    "recommendedPress": "continuous-web",
+    "notes": "Certified for two-up 20-page signatures with short grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0243",
+    "name": "vellum book wove 159# short grain",
+    "basisWeightLb": 159,
+    "caliperMicrons": 1784,
+    "finish": "super-matt",
+    "color": "cream",
+    "grain": "short",
+    "sheetSizes": [
+      {
+        "widthMicrons": 744628,
+        "heightMicrons": 1020364
+      },
+      {
+        "widthMicrons": 650595,
+        "heightMicrons": 923945
+      }
+    ],
+    "opacity": 0.9,
+    "recommendedPress": "sheetfed-offset",
+    "notes": "Certified for two-up 24-page signatures with short grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0244",
+    "name": "vellum book wove 159# short grain",
+    "basisWeightLb": 159,
+    "caliperMicrons": 1793,
+    "finish": "lustre",
+    "color": "cream",
+    "grain": "short",
+    "sheetSizes": [
+      {
+        "widthMicrons": 723415,
+        "heightMicrons": 1054266
+      },
+      {
+        "widthMicrons": 643346,
+        "heightMicrons": 928462
+      }
+    ],
+    "opacity": 0.972,
+    "recommendedPress": "continuous-web",
+    "notes": "Certified for two-up 28-page signatures with short grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0245",
+    "name": "vellum book wove 173# long grain",
+    "basisWeightLb": 173,
+    "caliperMicrons": 1947,
+    "finish": "silk",
+    "color": "natural",
+    "grain": "long",
+    "sheetSizes": [
+      {
+        "widthMicrons": 750152,
+        "heightMicrons": 1040102
+      },
+      {
+        "widthMicrons": 639370,
+        "heightMicrons": 933346
+      }
+    ],
+    "opacity": 0.943,
+    "recommendedPress": "continuous-web",
+    "notes": "Certified for two-up 32-page signatures with long grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0246",
+    "name": "vellum book wove 163# long grain",
+    "basisWeightLb": 163,
+    "caliperMicrons": 1838,
+    "finish": "lustre",
+    "color": "bright-white",
+    "grain": "long",
+    "sheetSizes": [
+      {
+        "widthMicrons": 731276,
+        "heightMicrons": 1040565
+      },
+      {
+        "widthMicrons": 639458,
+        "heightMicrons": 914955
+      }
+    ],
+    "opacity": 0.965,
+    "recommendedPress": "continuous-web",
+    "notes": "Certified for two-up 16-page signatures with long grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0247",
+    "name": "vellum book wove 166# long grain",
+    "basisWeightLb": 166,
+    "caliperMicrons": 1869,
+    "finish": "matt",
+    "color": "cream",
+    "grain": "long",
+    "sheetSizes": [
+      {
+        "widthMicrons": 734451,
+        "heightMicrons": 1030242
+      },
+      {
+        "widthMicrons": 649446,
+        "heightMicrons": 931456
+      }
+    ],
+    "opacity": 0.889,
+    "recommendedPress": "sheetfed-toner",
+    "notes": "Certified for two-up 20-page signatures with long grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0248",
+    "name": "vellum book wove 165# long grain",
+    "basisWeightLb": 165,
+    "caliperMicrons": 1857,
+    "finish": "matt",
+    "color": "natural",
+    "grain": "long",
+    "sheetSizes": [
+      {
+        "widthMicrons": 741255,
+        "heightMicrons": 1030528
+      },
+      {
+        "widthMicrons": 639346,
+        "heightMicrons": 919566
+      }
+    ],
+    "opacity": 0.96,
+    "recommendedPress": "sheetfed-toner",
+    "notes": "Certified for two-up 24-page signatures with long grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0249",
+    "name": "vellum book wove 139# short grain",
+    "basisWeightLb": 139,
+    "caliperMicrons": 1560,
+    "finish": "matt",
+    "color": "blue-white",
+    "grain": "short",
+    "sheetSizes": [
+      {
+        "widthMicrons": 732234,
+        "heightMicrons": 1033113
+      },
+      {
+        "widthMicrons": 653229,
+        "heightMicrons": 923015
+      }
+    ],
+    "opacity": 0.923,
+    "recommendedPress": "sheetfed-offset",
+    "notes": "Certified for two-up 28-page signatures with short grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0250",
+    "name": "vellum book wove 144# long grain",
+    "basisWeightLb": 144,
+    "caliperMicrons": 1619,
+    "finish": "lustre",
+    "color": "blue-white",
+    "grain": "long",
+    "sheetSizes": [
+      {
+        "widthMicrons": 759879,
+        "heightMicrons": 1044318
+      },
+      {
+        "widthMicrons": 652284,
+        "heightMicrons": 920756
+      }
+    ],
+    "opacity": 0.909,
+    "recommendedPress": "sheetfed-offset",
+    "notes": "Certified for two-up 32-page signatures with long grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0251",
+    "name": "vellum book wove 63# short grain",
+    "basisWeightLb": 63,
+    "caliperMicrons": 721,
+    "finish": "matt",
+    "color": "bright-white",
+    "grain": "short",
+    "sheetSizes": [
+      {
+        "widthMicrons": 735459,
+        "heightMicrons": 1022088
+      },
+      {
+        "widthMicrons": 652143,
+        "heightMicrons": 933344
+      }
+    ],
+    "opacity": 0.932,
+    "recommendedPress": "sheetfed-offset",
+    "notes": "Certified for two-up 16-page signatures with short grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0252",
+    "name": "vellum book wove 160# short grain",
+    "basisWeightLb": 160,
+    "caliperMicrons": 1801,
+    "finish": "lustre",
+    "color": "blue-white",
+    "grain": "short",
+    "sheetSizes": [
+      {
+        "widthMicrons": 757425,
+        "heightMicrons": 1036838
+      },
+      {
+        "widthMicrons": 644645,
+        "heightMicrons": 932906
+      }
+    ],
+    "opacity": 0.946,
+    "recommendedPress": "sheetfed-offset",
+    "notes": "Certified for two-up 20-page signatures with short grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0253",
+    "name": "vellum book wove 92# long grain",
+    "basisWeightLb": 92,
+    "caliperMicrons": 1036,
+    "finish": "matt",
+    "color": "bright-white",
+    "grain": "long",
+    "sheetSizes": [
+      {
+        "widthMicrons": 758716,
+        "heightMicrons": 1057149
+      },
+      {
+        "widthMicrons": 656872,
+        "heightMicrons": 928671
+      }
+    ],
+    "opacity": 0.94,
+    "recommendedPress": "sheetfed-toner",
+    "notes": "Certified for two-up 24-page signatures with long grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0254",
+    "name": "vellum book wove 60# long grain",
+    "basisWeightLb": 60,
+    "caliperMicrons": 675,
+    "finish": "silk",
+    "color": "bright-white",
+    "grain": "long",
+    "sheetSizes": [
+      {
+        "widthMicrons": 722976,
+        "heightMicrons": 1027911
+      },
+      {
+        "widthMicrons": 640589,
+        "heightMicrons": 927705
+      }
+    ],
+    "opacity": 0.962,
+    "recommendedPress": "sheetfed-offset",
+    "notes": "Certified for two-up 28-page signatures with long grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0255",
+    "name": "vellum book wove 179# short grain",
+    "basisWeightLb": 179,
+    "caliperMicrons": 2011,
+    "finish": "super-matt",
+    "color": "blue-white",
+    "grain": "short",
+    "sheetSizes": [
+      {
+        "widthMicrons": 758652,
+        "heightMicrons": 1026015
+      },
+      {
+        "widthMicrons": 639004,
+        "heightMicrons": 919832
+      }
+    ],
+    "opacity": 0.896,
+    "recommendedPress": "half-web",
+    "notes": "Certified for two-up 32-page signatures with short grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0256",
+    "name": "vellum book wove 68# long grain",
+    "basisWeightLb": 68,
+    "caliperMicrons": 778,
+    "finish": "silk",
+    "color": "cream",
+    "grain": "long",
+    "sheetSizes": [
+      {
+        "widthMicrons": 740294,
+        "heightMicrons": 1065713
+      },
+      {
+        "widthMicrons": 645752,
+        "heightMicrons": 930028
+      }
+    ],
+    "opacity": 0.971,
+    "recommendedPress": "half-web",
+    "notes": "Certified for two-up 16-page signatures with long grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0257",
+    "name": "vellum book wove 105# long grain",
+    "basisWeightLb": 105,
+    "caliperMicrons": 1184,
+    "finish": "super-matt",
+    "color": "natural",
+    "grain": "long",
+    "sheetSizes": [
+      {
+        "widthMicrons": 726196,
+        "heightMicrons": 1040990
+      },
+      {
+        "widthMicrons": 639642,
+        "heightMicrons": 915846
+      }
+    ],
+    "opacity": 0.946,
+    "recommendedPress": "sheetfed-offset",
+    "notes": "Certified for two-up 20-page signatures with long grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0258",
+    "name": "vellum book wove 94# long grain",
+    "basisWeightLb": 94,
+    "caliperMicrons": 1065,
+    "finish": "super-matt",
+    "color": "blue-white",
+    "grain": "long",
+    "sheetSizes": [
+      {
+        "widthMicrons": 736308,
+        "heightMicrons": 1049611
+      },
+      {
+        "widthMicrons": 641204,
+        "heightMicrons": 920455
+      }
+    ],
+    "opacity": 0.978,
+    "recommendedPress": "sheetfed-offset",
+    "notes": "Certified for two-up 24-page signatures with long grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0259",
+    "name": "vellum book wove 163# short grain",
+    "basisWeightLb": 163,
+    "caliperMicrons": 1832,
+    "finish": "lustre",
+    "color": "bright-white",
+    "grain": "short",
+    "sheetSizes": [
+      {
+        "widthMicrons": 738452,
+        "heightMicrons": 1048829
+      },
+      {
+        "widthMicrons": 639795,
+        "heightMicrons": 919983
+      }
+    ],
+    "opacity": 0.891,
+    "recommendedPress": "sheetfed-offset",
+    "notes": "Certified for two-up 28-page signatures with short grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0260",
+    "name": "vellum book wove 113# long grain",
+    "basisWeightLb": 113,
+    "caliperMicrons": 1282,
+    "finish": "lustre",
+    "color": "natural",
+    "grain": "long",
+    "sheetSizes": [
+      {
+        "widthMicrons": 737725,
+        "heightMicrons": 1039282
+      },
+      {
+        "widthMicrons": 640649,
+        "heightMicrons": 926632
+      }
+    ],
+    "opacity": 0.902,
+    "recommendedPress": "continuous-web",
+    "notes": "Certified for two-up 32-page signatures with long grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0261",
+    "name": "vellum book wove 98# short grain",
+    "basisWeightLb": 98,
+    "caliperMicrons": 1113,
+    "finish": "super-matt",
+    "color": "natural",
+    "grain": "short",
+    "sheetSizes": [
+      {
+        "widthMicrons": 755494,
+        "heightMicrons": 1020948
+      },
+      {
+        "widthMicrons": 654162,
+        "heightMicrons": 918222
+      }
+    ],
+    "opacity": 0.943,
+    "recommendedPress": "sheetfed-toner",
+    "notes": "Certified for two-up 16-page signatures with short grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0262",
+    "name": "vellum book wove 144# long grain",
+    "basisWeightLb": 144,
+    "caliperMicrons": 1628,
+    "finish": "silk",
+    "color": "natural",
+    "grain": "long",
+    "sheetSizes": [
+      {
+        "widthMicrons": 755431,
+        "heightMicrons": 1052540
+      },
+      {
+        "widthMicrons": 657495,
+        "heightMicrons": 931537
+      }
+    ],
+    "opacity": 0.902,
+    "recommendedPress": "continuous-web",
+    "notes": "Certified for two-up 20-page signatures with long grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0263",
+    "name": "vellum book wove 111# long grain",
+    "basisWeightLb": 111,
+    "caliperMicrons": 1246,
+    "finish": "lustre",
+    "color": "cream",
+    "grain": "long",
+    "sheetSizes": [
+      {
+        "widthMicrons": 757163,
+        "heightMicrons": 1058692
+      },
+      {
+        "widthMicrons": 646315,
+        "heightMicrons": 924306
+      }
+    ],
+    "opacity": 0.891,
+    "recommendedPress": "sheetfed-toner",
+    "notes": "Certified for two-up 24-page signatures with long grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0264",
+    "name": "vellum book wove 67# long grain",
+    "basisWeightLb": 67,
+    "caliperMicrons": 754,
+    "finish": "matt",
+    "color": "natural",
+    "grain": "long",
+    "sheetSizes": [
+      {
+        "widthMicrons": 740982,
+        "heightMicrons": 1021441
+      },
+      {
+        "widthMicrons": 657281,
+        "heightMicrons": 923444
+      }
+    ],
+    "opacity": 0.945,
+    "recommendedPress": "sheetfed-toner",
+    "notes": "Certified for two-up 28-page signatures with long grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0265",
+    "name": "vellum book wove 116# long grain",
+    "basisWeightLb": 116,
+    "caliperMicrons": 1307,
+    "finish": "silk",
+    "color": "bright-white",
+    "grain": "long",
+    "sheetSizes": [
+      {
+        "widthMicrons": 741442,
+        "heightMicrons": 1064550
+      },
+      {
+        "widthMicrons": 657713,
+        "heightMicrons": 915707
+      }
+    ],
+    "opacity": 0.917,
+    "recommendedPress": "half-web",
+    "notes": "Certified for two-up 32-page signatures with long grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0266",
+    "name": "vellum book wove 133# long grain",
+    "basisWeightLb": 133,
+    "caliperMicrons": 1504,
+    "finish": "silk",
+    "color": "cream",
+    "grain": "long",
+    "sheetSizes": [
+      {
+        "widthMicrons": 733836,
+        "heightMicrons": 1042006
+      },
+      {
+        "widthMicrons": 643526,
+        "heightMicrons": 917730
+      }
+    ],
+    "opacity": 0.929,
+    "recommendedPress": "sheetfed-offset",
+    "notes": "Certified for two-up 16-page signatures with long grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0267",
+    "name": "vellum book wove 92# long grain",
+    "basisWeightLb": 92,
+    "caliperMicrons": 1039,
+    "finish": "silk",
+    "color": "natural",
+    "grain": "long",
+    "sheetSizes": [
+      {
+        "widthMicrons": 747018,
+        "heightMicrons": 1039763
+      },
+      {
+        "widthMicrons": 641259,
+        "heightMicrons": 928726
+      }
+    ],
+    "opacity": 0.922,
+    "recommendedPress": "sheetfed-toner",
+    "notes": "Certified for two-up 20-page signatures with long grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0268",
+    "name": "vellum book wove 70# long grain",
+    "basisWeightLb": 70,
+    "caliperMicrons": 793,
+    "finish": "matt",
+    "color": "blue-white",
+    "grain": "long",
+    "sheetSizes": [
+      {
+        "widthMicrons": 724446,
+        "heightMicrons": 1045179
+      },
+      {
+        "widthMicrons": 651617,
+        "heightMicrons": 920389
+      }
+    ],
+    "opacity": 0.938,
+    "recommendedPress": "sheetfed-offset",
+    "notes": "Certified for two-up 24-page signatures with long grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0269",
+    "name": "vellum book wove 144# long grain",
+    "basisWeightLb": 144,
+    "caliperMicrons": 1629,
+    "finish": "matt",
+    "color": "cream",
+    "grain": "long",
+    "sheetSizes": [
+      {
+        "widthMicrons": 744991,
+        "heightMicrons": 1047671
+      },
+      {
+        "widthMicrons": 646934,
+        "heightMicrons": 930656
+      }
+    ],
+    "opacity": 0.967,
+    "recommendedPress": "sheetfed-toner",
+    "notes": "Certified for two-up 28-page signatures with long grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0270",
+    "name": "vellum book wove 165# long grain",
+    "basisWeightLb": 165,
+    "caliperMicrons": 1854,
+    "finish": "silk",
+    "color": "natural",
+    "grain": "long",
+    "sheetSizes": [
+      {
+        "widthMicrons": 726233,
+        "heightMicrons": 1064615
+      },
+      {
+        "widthMicrons": 649594,
+        "heightMicrons": 924195
+      }
+    ],
+    "opacity": 0.968,
+    "recommendedPress": "sheetfed-toner",
+    "notes": "Certified for two-up 32-page signatures with long grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0271",
+    "name": "vellum book wove 69# short grain",
+    "basisWeightLb": 69,
+    "caliperMicrons": 778,
+    "finish": "super-matt",
+    "color": "blue-white",
+    "grain": "short",
+    "sheetSizes": [
+      {
+        "widthMicrons": 743012,
+        "heightMicrons": 1054317
+      },
+      {
+        "widthMicrons": 647965,
+        "heightMicrons": 922071
+      }
+    ],
+    "opacity": 0.966,
+    "recommendedPress": "sheetfed-offset",
+    "notes": "Certified for two-up 16-page signatures with short grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0272",
+    "name": "vellum book wove 122# long grain",
+    "basisWeightLb": 122,
+    "caliperMicrons": 1372,
+    "finish": "silk",
+    "color": "cream",
+    "grain": "long",
+    "sheetSizes": [
+      {
+        "widthMicrons": 754088,
+        "heightMicrons": 1029154
+      },
+      {
+        "widthMicrons": 653361,
+        "heightMicrons": 918130
+      }
+    ],
+    "opacity": 0.942,
+    "recommendedPress": "half-web",
+    "notes": "Certified for two-up 20-page signatures with long grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0273",
+    "name": "vellum book wove 138# long grain",
+    "basisWeightLb": 138,
+    "caliperMicrons": 1560,
+    "finish": "lustre",
+    "color": "blue-white",
+    "grain": "long",
+    "sheetSizes": [
+      {
+        "widthMicrons": 740288,
+        "heightMicrons": 1039806
+      },
+      {
+        "widthMicrons": 648501,
+        "heightMicrons": 919368
+      }
+    ],
+    "opacity": 0.914,
+    "recommendedPress": "sheetfed-offset",
+    "notes": "Certified for two-up 24-page signatures with long grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0274",
+    "name": "vellum book wove 62# short grain",
+    "basisWeightLb": 62,
+    "caliperMicrons": 703,
+    "finish": "matt",
+    "color": "cream",
+    "grain": "short",
+    "sheetSizes": [
+      {
+        "widthMicrons": 722756,
+        "heightMicrons": 1062885
+      },
+      {
+        "widthMicrons": 657390,
+        "heightMicrons": 919644
+      }
+    ],
+    "opacity": 0.95,
+    "recommendedPress": "half-web",
+    "notes": "Certified for two-up 28-page signatures with short grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0275",
+    "name": "vellum book wove 148# long grain",
+    "basisWeightLb": 148,
+    "caliperMicrons": 1673,
+    "finish": "super-matt",
+    "color": "cream",
+    "grain": "long",
+    "sheetSizes": [
+      {
+        "widthMicrons": 728644,
+        "heightMicrons": 1030277
+      },
+      {
+        "widthMicrons": 647706,
+        "heightMicrons": 921539
+      }
+    ],
+    "opacity": 0.905,
+    "recommendedPress": "sheetfed-offset",
+    "notes": "Certified for two-up 32-page signatures with long grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0276",
+    "name": "vellum book wove 69# long grain",
+    "basisWeightLb": 69,
+    "caliperMicrons": 787,
+    "finish": "lustre",
+    "color": "cream",
+    "grain": "long",
+    "sheetSizes": [
+      {
+        "widthMicrons": 733063,
+        "heightMicrons": 1065808
+      },
+      {
+        "widthMicrons": 639051,
+        "heightMicrons": 931018
+      }
+    ],
+    "opacity": 0.93,
+    "recommendedPress": "sheetfed-toner",
+    "notes": "Certified for two-up 16-page signatures with long grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0277",
+    "name": "vellum book wove 110# short grain",
+    "basisWeightLb": 110,
+    "caliperMicrons": 1235,
+    "finish": "lustre",
+    "color": "blue-white",
+    "grain": "short",
+    "sheetSizes": [
+      {
+        "widthMicrons": 757427,
+        "heightMicrons": 1035217
+      },
+      {
+        "widthMicrons": 648689,
+        "heightMicrons": 921149
+      }
+    ],
+    "opacity": 0.918,
+    "recommendedPress": "sheetfed-toner",
+    "notes": "Certified for two-up 20-page signatures with short grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0278",
+    "name": "vellum book wove 129# short grain",
+    "basisWeightLb": 129,
+    "caliperMicrons": 1450,
+    "finish": "lustre",
+    "color": "blue-white",
+    "grain": "short",
+    "sheetSizes": [
+      {
+        "widthMicrons": 751290,
+        "heightMicrons": 1026621
+      },
+      {
+        "widthMicrons": 651853,
+        "heightMicrons": 924752
+      }
+    ],
+    "opacity": 0.949,
+    "recommendedPress": "sheetfed-offset",
+    "notes": "Certified for two-up 24-page signatures with short grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0279",
+    "name": "vellum book wove 138# short grain",
+    "basisWeightLb": 138,
+    "caliperMicrons": 1560,
+    "finish": "silk",
+    "color": "cream",
+    "grain": "short",
+    "sheetSizes": [
+      {
+        "widthMicrons": 754405,
+        "heightMicrons": 1038617
+      },
+      {
+        "widthMicrons": 645431,
+        "heightMicrons": 923282
+      }
+    ],
+    "opacity": 0.893,
+    "recommendedPress": "continuous-web",
+    "notes": "Certified for two-up 28-page signatures with short grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0280",
+    "name": "vellum book wove 62# long grain",
+    "basisWeightLb": 62,
+    "caliperMicrons": 701,
+    "finish": "super-matt",
+    "color": "natural",
+    "grain": "long",
+    "sheetSizes": [
+      {
+        "widthMicrons": 759813,
+        "heightMicrons": 1050216
+      },
+      {
+        "widthMicrons": 642572,
+        "heightMicrons": 919851
+      }
+    ],
+    "opacity": 0.92,
+    "recommendedPress": "sheetfed-offset",
+    "notes": "Certified for two-up 32-page signatures with long grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0281",
+    "name": "vellum book wove 118# long grain",
+    "basisWeightLb": 118,
+    "caliperMicrons": 1323,
+    "finish": "matt",
+    "color": "bright-white",
+    "grain": "long",
+    "sheetSizes": [
+      {
+        "widthMicrons": 740859,
+        "heightMicrons": 1055217
+      },
+      {
+        "widthMicrons": 645813,
+        "heightMicrons": 916419
+      }
+    ],
+    "opacity": 0.941,
+    "recommendedPress": "half-web",
+    "notes": "Certified for two-up 16-page signatures with long grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0282",
+    "name": "vellum book wove 91# long grain",
+    "basisWeightLb": 91,
+    "caliperMicrons": 1025,
+    "finish": "matt",
+    "color": "bright-white",
+    "grain": "long",
+    "sheetSizes": [
+      {
+        "widthMicrons": 742527,
+        "heightMicrons": 1055745
+      },
+      {
+        "widthMicrons": 641057,
+        "heightMicrons": 923013
+      }
+    ],
+    "opacity": 0.883,
+    "recommendedPress": "half-web",
+    "notes": "Certified for two-up 20-page signatures with long grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0283",
+    "name": "vellum book wove 170# short grain",
+    "basisWeightLb": 170,
+    "caliperMicrons": 1914,
+    "finish": "super-matt",
+    "color": "natural",
+    "grain": "short",
+    "sheetSizes": [
+      {
+        "widthMicrons": 745566,
+        "heightMicrons": 1028960
+      },
+      {
+        "widthMicrons": 640059,
+        "heightMicrons": 920348
+      }
+    ],
+    "opacity": 0.942,
+    "recommendedPress": "continuous-web",
+    "notes": "Certified for two-up 24-page signatures with short grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0284",
+    "name": "vellum book wove 75# short grain",
+    "basisWeightLb": 75,
+    "caliperMicrons": 853,
+    "finish": "silk",
+    "color": "blue-white",
+    "grain": "short",
+    "sheetSizes": [
+      {
+        "widthMicrons": 758062,
+        "heightMicrons": 1056785
+      },
+      {
+        "widthMicrons": 647588,
+        "heightMicrons": 926559
+      }
+    ],
+    "opacity": 0.884,
+    "recommendedPress": "sheetfed-offset",
+    "notes": "Certified for two-up 28-page signatures with short grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0285",
+    "name": "vellum book wove 110# long grain",
+    "basisWeightLb": 110,
+    "caliperMicrons": 1244,
+    "finish": "matt",
+    "color": "natural",
+    "grain": "long",
+    "sheetSizes": [
+      {
+        "widthMicrons": 749647,
+        "heightMicrons": 1044428
+      },
+      {
+        "widthMicrons": 649620,
+        "heightMicrons": 927574
+      }
+    ],
+    "opacity": 0.937,
+    "recommendedPress": "sheetfed-offset",
+    "notes": "Certified for two-up 32-page signatures with long grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0286",
+    "name": "vellum book wove 111# short grain",
+    "basisWeightLb": 111,
+    "caliperMicrons": 1250,
+    "finish": "lustre",
+    "color": "bright-white",
+    "grain": "short",
+    "sheetSizes": [
+      {
+        "widthMicrons": 749308,
+        "heightMicrons": 1037643
+      },
+      {
+        "widthMicrons": 649248,
+        "heightMicrons": 931637
+      }
+    ],
+    "opacity": 0.899,
+    "recommendedPress": "half-web",
+    "notes": "Certified for two-up 16-page signatures with short grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0287",
+    "name": "vellum book wove 116# long grain",
+    "basisWeightLb": 116,
+    "caliperMicrons": 1310,
+    "finish": "silk",
+    "color": "bright-white",
+    "grain": "long",
+    "sheetSizes": [
+      {
+        "widthMicrons": 753872,
+        "heightMicrons": 1061705
+      },
+      {
+        "widthMicrons": 646052,
+        "heightMicrons": 920993
+      }
+    ],
+    "opacity": 0.96,
+    "recommendedPress": "continuous-web",
+    "notes": "Certified for two-up 20-page signatures with long grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0288",
+    "name": "vellum book wove 160# long grain",
+    "basisWeightLb": 160,
+    "caliperMicrons": 1803,
+    "finish": "silk",
+    "color": "bright-white",
+    "grain": "long",
+    "sheetSizes": [
+      {
+        "widthMicrons": 732914,
+        "heightMicrons": 1029849
+      },
+      {
+        "widthMicrons": 656663,
+        "heightMicrons": 932558
+      }
+    ],
+    "opacity": 0.922,
+    "recommendedPress": "sheetfed-toner",
+    "notes": "Certified for two-up 24-page signatures with long grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0289",
+    "name": "vellum book wove 63# long grain",
+    "basisWeightLb": 63,
+    "caliperMicrons": 723,
+    "finish": "lustre",
+    "color": "cream",
+    "grain": "long",
+    "sheetSizes": [
+      {
+        "widthMicrons": 741733,
+        "heightMicrons": 1030355
+      },
+      {
+        "widthMicrons": 652564,
+        "heightMicrons": 932724
+      }
+    ],
+    "opacity": 0.898,
+    "recommendedPress": "sheetfed-toner",
+    "notes": "Certified for two-up 28-page signatures with long grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0290",
+    "name": "vellum book wove 168# short grain",
+    "basisWeightLb": 168,
+    "caliperMicrons": 1887,
+    "finish": "lustre",
+    "color": "bright-white",
+    "grain": "short",
+    "sheetSizes": [
+      {
+        "widthMicrons": 757570,
+        "heightMicrons": 1053983
+      },
+      {
+        "widthMicrons": 647660,
+        "heightMicrons": 919862
+      }
+    ],
+    "opacity": 0.969,
+    "recommendedPress": "half-web",
+    "notes": "Certified for two-up 32-page signatures with short grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0291",
+    "name": "vellum book wove 114# long grain",
+    "basisWeightLb": 114,
+    "caliperMicrons": 1293,
+    "finish": "lustre",
+    "color": "natural",
+    "grain": "long",
+    "sheetSizes": [
+      {
+        "widthMicrons": 727277,
+        "heightMicrons": 1038496
+      },
+      {
+        "widthMicrons": 644298,
+        "heightMicrons": 922677
+      }
+    ],
+    "opacity": 0.978,
+    "recommendedPress": "continuous-web",
+    "notes": "Certified for two-up 16-page signatures with long grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0292",
+    "name": "vellum book wove 131# long grain",
+    "basisWeightLb": 131,
+    "caliperMicrons": 1475,
+    "finish": "matt",
+    "color": "bright-white",
+    "grain": "long",
+    "sheetSizes": [
+      {
+        "widthMicrons": 758839,
+        "heightMicrons": 1060411
+      },
+      {
+        "widthMicrons": 641217,
+        "heightMicrons": 924942
+      }
+    ],
+    "opacity": 0.923,
+    "recommendedPress": "half-web",
+    "notes": "Certified for two-up 20-page signatures with long grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0293",
+    "name": "vellum book wove 136# short grain",
+    "basisWeightLb": 136,
+    "caliperMicrons": 1530,
+    "finish": "super-matt",
+    "color": "cream",
+    "grain": "short",
+    "sheetSizes": [
+      {
+        "widthMicrons": 745942,
+        "heightMicrons": 1058751
+      },
+      {
+        "widthMicrons": 655401,
+        "heightMicrons": 919638
+      }
+    ],
+    "opacity": 0.894,
+    "recommendedPress": "sheetfed-toner",
+    "notes": "Certified for two-up 24-page signatures with short grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0294",
+    "name": "vellum book wove 174# long grain",
+    "basisWeightLb": 174,
+    "caliperMicrons": 1951,
+    "finish": "super-matt",
+    "color": "bright-white",
+    "grain": "long",
+    "sheetSizes": [
+      {
+        "widthMicrons": 745356,
+        "heightMicrons": 1049194
+      },
+      {
+        "widthMicrons": 656887,
+        "heightMicrons": 923257
+      }
+    ],
+    "opacity": 0.895,
+    "recommendedPress": "sheetfed-toner",
+    "notes": "Certified for two-up 28-page signatures with long grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0295",
+    "name": "vellum book wove 135# long grain",
+    "basisWeightLb": 135,
+    "caliperMicrons": 1529,
+    "finish": "silk",
+    "color": "bright-white",
+    "grain": "long",
+    "sheetSizes": [
+      {
+        "widthMicrons": 738854,
+        "heightMicrons": 1036550
+      },
+      {
+        "widthMicrons": 648285,
+        "heightMicrons": 926917
+      }
+    ],
+    "opacity": 0.881,
+    "recommendedPress": "sheetfed-offset",
+    "notes": "Certified for two-up 32-page signatures with long grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0296",
+    "name": "vellum book wove 76# short grain",
+    "basisWeightLb": 76,
+    "caliperMicrons": 866,
+    "finish": "silk",
+    "color": "natural",
+    "grain": "short",
+    "sheetSizes": [
+      {
+        "widthMicrons": 740729,
+        "heightMicrons": 1046164
+      },
+      {
+        "widthMicrons": 650254,
+        "heightMicrons": 926017
+      }
+    ],
+    "opacity": 0.893,
+    "recommendedPress": "sheetfed-offset",
+    "notes": "Certified for two-up 16-page signatures with short grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0297",
+    "name": "vellum book wove 171# short grain",
+    "basisWeightLb": 171,
+    "caliperMicrons": 1918,
+    "finish": "super-matt",
+    "color": "bright-white",
+    "grain": "short",
+    "sheetSizes": [
+      {
+        "widthMicrons": 752254,
+        "heightMicrons": 1049619
+      },
+      {
+        "widthMicrons": 639126,
+        "heightMicrons": 930488
+      }
+    ],
+    "opacity": 0.948,
+    "recommendedPress": "sheetfed-toner",
+    "notes": "Certified for two-up 20-page signatures with short grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0298",
+    "name": "vellum book wove 138# long grain",
+    "basisWeightLb": 138,
+    "caliperMicrons": 1549,
+    "finish": "silk",
+    "color": "bright-white",
+    "grain": "long",
+    "sheetSizes": [
+      {
+        "widthMicrons": 731042,
+        "heightMicrons": 1062404
+      },
+      {
+        "widthMicrons": 645969,
+        "heightMicrons": 920345
+      }
+    ],
+    "opacity": 0.954,
+    "recommendedPress": "sheetfed-offset",
+    "notes": "Certified for two-up 24-page signatures with long grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0299",
+    "name": "vellum book wove 76# long grain",
+    "basisWeightLb": 76,
+    "caliperMicrons": 869,
+    "finish": "super-matt",
+    "color": "cream",
+    "grain": "long",
+    "sheetSizes": [
+      {
+        "widthMicrons": 729126,
+        "heightMicrons": 1037974
+      },
+      {
+        "widthMicrons": 640532,
+        "heightMicrons": 921565
+      }
+    ],
+    "opacity": 0.906,
+    "recommendedPress": "sheetfed-offset",
+    "notes": "Certified for two-up 28-page signatures with long grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0300",
+    "name": "vellum book wove 145# long grain",
+    "basisWeightLb": 145,
+    "caliperMicrons": 1642,
+    "finish": "silk",
+    "color": "bright-white",
+    "grain": "long",
+    "sheetSizes": [
+      {
+        "widthMicrons": 747214,
+        "heightMicrons": 1062217
+      },
+      {
+        "widthMicrons": 657713,
+        "heightMicrons": 925381
+      }
+    ],
+    "opacity": 0.973,
+    "recommendedPress": "sheetfed-toner",
+    "notes": "Certified for two-up 32-page signatures with long grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0301",
+    "name": "vellum book wove 132# long grain",
+    "basisWeightLb": 132,
+    "caliperMicrons": 1480,
+    "finish": "super-matt",
+    "color": "cream",
+    "grain": "long",
+    "sheetSizes": [
+      {
+        "widthMicrons": 743423,
+        "heightMicrons": 1044227
+      },
+      {
+        "widthMicrons": 650149,
+        "heightMicrons": 914658
+      }
+    ],
+    "opacity": 0.954,
+    "recommendedPress": "half-web",
+    "notes": "Certified for two-up 16-page signatures with long grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0302",
+    "name": "vellum book wove 73# short grain",
+    "basisWeightLb": 73,
+    "caliperMicrons": 821,
+    "finish": "matt",
+    "color": "blue-white",
+    "grain": "short",
+    "sheetSizes": [
+      {
+        "widthMicrons": 756868,
+        "heightMicrons": 1059181
+      },
+      {
+        "widthMicrons": 638520,
+        "heightMicrons": 933705
+      }
+    ],
+    "opacity": 0.951,
+    "recommendedPress": "sheetfed-toner",
+    "notes": "Certified for two-up 20-page signatures with short grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0303",
+    "name": "vellum book wove 89# short grain",
+    "basisWeightLb": 89,
+    "caliperMicrons": 998,
+    "finish": "super-matt",
+    "color": "blue-white",
+    "grain": "short",
+    "sheetSizes": [
+      {
+        "widthMicrons": 757766,
+        "heightMicrons": 1055710
+      },
+      {
+        "widthMicrons": 640186,
+        "heightMicrons": 920483
+      }
+    ],
+    "opacity": 0.923,
+    "recommendedPress": "continuous-web",
+    "notes": "Certified for two-up 24-page signatures with short grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0304",
+    "name": "vellum book wove 167# short grain",
+    "basisWeightLb": 167,
+    "caliperMicrons": 1871,
+    "finish": "matt",
+    "color": "blue-white",
+    "grain": "short",
+    "sheetSizes": [
+      {
+        "widthMicrons": 747636,
+        "heightMicrons": 1047220
+      },
+      {
+        "widthMicrons": 655009,
+        "heightMicrons": 923489
+      }
+    ],
+    "opacity": 0.951,
+    "recommendedPress": "sheetfed-offset",
+    "notes": "Certified for two-up 28-page signatures with short grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0305",
+    "name": "vellum book wove 121# short grain",
+    "basisWeightLb": 121,
+    "caliperMicrons": 1369,
+    "finish": "super-matt",
+    "color": "cream",
+    "grain": "short",
+    "sheetSizes": [
+      {
+        "widthMicrons": 741514,
+        "heightMicrons": 1057489
+      },
+      {
+        "widthMicrons": 639113,
+        "heightMicrons": 922892
+      }
+    ],
+    "opacity": 0.913,
+    "recommendedPress": "continuous-web",
+    "notes": "Certified for two-up 32-page signatures with short grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0306",
+    "name": "vellum book wove 163# long grain",
+    "basisWeightLb": 163,
+    "caliperMicrons": 1843,
+    "finish": "super-matt",
+    "color": "natural",
+    "grain": "long",
+    "sheetSizes": [
+      {
+        "widthMicrons": 732697,
+        "heightMicrons": 1047739
+      },
+      {
+        "widthMicrons": 643550,
+        "heightMicrons": 929472
+      }
+    ],
+    "opacity": 0.967,
+    "recommendedPress": "continuous-web",
+    "notes": "Certified for two-up 16-page signatures with long grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0307",
+    "name": "vellum book wove 93# short grain",
+    "basisWeightLb": 93,
+    "caliperMicrons": 1048,
+    "finish": "matt",
+    "color": "bright-white",
+    "grain": "short",
+    "sheetSizes": [
+      {
+        "widthMicrons": 757194,
+        "heightMicrons": 1051011
+      },
+      {
+        "widthMicrons": 648760,
+        "heightMicrons": 914598
+      }
+    ],
+    "opacity": 0.886,
+    "recommendedPress": "sheetfed-toner",
+    "notes": "Certified for two-up 20-page signatures with short grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0308",
+    "name": "vellum book wove 143# long grain",
+    "basisWeightLb": 143,
+    "caliperMicrons": 1607,
+    "finish": "super-matt",
+    "color": "blue-white",
+    "grain": "long",
+    "sheetSizes": [
+      {
+        "widthMicrons": 726731,
+        "heightMicrons": 1029764
+      },
+      {
+        "widthMicrons": 643608,
+        "heightMicrons": 932257
+      }
+    ],
+    "opacity": 0.908,
+    "recommendedPress": "continuous-web",
+    "notes": "Certified for two-up 24-page signatures with long grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0309",
+    "name": "vellum book wove 160# short grain",
+    "basisWeightLb": 160,
+    "caliperMicrons": 1807,
+    "finish": "lustre",
+    "color": "cream",
+    "grain": "short",
+    "sheetSizes": [
+      {
+        "widthMicrons": 736027,
+        "heightMicrons": 1024563
+      },
+      {
+        "widthMicrons": 652182,
+        "heightMicrons": 914894
+      }
+    ],
+    "opacity": 0.932,
+    "recommendedPress": "sheetfed-toner",
+    "notes": "Certified for two-up 28-page signatures with short grain feeding from the longer edge."
+  },
+  {
+    "id": "VP-PAPER-0310",
+    "name": "vellum book wove 98# long grain",
+    "basisWeightLb": 98,
+    "caliperMicrons": 1104,
+    "finish": "matt",
+    "color": "cream",
+    "grain": "long",
+    "sheetSizes": [
+      {
+        "widthMicrons": 756796,
+        "heightMicrons": 1053968
+      },
+      {
+        "widthMicrons": 645062,
