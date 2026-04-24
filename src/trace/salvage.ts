@@ -102,3 +102,106 @@ function fillParts(
     similar.set(key, pool);
   }
   function draw(s: Stock, part: string) {
+    const n = Math.min(s.remaining, needs.get(part)!);
+    if (n) {
+      pick(s, part, n);
+      needs.set(part, needs.get(part)! - n);
+    }
+  }
+  for (const part of needs.keys())
+    if (before.get(part) === after.get(part)) for (const s of same.get(part) ?? []) draw(s, part);
+  const cursors = new Map<string, number>();
+  for (const part of needs.keys()) {
+    const key = after.get(part)!,
+      pool = similar.get(key) ?? [];
+    let i = cursors.get(key) ?? 0;
+    while (needs.get(part)! && i < pool.length) {
+      draw(pool[i], part);
+      if (!pool[i].remaining) i++;
+    }
+    cursors.set(key, i);
+  }
+}
+export function salvageStacks(before: Plan, after: Plan, trace: ProductionTrace, input: unknown) {
+  const s = settings.parse(input);
+  if (before.jobId !== after.jobId || before.fingerprint !== trace.fingerprint)
+    throw new Error("Stack recovery requires the matching old traveler and revised job");
+  const bins = s.bins ? new Set(s.bins) : null;
+  const oldIds = identities(before),
+    newIds = identities(after);
+  const eligible = trace.batches.filter(
+    (b) => b.available > 0 && !b.held && (!bins || bins.has(b.bin))
+  );
+  const inventory = eligible.map((batch) => ({ batch, remaining: batch.available }));
+  const picks: SalvagePick[] = [];
+  const pick = (a: Stock, to: string, quantity: number, action: SalvagePick["action"]) => {
+    a.remaining -= quantity;
+    picks.push({ batch: a.batch.id, from: a.batch.part, to, bin: a.batch.bin, quantity, action });
+  };
+  const get = (stage: Batch["stage"]) => inventory.filter((i) => i.batch.stage === stage);
+  let books = s.copies;
+  const identical =
+    oldIds.book === newIds.book &&
+    !!s.finished &&
+    s.finished.oldCover === s.finished.newCover &&
+    s.finished.oldBinding === s.finished.newBinding;
+  if (identical) {
+    if (s.cartons === "whole") {
+      for (const c of wholeCartons(get("package"), books, s.cartonSearchLimit)) {
+        const n = c.remaining;
+        pick(c, after.jobId, n, "use-carton");
+        books -= n;
+      }
+    }
+    for (const stock of get("book")) {
+      const n = Math.min(books, stock.remaining);
+      if (n) pick(stock, after.jobId, n, "use-book");
+      books -= n;
+    }
+    if (s.cartons === "open") {
+      for (const stock of get("package")) {
+        const n = Math.min(books, stock.remaining);
+        if (n) pick(stock, after.jobId, n, n === stock.remaining ? "use-carton" : "open-carton");
+        books -= n;
+      }
+    }
+  }
+  const neededSigs = new Map(after.signatures.map((sig) => [String(sig.number), books]));
+  fillParts(get("signature"), neededSigs, oldIds.signature, newIds.signature, (a, to, n) =>
+    pick(a, to, n, "use-signature")
+  );
+  const neededForms = new Map(
+    after.sheets.map((f) => [f.id, neededSigs.get(String(f.signature))!])
+  );
+  fillParts(get("duplex"), neededForms, oldIds.duplex, newIds.duplex, (a, to, n) =>
+    pick(a, to, n, "use-duplex")
+  );
+  fillParts(get("front"), neededForms, oldIds.front, newIds.front, (a, to, n) =>
+    pick(a, to, n, "back-only")
+  );
+  return {
+    from: before.fingerprint,
+    to: after.fingerprint,
+    order: trace.order,
+    copies: s.copies,
+    bind: books,
+    gather: [...neededSigs]
+      .filter(([, quantity]) => quantity)
+      .map(([signature, quantity]) => ({ signature: Number(signature), quantity })),
+    printBoth: [...neededForms]
+      .filter(([, quantity]) => quantity)
+      .map(([sheet, quantity]) => ({ sheet, quantity })),
+    picks,
+    remaining: inventory
+      .filter((a) => a.remaining)
+      .map((a) => ({
+        batch: a.batch.id,
+        stage: a.batch.stage,
+        bin: a.batch.bin,
+        quantity: a.remaining,
+      })),
+    held: trace.batches
+      .filter((b) => b.held && b.available)
+      .map((b) => ({ batch: b.id, bin: b.bin, quantity: b.available })),
+  };
+}
