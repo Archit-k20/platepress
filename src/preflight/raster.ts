@@ -191,3 +191,195 @@ function colorPlan(
         for (let i = 0; i < outChannels; i++) {
           out[i] = Math.min(
             1,
+            Math.max(0, ranges[i * 2] + (input[i] / maxCode) * (ranges[i * 2 + 1] - ranges[i * 2]))
+          );
+        }
+    },
+  };
+}
+function inspectImage(
+  image: PDFStream,
+  resources: PDFDict | undefined,
+  config: z.infer<typeof configSchema>,
+  budget: { pixels: number; bytes: number }
+): PixelInspection {
+  const width = numberAt(image.dict, "Width") ?? 0,
+    height = numberAt(image.dict, "Height") ?? 0;
+  const pixelCount = width * height;
+  if (
+    !Number.isSafeInteger(pixelCount) ||
+    width < 1 ||
+    height < 1 ||
+    !Number.isInteger(width) ||
+    !Number.isInteger(height)
+  )
+    throw new Error("Invalid image dimensions");
+  if (pixelCount > budget.pixels) throw new Error("Job pixel budget exceeded");
+  const mask = boolAt(image.dict, "ImageMask") ?? false,
+    bits = depth(numberAt(image.dict, "BitsPerComponent") ?? (mask ? 1 : undefined));
+  if (mask && bits !== 1) throw new Error("Stencil must contain one-bit samples");
+  const plan = colorPlan(image, resources, bits, mask);
+  const layout: RasterLayout = { width, height, channels: plan.channels, bits };
+  const expected = packedRowBytes(width, plan.channels, bits) * height;
+  if (expected > budget.bytes) throw new Error("Job decoded image byte budget exceeded");
+  const predictor = prediction(image.dict);
+  const rows =
+    predictor.code >= 10
+      ? expected / packedRowBytes(predictor.columns, predictor.colors, predictor.bits)
+      : 0;
+  if (!Number.isInteger(rows)) throw new Error("PNG predictor dimensions disagree");
+  const data = undoPrediction(streamBytes(image, expected + rows), predictor, expected);
+  budget.pixels -= pixelCount;
+  budget.bytes -= expected;
+  const channels = plan.labels.map((name) => ({
+    name,
+    minimum: 1,
+    maximum: 0,
+    mean: 0,
+    histogram: Array<number>(config.bins).fill(0),
+  }));
+  const out = Array<number>(channels.length);
+  const additive = plan.model === "DeviceRGB" || plan.model === "DeviceGray";
+  const ink = plan.model === "DeviceCMYK";
+  let marked = 0,
+    paper = 0,
+    neutral = 0,
+    sumCoverage = 0,
+    maximum = -1,
+    overLimit = 0;
+  let peak = { x: 0, y: 0, channels: [] as number[] };
+  rasterPixels(layout, data, (x, y, input) => {
+    plan.convert(input, out);
+    let total = 0;
+    for (let i = 0; i < channels.length; i++) {
+      const value = out[i],
+        s = channels[i];
+      s.minimum = Math.min(s.minimum, value);
+      s.maximum = Math.max(s.maximum, value);
+      s.mean += value;
+      s.histogram[Math.min(config.bins - 1, Math.floor(value * config.bins))]++;
+      total += value;
+    }
+    if (mask && out[0] === 0) marked++;
+    if (ink) {
+      if (total === 0) paper++;
+      const percent = total * 100;
+      sumCoverage += percent;
+      if (percent > maximum) {
+        maximum = percent;
+        peak = { x, y, channels: [...out] };
+      }
+      if (percent > config.inkLimit) overLimit++;
+    } else if (additive) {
+      if (out.every((v) => v === 1)) paper++;
+      if (out.every((v) => v === out[0])) neutral++;
+    }
+  });
+  for (const c of channels) c.mean /= pixelCount;
+  return {
+    width,
+    height,
+    bits,
+    model: plan.model,
+    decodedBytes: expected,
+    channels,
+    paperWhite: ink || additive ? paper : null,
+    neutral: additive ? neutral : null,
+    inkCoverage: ink
+      ? {
+          maximumPercent: maximum,
+          meanPercent: sumCoverage / pixelCount,
+          overLimit,
+          limit: config.inkLimit,
+          peak,
+        }
+      : null,
+    stencil: mask ? { marked, clear: pixelCount - marked } : null,
+  };
+}
+export interface RasterEntry {
+  page: number;
+  path: string;
+  occurrences: number;
+  inline: boolean;
+  facts: PixelInspection | null;
+  reason: string | null;
+}
+export async function inspectRasters(bytes: Uint8Array, options: unknown = {}) {
+  const config = configSchema.parse(options);
+  const facts = await analyzePdf(bytes, config.pages ? { pages: config.pages } : {});
+  const pdf = await PDFDocument.load(bytes, { updateMetadata: false });
+  const entries: RasterEntry[] = [],
+    budget = { pixels: config.maxPixels, bytes: config.maxDecodedBytes };
+  let processComplete = facts.issues.every((i) => !i.incomplete);
+  const cache = new WeakMap<
+    PDFStream,
+    Map<PDFDict | undefined, { result: PixelInspection | null; reason: string | null }>
+  >();
+  for (const page of facts.pages) {
+    if (page.issues.some((i) => i.incomplete)) processComplete = false;
+    const uses = new Map<string, ImageUse[]>();
+    for (const image of page.images) {
+      const key = image.inline ? image.path + "@" + image.offset : image.path;
+      const group = uses.get(key);
+      if (group) group.push(image);
+      else uses.set(key, [image]);
+    }
+    for (const [path, usesAt] of uses) {
+      const sample = usesAt[0],
+        record: RasterEntry = {
+          page: page.number,
+          path,
+          occurrences: usesAt.length,
+          inline: sample.inline,
+          facts: null,
+          reason: null,
+        };
+      entries.push(record);
+      if (sample.inline) {
+        record.reason = "Inline-image pixel payload is unavailable";
+        continue;
+      }
+      let resources = pdf.getPage(page.number - 1).node.Resources(),
+        image: PDFStream | undefined;
+      // Resolve names with the precise path collected during the graphics walk.
+      const segments = path.slice(5).split("/").map(decodeURIComponent);
+      for (const [i, segment] of segments.entries()) {
+        const obj = resource(resources, "XObject", segment);
+        if (!(obj instanceof PDFStream)) break;
+        if (i === segments.length - 1) {
+          image = obj;
+          break;
+        }
+        resources = dictAt(obj.dict, "Resources") ?? resources;
+      }
+      if (!image) {
+        record.reason = "Image resource cannot be located";
+        continue;
+      }
+      let byContext = cache.get(image);
+      if (!byContext) cache.set(image, (byContext = new Map()));
+      let result = byContext.get(resources);
+      if (!result) {
+        let data: PixelInspection | null = null,
+          reason: string | null = null;
+        try {
+          data = inspectImage(image, resources, config, budget);
+        } catch (e) {
+          reason = e instanceof Error ? e.message : String(e);
+        }
+        result = { result: data, reason };
+        byContext.set(resources, result);
+      }
+      record.facts = result.result;
+      record.reason = result.reason;
+    }
+  }
+  return {
+    sha256: facts.sha256,
+    complete: processComplete && entries.every((e) => e.facts !== null),
+    entries,
+    pixelsDecoded: config.maxPixels - budget.pixels,
+    bytesDecoded: config.maxDecodedBytes - budget.bytes,
+  };
+}
