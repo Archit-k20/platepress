@@ -122,3 +122,125 @@ export function spectrophotometer(input: unknown) {
       const mid = (grid[i] + grid[i - 1]) / 2,
         span = (grid[i] - grid[i - 1]) / 2;
       for (const x of [mid - span / Math.sqrt(3), mid + span / Math.sqrt(3)]) {
+        const energy = span * sampleAt(lamp.wavelengths, lamp.values, x);
+        const weight = [obs.x, obs.y, obs.z].map(
+          (v) => energy * sampleAt(obs.wavelengths, v, x)
+        ) as Lab;
+        points.push({ x, weight });
+      }
+    }
+    return points;
+  }
+  const base = weights(baseGrid),
+    sum: Lab = [0, 0, 0];
+  for (const k of base) for (let i = 0; i < 3; i++) sum[i] += k.weight[i];
+  if (sum.some((x) => x <= 0))
+    throw new Error("Illuminant and observer produce zero tristimulus for the reference white");
+  const white = sum.map((x) => x / sum[1]) as Lab;
+  let cachedAxis: readonly number[] | null = null,
+    cache = base;
+  function measure(s: Spectrum) {
+    checkSeries(s.wavelengths, s.values, "Reflectance");
+    if (
+      !cachedAxis ||
+      cachedAxis.length !== s.wavelengths.length ||
+      !s.wavelengths.every((w, i) => w === cachedAxis![i])
+    ) {
+      cache = weights(knots(range, [baseGrid, s.wavelengths]));
+      cachedAxis = [...s.wavelengths];
+    }
+    const xyz: Lab = [0, 0, 0];
+    for (const k of cache) {
+      const r = sampleAt(s.wavelengths, s.values, k.x);
+      for (let i = 0; i < 3; i++) xyz[i] += (k.weight[i] * r) / sum[1];
+    }
+    return { xyz, lab: labFromXyz(xyz, white) };
+  }
+  return { name: c.name, range, white, measure };
+}
+export function spectralDifference(a: Spectrum, b: Spectrum, range?: [number, number]) {
+  checkSeries(a.wavelengths, a.values, "Reference");
+  checkSeries(b.wavelengths, b.values, "Measured");
+  const lo = range?.[0] ?? Math.max(a.wavelengths[0], b.wavelengths[0]);
+  const hi = range?.[1] ?? Math.min(a.wavelengths.at(-1)!, b.wavelengths.at(-1)!);
+  const grid = knots([lo, hi], [a.wavelengths, b.wavelengths]);
+  const differences = grid.map(
+    (w) => sampleAt(b.wavelengths, b.values, w) - sampleAt(a.wavelengths, a.values, w)
+  );
+  let energy = 0,
+    signed = 0,
+    absolute = 0,
+    worst = 0;
+  const crossings: number[] = [];
+  for (let i = 1; i < grid.length; i++) {
+    const length = grid[i] - grid[i - 1],
+      first = differences[i - 1],
+      last = differences[i];
+    energy += (length * (first ** 2 + first * last + last ** 2)) / 3;
+    signed += (length * (first + last)) / 2;
+    if (first * last < 0) {
+      const offset = (length * Math.abs(first)) / (Math.abs(first) + Math.abs(last));
+      crossings.push(grid[i - 1] + offset);
+      absolute += (offset * Math.abs(first) + (length - offset) * Math.abs(last)) / 2;
+    } else {
+      absolute += (length * (Math.abs(first) + Math.abs(last))) / 2;
+      if (!first && i > 1 && differences[i - 2] * last < 0) crossings.push(grid[i - 1]);
+    }
+    if (Math.abs(last) > Math.abs(differences[worst])) worst = i;
+  }
+  return {
+    range: [lo, hi],
+    rms: Math.sqrt(energy / (hi - lo)),
+    meanDifference: signed / (hi - lo),
+    meanAbsolute: absolute / (hi - lo),
+    peak: { wavelength: grid[worst], difference: differences[worst] },
+    crossings,
+  };
+}
+export function compareSpectralCharts(
+  reference: CgatsTable,
+  measured: CgatsTable,
+  conditions: unknown[]
+) {
+  if (!conditions.length || conditions.length > 32)
+    throw new Error("Supply one to 32 viewing conditions");
+  const instruments = conditions.map(spectrophotometer);
+  if (new Set(instruments.map((x) => x.name)).size !== instruments.length)
+    throw new Error("Viewing condition names must be unique");
+  const targets = reflectanceChart(reference),
+    readings = new Map(reflectanceChart(measured).map((p) => [p.id, p.spectrum]));
+  if (targets.length !== readings.size) throw new Error("Spectral chart patch sets differ");
+  if (!targets.length) throw new Error("Empty spectral chart");
+  const patches = targets.map(({ id, spectrum }) => {
+    const actual = readings.get(id);
+    if (!actual) throw new Error("Missing spectral measurement " + id);
+    const under = instruments.map((instrument) => {
+      const target = instrument.measure(spectrum),
+        result = instrument.measure(actual);
+      return {
+        condition: instrument.name,
+        reference: target,
+        measured: result,
+        delta: colorDifference(target.lab, result.lab).delta,
+      };
+    });
+    const deltas = under.map((it) => it.delta);
+    return {
+      id,
+      spectral: spectralDifference(spectrum, actual),
+      under,
+      deltaRange: Math.max(...deltas) - Math.min(...deltas),
+    };
+  });
+  return {
+    conditions: instruments.map((m, i) => ({
+      name: m.name,
+      white: m.white,
+      range: m.range,
+      delta: distribution(patches.map((p) => p.under[i].delta)),
+    })),
+    patches,
+    deltaRange: distribution(patches.map((p) => p.deltaRange)),
+    spectralRms: distribution(patches.map((p) => p.spectral.rms)),
+  };
+}
