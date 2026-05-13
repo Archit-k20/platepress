@@ -105,3 +105,108 @@ describe("paper sourcing", () => {
   it("prices marginal bands independently and validates selected offers on issue", () => {
     const parsed = requestSchema.parse(raw()),
       o = parsed.offers[1];
+    expect(goodsCost({ ...o, pricing: "graduated" }, 4)).toBe(3900);
+    expect(goodsCost(o, 4)).toBe(3600);
+    expect(() => issueOrders(raw(), [{ offer: "mill-cover", packs: 1 }])).toThrow(
+      /Missing purchase stock/
+    );
+    expect(() => issueOrders(raw(), [{ offer: "mill-cover", packs: 2 }])).toThrow(/pack count/);
+  });
+  it("uses exact rounding at invoice boundaries even near integer limits", () => {
+    expect([1, 2, 3].map((n) => prorate(100, n, 3))).toEqual([33, 67, 100]);
+    expect(prorate(Number.MAX_SAFE_INTEGER, 2, 2)).toBe(Number.MAX_SAFE_INTEGER);
+  });
+});
+describe("receiving and matching", () => {
+  it("carries accepted, held, refused and cancelled sheets to separate balances", () => {
+    const events = [
+      received,
+      inspection,
+      {
+        id: "refused",
+        kind: "refuse",
+        quantity: 50,
+        stock: "text",
+        at: at(12),
+        deliveryNote: "T2",
+        reason: "wrong caliper",
+      },
+      {
+        id: "cancel",
+        kind: "cancel",
+        quantity: 100,
+        stock: "text",
+        at: at(13),
+        reason: "replanned run",
+      },
+    ];
+    const before = receivingDesk({ order: order(), events }, at(10));
+    expect(before.lines.find((l) => l.stock === "text")).toMatchObject({
+      open: 100,
+      held: 300,
+      accepted: 0,
+      receivedValue: 0,
+    });
+    const after = receivingDesk({ order: order(), events: [...events, received] });
+    expect(after.lines.find((l) => l.stock === "text")).toMatchObject({
+      open: 0,
+      held: 0,
+      accepted: 300,
+      refused: 50,
+      cancelled: 100,
+      receivedValue: 2700,
+    });
+  });
+  it("publishes physical movements once and reopens rejected sheets for a replacement", () => {
+    const events = [received, { ...inspection, decision: "reject" }];
+    const log = { order: order(), events };
+    const journal = postPurchaseStock(empty, log);
+    expect(postPurchaseStock(journal, log)).toEqual(journal);
+    expect(inventoryAt(journal).totals[0]).toMatchObject({ onHand: 0, usable: 0 });
+    expect(receivingDesk(log).lines.find((l) => l.stock === "text")).toMatchObject({
+      open: 400,
+      refused: 300,
+    });
+    expect(() =>
+      receivingDesk({ ...log, events: [received, { ...received, quantity: 1 }] })
+    ).toThrow(/Conflicting purchase event/);
+  });
+  it("rejects overreceipt and receipts out of event order without mutating inputs", () => {
+    const log = { order: order(), events: [received] };
+    expect(() =>
+      postPurchaseStock(empty, {
+        ...log,
+        events: [received, { ...received, id: "other", lot: "T2" }],
+      })
+    ).toThrow(/open balance/);
+    expect(empty.transactions).toHaveLength(0);
+    expect(() =>
+      receivingDesk({ ...log, events: [received, { ...inspection, at: at(9) }] })
+    ).toThrow(/Out-of-order/);
+  });
+  it("matches against released quantities at the invoice time and holds a whole discrepant bill", () => {
+    const log = { order: order(), events: [received, inspection] };
+    const early = invoice("early", 10, 200, 1800),
+      bad = invoice("overcharge", 11, 100, 925),
+      ok = invoice("final", 12, 300, 2700);
+    const report = matchInvoices(log, { invoices: [ok, early, bad, ok] });
+    expect(report.approved).toBe(2700);
+    expect(report.held).toBe(2725);
+    expect(report.decisions.map((d) => d.findings.map((f) => f.code))).toEqual([
+      ["quantity"],
+      ["price"],
+      [],
+    ]);
+    expect(report.unbilled.find((l) => l.stock === "text")?.available).toBe(0);
+  });
+  it("applies tolerance to line value and never reuses matched sheets", () => {
+    const log = { order: order(), events: [received, inspection] };
+    const a = invoice("a", 11, 200, 1810),
+      b = invoice("b", 12, 150, 1350);
+    const report = matchInvoices(log, { invoices: [a, b], tolerance: { absolute: 10 } });
+    expect(report.decisions[0].status).toBe("approved");
+    expect(report.decisions[1].findings).toEqual([
+      { code: "quantity", stock: "text", expected: 100, actual: 150 },
+    ]);
+  });
+});
