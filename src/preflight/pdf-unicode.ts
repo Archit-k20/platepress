@@ -117,3 +117,120 @@ function addCode(hex: string, step: number) {
   if (step) throw new Error("Unicode range exceeds destination width");
   return bytes;
 }
+export function compileToUnicode(data: Uint8Array) {
+  if (data.length > 8 * 1024 * 1024) throw new Error("ToUnicode CMap byte limit exceeded");
+  const list = tokens(Buffer.from(data).toString("latin1"));
+  const spaces: Range[] = [],
+    mappings: Mapping[] = [],
+    bases: string[] = [];
+  for (let i = 0; i < list.length; i++) {
+    const op = list[i].value;
+    if (op === "usecmap") {
+      bases.push(list[i - 1]?.value ?? "(unknown)");
+      continue;
+    }
+    if (!["begincodespacerange", "beginbfchar", "beginbfrange"].includes(op)) continue;
+    const count = list[i - 1]?.value ?? "";
+    if (!/^\d+$/.test(count) || Number(count) > 65536)
+      throw new Error("Invalid CMap block row count");
+    for (let j = 0; j < Number(count); j++) {
+      const a = hex(list[++i]);
+      if (op === "begincodespacerange") {
+        spaces.push(range(a, hex(list[++i])));
+        continue;
+      }
+      if (op === "beginbfchar") {
+        mappings.push({ ...range(a, a), to: destination(hex(list[++i])) });
+        continue;
+      }
+      const r = range(a, hex(list[++i])),
+        next = list[++i];
+      if (next?.value === "[") {
+        const to: string[] = [];
+        while (list[++i] && list[i].value !== "]") to.push(destination(hex(list[i])));
+        if (list[i]?.value !== "]" || to.length !== r.last - r.first + 1)
+          throw new Error("Unicode array length differs from source range");
+        mappings.push({ ...r, to });
+      } else mappings.push({ ...r, to: destination(hex(next)) });
+    }
+    if (list[++i]?.value !== op.replace("begin", "end"))
+      throw new Error("CMap block has a missing end marker or wrong row count");
+  }
+  const byLength = buckets(spaces, "codespace"),
+    byMapping = buckets(mappings, "Unicode mapping");
+  for (const [width, group] of byMapping)
+    for (const m of group) {
+      const first = find(byLength.get(width) ?? [], m.first),
+        last = find(byLength.get(width) ?? [], m.last);
+      if ((!first || first !== last) && !bases.length)
+        throw new Error("Unicode mapping lies outside declared codespace");
+    }
+  const widths = [...byLength.keys()].sort((a, b) => a - b);
+  // Cross-width prefix collisions would make code segmentation ambiguous.
+  for (let i = 0; i < widths.length; i++)
+    for (let j = i + 1; j < widths.length; j++) {
+      const short = byLength.get(widths[i])!,
+        factor = 256 ** (widths[j] - widths[i]);
+      for (const long of byLength.get(widths[j])!) {
+        const a = Math.floor(long.first / factor),
+          b = Math.floor(long.last / factor);
+        let lo = 0,
+          hi = short.length;
+        while (lo < hi) {
+          const k = (lo + hi) >> 1;
+          if (short[k].last < a) lo = k + 1;
+          else hi = k;
+        }
+        if (lo < short.length && short[lo].first <= b)
+          throw new Error("Ambiguous multibyte codespace prefix");
+      }
+    }
+  function decode(input: Uint8Array): DecodedCode[] {
+    if (input.length > 1_000_000) throw new Error("Encoded sample exceeds one million bytes");
+    const out: DecodedCode[] = [];
+    for (let at = 0; at < input.length;) {
+      let match = 0,
+        code = 0;
+      for (let length = 1; length <= 4 && at + length <= input.length; length++) {
+        code = code * 256 + input[at + length - 1];
+        if (find(byLength.get(length) ?? [], code)) {
+          match = length;
+          break;
+        }
+      }
+      const consumed = match || 1;
+      const row: DecodedCode = {
+        offset: at,
+        bytes: Buffer.from(input.subarray(at, at + consumed))
+          .toString("hex")
+          .toUpperCase(),
+        unicode: null,
+        status: match ? "unmapped" : "outside-codespace",
+      };
+      const mapping = match ? find(byMapping.get(match) ?? [], code) : undefined;
+      if (mapping) {
+        try {
+          const i = code - mapping.first;
+          const value =
+            typeof mapping.to === "string"
+              ? addCode(mapping.to, i)
+              : Buffer.from(mapping.to[i], "hex");
+          row.unicode = decoder.decode(value);
+          row.status = "mapped";
+        } catch {
+          row.status = "invalid-utf16";
+        }
+      }
+      out.push(row);
+      at += consumed;
+    }
+    return out;
+  }
+  return {
+    codespaces: spaces,
+    records: mappings.length,
+    mappedCodes: mappings.reduce((n, m) => n + m.last - m.first + 1, 0),
+    bases,
+    decode,
+  };
+}
