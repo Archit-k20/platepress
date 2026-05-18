@@ -355,3 +355,358 @@ export class PageScanner {
           paintPath(op, true, false);
           break;
         case "B":
+        case "B*":
+        case "b":
+        case "b*":
+          paintPath(op, true, true);
+          break;
+        case "BT":
+          if (textOpen) trouble(op, "Nested text object");
+          textOpen = true;
+          textMatrix = identity;
+          lineMatrix = identity;
+          break;
+        case "ET":
+          if (!textOpen) trouble(op, "Text end without begin");
+          textOpen = false;
+          break;
+        case "Tf": {
+          if (!key || typeof args[1] !== "number") {
+            trouble(op, "Invalid font selection");
+            break;
+          }
+          const font = asDict(resource(resources, "Font", key));
+          if (font) {
+            let desc = this.fonts.get(font);
+            if (!desc) {
+              desc = describeFont(font);
+              this.fonts.set(font, desc);
+            }
+            state.font = desc;
+          } else state.font = null;
+          state.fontSize = args[1];
+          break;
+        }
+        case "Tr":
+          if (exactlyNumbers(args, 1) && Number.isInteger(args[0]) && args[0] >= 0 && args[0] <= 7)
+            state.textMode = args[0];
+          else trouble(op, "Invalid text rendering mode");
+          break;
+        case "Tm":
+          if (exactlyNumbers(args, 6)) {
+            lineMatrix = args as unknown as Matrix;
+            textMatrix = lineMatrix;
+          } else trouble(op, "Invalid text matrix");
+          break;
+        case "TL":
+          if (exactlyNumbers(args, 1)) leading = args[0];
+          break;
+        case "Td":
+        case "TD":
+          if (exactlyNumbers(args, 2)) {
+            lineMatrix = concat(lineMatrix, [1, 0, 0, 1, args[0], args[1]]);
+            textMatrix = lineMatrix;
+            if (n === "TD") leading = -args[1];
+          } else trouble(op, "Invalid text displacement");
+          break;
+        case "T*":
+          lineMatrix = concat(lineMatrix, [1, 0, 0, 1, 0, -leading]);
+          textMatrix = lineMatrix;
+          break;
+        case "Tj":
+        case "TJ":
+        case "'":
+        case '"':
+          processText(op);
+          break;
+        case "gs": {
+          const gs = key ? asDict(resource(resources, "ExtGState", key)) : undefined;
+          if (!gs) {
+            trouble(op, "Unresolved graphics state " + key);
+            break;
+          }
+          this.applyExtendedState(gs, state, at(op.offset));
+          break;
+        }
+        case "sh": {
+          const shading = key ? asDict(resource(resources, "Shading", key)) : undefined;
+          if (!shading) {
+            trouble(op, "Unresolved shading " + key);
+            break;
+          }
+          this.page.colors.push({
+            ...at(op.offset),
+            space: describeColor(entry(shading, "ColorSpace"), resources),
+            purpose: "shading",
+            values: null,
+            overprint: state.fill.overprint,
+            paint: "sh",
+          });
+          this.page.paints++;
+          break;
+        }
+        case "Do": {
+          if (!key) {
+            trouble(op, "Missing XObject name");
+            break;
+          }
+          const obj = resource(resources, "XObject", key);
+          const location = { ...at(op.offset), path: path + "/" + encodeURIComponent(key) };
+          if (!(obj instanceof PDFStream)) {
+            this.issue(location, "missing-resource", "Unresolved XObject " + key, true);
+            break;
+          }
+          const subtype = nameAt(obj.dict, "Subtype");
+          if (subtype === "Image") {
+            this.image(location, state, {
+              width: numberAt(obj.dict, "Width"),
+              height: numberAt(obj.dict, "Height"),
+              bits: numberAt(obj.dict, "BitsPerComponent"),
+              mask: boolAt(obj.dict, "ImageMask") ?? false,
+              softMask: entry(obj.dict, "SMask") instanceof PDFStream,
+              interpolate: boolAt(obj.dict, "Interpolate") ?? false,
+              color: describeColor(entry(obj.dict, "ColorSpace"), resources),
+              filters: filters(obj.dict),
+              inline: false,
+            });
+          } else if (subtype === "Form") {
+            this.form(obj, resources, state, location, depth);
+          } else
+            this.issue(
+              location,
+              "unsupported-xobject",
+              "Unsupported XObject subtype " + String(subtype),
+              true
+            );
+          break;
+        }
+        case "BI":
+          this.inlineImage(args[0] as DictToken, resources, state, at(op.offset));
+          break;
+        case "BMC":
+        case "BDC":
+          marked.push(key ?? "unknown");
+          break;
+        case "EMC":
+          if (!marked.pop()) trouble(op, "Marked-content end without begin");
+          break;
+        case "BX":
+          compatibility++;
+          break;
+        case "EX":
+          if (compatibility) compatibility--;
+          else trouble(op, "Compatibility end without begin");
+          break;
+        case "h":
+          geometry.close();
+          break;
+        case "J":
+        case "j":
+        case "M":
+        case "d":
+        case "ri":
+        case "i":
+        case "Tc":
+        case "Tw":
+        case "Tz":
+        case "Ts":
+        case "MP":
+        case "DP":
+        case "d0":
+        case "d1":
+          break;
+        default:
+          if (!compatibility)
+            this.issue(
+              at(op.offset),
+              "unknown-operator",
+              "Unrecognized content operator " + n,
+              true
+            );
+      }
+    }
+    if (stack.length || marked.length || textOpen || compatibility) {
+      this.issue(
+        { page: this.page.number, path },
+        "unbalanced-content",
+        "Content leaves open graphics, text, marked-content or compatibility scopes",
+        true
+      );
+    }
+  }
+
+  private form(
+    form: PDFStream,
+    resources: PDFDict | undefined,
+    state: GraphicsState,
+    at: Location,
+    depth: number
+  ) {
+    this.page.formCalls++;
+    if (this.active.has(form)) {
+      this.issue(at, "recursive-form", "Recursive form invocation", true);
+      return;
+    }
+    if (depth >= this.limits.maxFormDepth) {
+      this.issue(at, "form-depth", "Nested form depth limit reached", true);
+      return;
+    }
+    const local = copy(state),
+      matrixRaw = entry(form.dict, "Matrix");
+    if (matrixRaw) {
+      const matrix = numbers(matrixRaw);
+      if (!finiteMatrix(matrix)) {
+        this.issue(at, "form-matrix", "Invalid form matrix", true);
+        return;
+      }
+      local.matrix = concat(state.matrix, matrix);
+    }
+    const box = boxFrom(entry(form.dict, "BBox"));
+    if (box && local.clipping) {
+      const bounds = transformedBox(local.matrix, box);
+      local.clipping = bounds ? intersection(bounds, local.clipping) : null;
+    }
+    if (!box) this.issue(at, "form-box", "Form has no usable bounding box", true);
+    const group = dictAt(form.dict, "Group");
+    if (nameAt(group, "S") === "Transparency") {
+      this.page.transparency.push({
+        ...at,
+        fillAlpha: local.fillAlpha,
+        strokeAlpha: local.strokeAlpha,
+        blendMode: local.blendMode,
+        softMask: local.mask,
+        group: true,
+      });
+    }
+    this.active.add(form);
+    try {
+      this.walk(
+        this.decode(form),
+        dictAt(form.dict, "Resources") ?? resources,
+        local,
+        at.path,
+        depth + 1
+      );
+    } catch (e) {
+      if (this.page.operations > this.limits.maxOperatorsPerPage) throw e;
+      this.issue(at, "unreadable-form", e instanceof Error ? e.message : String(e), true);
+    } finally {
+      this.active.delete(form);
+    }
+  }
+  private applyExtendedState(dict: PDFDict, state: GraphicsState, at: Location) {
+    state.fillAlpha = numberAt(dict, "ca") ?? state.fillAlpha;
+    state.strokeAlpha = numberAt(dict, "CA") ?? state.strokeAlpha;
+    state.width = numberAt(dict, "LW") ?? state.width;
+    const blend = entry(dict, "BM");
+    if (blend) state.blendMode = asName(blend) ?? asName(elements(blend)[0]) ?? "Unknown";
+    const soft = entry(dict, "SMask");
+    if (soft) state.mask = asName(soft) !== "None";
+    const op = boolAt(dict, "OP"),
+      fill = boolAt(dict, "op");
+    if (op !== undefined) state.stroke = { ...state.stroke, overprint: op };
+    if (fill !== undefined || op !== undefined)
+      state.fill = { ...state.fill, overprint: fill ?? op! };
+    const fontSelection = elements(entry(dict, "Font"));
+    if (fontSelection.length) {
+      const font = asDict(fontSelection[0]);
+      state.font = font ? describeFont(font) : null;
+      const size = fontSelection[1]?.toString();
+      if (size && Number.isFinite(Number(size))) state.fontSize = Number(size);
+    }
+    if (
+      state.fillAlpha !== 1 ||
+      state.strokeAlpha !== 1 ||
+      !["Normal", "Compatible"].includes(state.blendMode) ||
+      state.mask
+    ) {
+      this.page.transparency.push({
+        ...at,
+        fillAlpha: state.fillAlpha,
+        strokeAlpha: state.strokeAlpha,
+        blendMode: state.blendMode,
+        softMask: state.mask,
+        group: false,
+      });
+    }
+  }
+  private image(
+    at: Location,
+    state: GraphicsState,
+    image: {
+      width: number | undefined;
+      height: number | undefined;
+      bits: number | undefined;
+      mask: boolean;
+      softMask: boolean;
+      interpolate: boolean;
+      color: ColorSpace;
+      filters: string[];
+      inline: boolean;
+    }
+  ) {
+    const { width, height } = image;
+    if (
+      !width ||
+      !height ||
+      !Number.isInteger(width) ||
+      !Number.isInteger(height) ||
+      width < 1 ||
+      height < 1
+    ) {
+      this.issue(at, "image-size", "Invalid sampled image dimensions", true);
+      return;
+    }
+    const color = image.mask ? state.fill.color : image.color;
+    const bounds = transformedBox(state.matrix, { left: 0, bottom: 0, right: 1, top: 1 });
+    this.page.images.push({
+      ...at,
+      ...image,
+      width,
+      height,
+      bits: image.bits ?? (image.mask ? 1 : null),
+      color,
+      matrix: state.matrix,
+      bounds,
+      visibleBounds: bounds && state.clipping ? intersection(bounds, state.clipping) : null,
+      ppi: imageDensity(state.matrix, width, height),
+    });
+    this.page.colors.push({
+      ...at,
+      space: color,
+      purpose: "image",
+      paint: image.inline ? "BI" : "Do",
+      values: image.mask ? state.fill.values : null,
+      overprint: state.fill.overprint,
+    });
+    this.page.paints++;
+  }
+  private inlineImage(
+    dict: DictToken,
+    resources: PDFDict | undefined,
+    state: GraphicsState,
+    at: Location
+  ) {
+    const get = (short: string, long: string) => dict.entries.get(short) ?? dict.entries.get(long);
+    const num = (short: string, long: string) => {
+      const v = get(short, long);
+      return typeof v === "number" ? v : undefined;
+    };
+    const filter = get("F", "Filter"),
+      cs = get("CS", "ColorSpace");
+    const key = nameOperand(Array.isArray(cs) ? cs[0] : cs) ?? "Unknown";
+    this.image(at, state, {
+      width: num("W", "Width"),
+      height: num("H", "Height"),
+      bits: num("BPC", "BitsPerComponent"),
+      mask: get("IM", "ImageMask") === true,
+      softMask: false,
+      interpolate: get("I", "Interpolate") === true,
+      filters: (filter ? (Array.isArray(filter) ? filter : [filter]) : []).map(
+        (f) => nameOperand(f) ?? "Unknown"
+      ),
+      color: describeColor(PDFName.of(key), resources),
+      inline: true,
+    });
+  }
+}
