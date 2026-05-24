@@ -96,3 +96,99 @@ it("uses directional changeovers and chooses the earliest finishing eligible mac
     }
   );
   const result = schedule.scheduleOrders(spec);
+  expect(result.scheduled.map((o) => [o.machine, o.setupMinutes])).toEqual([
+    ["press", 0],
+    ["press", 2],
+  ]);
+});
+it("marks capacity failures and their descendants and schedules independent work", () => {
+  const spec = factory([
+    op("A", { units: 20000 }),
+    op("B", { predecessors: [{ operation: "A" }] }),
+    op("C", { order: "other" }),
+  ]);
+  const result = schedule.scheduleOrders(spec);
+  expect(result.unscheduled).toEqual([
+    { id: "A", reason: "capacity", blockedBy: [] },
+    { id: "B", reason: "predecessor", blockedBy: ["A"] },
+  ]);
+  expect(result.scheduled.map((o) => o.id)).toEqual(["C"]);
+  expect(result.orders.find((o) => o.order === "catalogue")).toMatchObject({
+    complete: false,
+    finish: null,
+  });
+});
+it("honors calendar closures inside openings and overnight shifts that started yesterday", () => {
+  const spec = factory([op("night")], {
+    start: at("00:00"),
+    end: at("03:00"),
+    calendars: [
+      {
+        id: "day",
+        availability: {
+          week: [{ weekdays: [4], start: "22:00", end: "01:00" }],
+          openings: [{ start: at("00:30"), end: at("01:30") }],
+          closures: [{ start: at("00:10"), end: at("00:20") }],
+        },
+      },
+    ],
+  });
+  const result = schedule.scheduleOrders(spec);
+  expect(result.scheduled[0].start).toBe(at("00:20"));
+  expect(result.machines[0].availableMinutes).toBe(80);
+});
+it("detects cycles and misses in machine and predecessor references", () => {
+  expect(() =>
+    schedule.scheduleOrders(factory([op("a", { predecessors: [{ operation: "a" }] })]))
+  ).toThrow(/Cycle/);
+  expect(() =>
+    schedule.scheduleOrders(factory([op("a", { predecessors: [{ operation: "b" }] })]))
+  ).toThrow(/Unknown predecessor/);
+  expect(() => schedule.scheduleOrders(factory([op("a", { routes: [route("nope")] })]))).toThrow(
+    /Unknown machine/
+  );
+});
+it("independently catches altered batches, time windows and duplicate assignments", () => {
+  const spec = factory([op("a"), op("b", { predecessors: [{ operation: "a", lagMinutes: 5 }] })]);
+  const report = schedule.scheduleOrders(spec);
+  report.scheduled[0].segments[1].units = 1;
+  report.scheduled[1].start = at("08:00");
+  report.scheduled[1].segments[0].end = at("09:15");
+  report.unscheduled.push({ id: "a", reason: "capacity", blockedBy: [] });
+  const codes = schedule.verifySchedule(spec, report).findings.map((f) => f.code);
+  expect(codes).toEqual(
+    expect.arrayContaining(["duplicate", "overlap", "precedence", "batch-units", "calendar"])
+  );
+});
+it("generates finishing dependencies for complete runs and respects already printed forms", () => {
+  const p = planJob(job(8)),
+    profile = {
+      order: "book",
+      copies: 30,
+      front: [route()],
+      back: [route()],
+      fold: [route()],
+      bind: [route()],
+      drying: 9,
+    };
+  const all = schedule.printOperations(p, profile);
+  expect(all).toHaveLength(7);
+  expect(all.at(-1)?.predecessors).toHaveLength(2);
+  const selection = { fingerprint: p.fingerprint, sheets: [p.sheets[1].id] };
+  const partial = schedule.printOperations(p, { ...profile, selection });
+  expect(partial.map((o) => o.id)).toEqual([
+    "book/front/S001-02",
+    "book/back/S001-02",
+    "book/fold/S001-02",
+  ]);
+  expect(partial[1].predecessors[0].lagMinutes).toBe(9);
+  expect(
+    schedule.printOperations(p, { ...profile, selection, existingForms: [p.sheets[0].id] })
+  ).toHaveLength(4);
+});
+it("compares a revised workload and escapes quoted order IDs in CSV", () => {
+  const a = schedule.scheduleOrders(factory([op("a", { order: 'customer,"A"' })]));
+  const b = schedule.scheduleOrders(factory([op("a", { units: 60 })]));
+  expect(schedule.scheduleChanges(a, b)).toMatchObject([{ id: "a", finishShift: 10 }]);
+  expect(schedule.scheduleCsv(a)).toContain('"customer,""A"""');
+});
