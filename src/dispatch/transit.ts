@@ -114,3 +114,118 @@ export function transitDesk(run: PalletRun, input: unknown, asOf?: string) {
     if (seen.has(e.id) || e.at < clock)
       throw new Error("Conflicting or out-of-order dispatch event " + e.id);
     clock = e.at;
+    seen.set(e.id, value);
+    const v = vehicles.get(e.vehicle);
+    if (!v) throw new Error("Unknown vehicle " + e.vehicle);
+    if (e.kind === "finish") {
+      if ((v.state !== "at-stop" && v.state !== "returned") || v.tags.size)
+        throw new Error("Finish requires an empty vehicle after delivery");
+      v.state = "complete";
+      continue;
+    }
+    if (e.kind === "seal") {
+      if (v.state !== "loading" && v.state !== "at-stop")
+        throw new Error("Vehicle is not open for sealing");
+      if (seals.has(e.seal) || !v.tags.size) throw new Error("Repeated seal or empty vehicle");
+      if (v.state === "at-stop") {
+        for (const t of v.tags) {
+          const p = parcels.get(t)!;
+          if (p.state === "loaded" && p.destination === v.itinerary[v.stopIndex])
+            throw new Error("Stop still has unprocessed cartons");
+        }
+      }
+      seals.add(e.seal);
+      v.seal = e.seal;
+      v.state = "sealed";
+      continue;
+    }
+    if (e.kind === "depart") {
+      if (v.state !== "sealed" || v.seal !== e.seal)
+        throw new Error("Departure requires verified current seal");
+      v.state = "transit";
+      continue;
+    }
+    if (e.kind === "arrive") {
+      if (v.state !== "transit" || v.seal !== e.seal)
+        throw new Error("Arrival seal mismatch or vehicle not in transit");
+      const next = v.itinerary[v.stopIndex + 1];
+      if (e.stop !== (next ?? "@depot")) throw new Error("Arrival does not follow itinerary");
+      v.stopIndex++;
+      v.state = next ? "at-stop" : "returned";
+      v.seal = null;
+      continue;
+    }
+    if (new Set(e.tags).size !== e.tags.length)
+      throw new Error("Carton scanned twice in one event");
+    if (e.kind === "deliver") {
+      if (receipts.has(e.receipt)) throw new Error("Delivery receipt already used");
+      receipts.add(e.receipt);
+    }
+    for (const t of e.tags) {
+      const p = parcels.get(t);
+      if (!p) throw new Error("Unknown scanned carton " + t);
+      if (e.kind === "load") {
+        if (v.state !== "loading" || p.state !== "dock" || !v.itinerary.includes(p.destination))
+          throw new Error("Carton cannot load on this route");
+        if (v.tags.size >= v.maxPackages || v.grams + p.grams > v.maxGrams)
+          throw new Error("Vehicle load limit exceeded");
+        p.state = "loaded";
+        p.vehicle = v.id;
+        v.tags.add(t);
+        v.grams += p.grams;
+        continue;
+      }
+      if (p.vehicle !== v.id || !v.tags.has(t))
+        throw new Error("Carton is absent from vehicle " + v.id);
+      if (e.kind === "unload") {
+        if (v.state !== "loading") throw new Error("Cannot unload sealed route at dock");
+        p.state = "dock";
+      } else if (e.kind === "return") {
+        if (v.state !== "returned" || p.state !== "refused")
+          throw new Error("Only refused stock can return at depot");
+        p.state = e.condition === "saleable" ? "dock" : "damaged";
+      } else {
+        if (
+          v.state !== "at-stop" ||
+          p.destination !== v.itinerary[v.stopIndex] ||
+          p.state !== "loaded"
+        )
+          throw new Error("Carton does not match active delivery stop");
+        if (e.kind === "refuse") {
+          p.state = "refused";
+          continue;
+        }
+        p.state = "delivered";
+        p.receipt = e.receipt;
+      }
+      v.tags.delete(t);
+      v.grams -= p.grams;
+      p.vehicle = null;
+    }
+  }
+  const states: Record<ParcelState, number> = {
+    dock: 0,
+    loaded: 0,
+    delivered: 0,
+    refused: 0,
+    damaged: 0,
+  };
+  for (const p of parcels.values()) states[p.state] += p.copies;
+  return {
+    shipment: run.shipment,
+    fingerprint: m.fingerprint,
+    asOf: asOf ?? (clock || null),
+    events: seen.size,
+    copies: states,
+    complete: states.delivered === run.copies,
+    vehicles: [...vehicles.values()].map((v) => ({
+      id: v.id,
+      state: v.state,
+      stop: v.itinerary[v.stopIndex] ?? null,
+      seal: v.seal,
+      packages: v.tags.size,
+      grams: v.grams,
+    })),
+    parcels: [...parcels.values()],
+  };
+}
