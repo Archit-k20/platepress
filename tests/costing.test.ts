@@ -126,3 +126,130 @@ const timeBook = () => ({
 });
 it("assigns overtime across jobs, removes meal breaks and uses the higher applicable premium", () => {
   const r = costTimecards(timeBook());
+  expect(r.labor.map((l) => [l.ticket, l.band, l.minutes])).toEqual([
+    ["1", "ordinary", 10],
+    ["1", "ordinary", 50],
+    ["1", "daily", 20],
+    ["2", "ordinary", 10],
+    ["2", "weekly", 30],
+  ]);
+  expect(r.total).toBe(18400);
+});
+it("splits at local midnight and prevents employees from working simultaneous tickets on two machines", () => {
+  const b = timeBook();
+  b.tickets = [clock("x", "a", "2026-04-06T21:00Z", "2026-04-06T23:00Z")];
+  const r = costTimecards({ ...b, offsetMinutes: 120 });
+  expect(r.labor.map((l) => l.minutes)).toEqual([60, 30, 30]);
+  expect(() =>
+    costTimecards({
+      ...b,
+      machines: [...b.machines, { id: "B", hour: 100 }],
+      tickets: [...b.tickets, { ...b.tickets[0], id: "y", machine: "B" }],
+    })
+  ).toThrow(/Employee work overlaps/);
+});
+it("decomposes identical totals into material usage and paid rate differences", () => {
+  const q = estimateCost(plan, card(), 100);
+  const actual = q.charges.map((l) =>
+    l.category === "material" ? { ...l, units: l.units + 10, amount: l.amount + 75 } : l
+  );
+  const v = costVariance(q, { fingerprint: q.fingerprint, currency: q.currency, charges: actual });
+  expect(v).toMatchObject({ variance: 75, usageVariance: 60, rateVariance: 15 });
+  expect(() => costVariance(q, { fingerprint: "prior", currency: "USD", charges: [] })).toThrow(
+    /same job/
+  );
+});
+it("values only paper actually consumed after linked stockroom returns", () => {
+  const ledger = {
+    version: 1,
+    transactions: [
+      {
+        id: "a",
+        at: at(1),
+        operations: [
+          { kind: "receive", lot: "paper", bin: "B", stock: "text", quantity: 100 },
+          { kind: "reserve", lot: "paper", bin: "B", order: "p", quantity: 50 },
+          { kind: "issue", lot: "paper", bin: "B", order: "p", issue: "i", quantity: 50 },
+          { kind: "return", issue: "i", lot: "surplus", bin: "B", quantity: 12 },
+        ],
+      },
+    ],
+  };
+  const report = costStockIssues(ledger, {
+    order: "p",
+    lots: [{ lot: "paper", minor: 30, perSheets: 10 }],
+  });
+  expect(report).toMatchObject({ total: 114, issues: [{ lot: "paper", units: 38 }] });
+});
+it("binds acceptance to the current terms and releases a paid deposit once", () => {
+  const q = prepareQuote(plan, card(), terms),
+    o = q.options[0];
+  const offer = { id: "send", kind: "issue", at: at(1), quote: q };
+  const accept = {
+    id: "order",
+    kind: "accept",
+    at: at(2),
+    digest: q.digest,
+    copies: 100,
+    customerPO: "C-01",
+  };
+  const deposit = {
+    id: "paid",
+    kind: "deposit",
+    at: at(3),
+    reference: "transfer",
+    minor: o.deposit,
+  };
+  const log = { events: [offer, accept, deposit, deposit] };
+  expect(quoteDesk(log, at(2))).toMatchObject({
+    status: "accepted",
+    depositDue: o.deposit,
+    releaseReady: false,
+  });
+  expect(quoteDesk(log, at(4))).toMatchObject({
+    paid: o.deposit,
+    balanceDue: o.balance,
+    releaseReady: true,
+  });
+  expect(
+    quoteDesk(
+      {
+        events: [
+          ...log.events,
+          { kind: "refund", id: "R", at: at(4), reference: "repay", against: "transfer", minor: 1 },
+        ],
+      },
+      at(4)
+    )
+  ).toMatchObject({ depositDue: 1, releaseReady: false });
+  expect(() => quoteDesk({ events: [offer, { ...accept, at: at(8) }] }, at(9))).toThrow(/expired/);
+});
+it("checks a revision chain and identifies later attempts to change sealed terms", () => {
+  const q = prepareQuote(plan, card(), terms),
+    r = prepareQuote(plan, card(), { ...terms, previous: q.digest, revision: 2, issued: at(2) });
+  const e = { id: "one", kind: "issue", quote: q, at: at(1) },
+    f = { ...e, id: "two", quote: r, at: at(2) };
+  expect(quoteDesk({ events: [e, f] }, at(3)).current?.digest).toBe(r.digest);
+  expect(() =>
+    quoteDesk({ events: [e, { ...f, quote: { ...r, description: "changed" } }] }, at(3))
+  ).toThrow(/digest/);
+  expect(() =>
+    quoteDesk(
+      {
+        events: [
+          e,
+          f,
+          {
+            id: "accept",
+            at: at(3),
+            kind: "accept",
+            digest: q.digest,
+            copies: 100,
+            customerPO: "c",
+          },
+        ],
+      },
+      at(3)
+    )
+  ).toThrow(/superseded/);
+});
