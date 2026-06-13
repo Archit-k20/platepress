@@ -3945,3 +3945,1317 @@ export const SPOT_PATCH_TOLERANCES = [
       59.98,
       3.28,
       -15.24
+    ],
+    "deltaELimit": 3.41
+  },
+  {
+    "id": "PATCH-349",
+    "purpose": "skin-tone",
+    "lab": [
+      63.27,
+      -12.87,
+      -3.1
+    ],
+    "deltaELimit": 3.13
+  },
+  {
+    "id": "PATCH-350",
+    "purpose": "trap",
+    "lab": [
+      76.24,
+      -13.18,
+      -7.61
+    ],
+    "deltaELimit": 1.98
+  },
+  {
+    "id": "PATCH-351",
+    "purpose": "overprint",
+    "lab": [
+      52.17,
+      17.26,
+      -10.73
+    ],
+    "deltaELimit": 4
+  },
+  {
+    "id": "PATCH-352",
+    "purpose": "overprint",
+    "lab": [
+      78.07,
+      -7.06,
+      -1.36
+    ],
+    "deltaELimit": 1.93
+  },
+  {
+    "id": "PATCH-353",
+    "purpose": "solid",
+    "lab": [
+      73.98,
+      -14.43,
+      18.09
+    ],
+    "deltaELimit": 1.14
+  },
+  {
+    "id": "PATCH-354",
+    "purpose": "rich-black",
+    "lab": [
+      62.16,
+      14.98,
+      -16.55
+    ],
+    "deltaELimit": 4.39
+  },
+  {
+    "id": "PATCH-355",
+    "purpose": "rich-black",
+    "lab": [
+      63.97,
+      0.13,
+      4.21
+    ],
+    "deltaELimit": 4.1
+  },
+  {
+    "id": "PATCH-356",
+    "purpose": "trap",
+    "lab": [
+      54.67,
+      -19.3,
+      10.58
+    ],
+    "deltaELimit": 3.48
+  },
+  {
+    "id": "PATCH-357",
+    "purpose": "overprint",
+    "lab": [
+      51.57,
+      -9.93,
+      14.19
+    ],
+    "deltaELimit": 1.95
+  },
+  {
+    "id": "PATCH-358",
+    "purpose": "overprint",
+    "lab": [
+      50.82,
+      -3.33,
+      -0.13
+    ],
+    "deltaELimit": 2.14
+  },
+  {
+    "id": "PATCH-359",
+    "purpose": "overprint",
+    "lab": [
+      79.02,
+      8.54,
+      19.51
+    ],
+    "deltaELimit": 4.15
+  },
+  {
+    "id": "PATCH-360",
+    "purpose": "skin-tone",
+    "lab": [
+      75.04,
+      -6.59,
+      -11.11
+    ],
+    "deltaELimit": 1.41
+  },
+  {
+    "id": "PATCH-361",
+    "purpose": "skin-tone",
+    "lab": [
+      58.8,
+      4.36,
+      -15.75
+    ],
+    "deltaELimit": 1.91
+  },
+  {
+    "id": "PATCH-362",
+    "purpose": "solid",
+    "lab": [
+      57.65,
+      -5.76,
+      4.26
+    ],
+    "deltaELimit": 3.47
+  },
+  {
+    "id": "PATCH-363",
+    "purpose": "overprint",
+    "lab": [
+      57.77,
+      -1.65,
+      0.39
+    ],
+    "deltaELimit": 3.67
+  },
+  {
+    "id": "PATCH-364",
+    "purpose": "overprint",
+    "lab": [
+      57.01,
+      -6.86,
+      6.36
+    ],
+    "deltaELimit": 2.41
+  },
+  {
+    "id": "PATCH-365",
+    "purpose": "trap",
+    "lab": [
+      52.83,
+      -17.84,
+      3.09
+    ],
+    "deltaELimit": 3.69
+  },
+  {
+    "id": "PATCH-366",
+    "purpose": "overprint",
+    "lab": [
+      66.24,
+      -1.5,
+      8.67
+    ],
+    "deltaELimit": 1.33
+  },
+  {
+    "id": "PATCH-367",
+    "purpose": "overprint",
+    "lab": [
+      68.43,
+      2.33,
+      -6.19
+    ],
+    "deltaELimit": 2.65
+  },
+  {
+    "id": "PATCH-368",
+    "purpose": "skin-tone",
+    "lab": [
+      70.43,
+      15,
+      -7.29
+    ],
+    "deltaELimit": 3.01
+  },
+  {
+    "id": "PATCH-369",
+    "purpose": "skin-tone",
+    "lab": [
+      70.51,
+      10.96,
+      9.28
+    ],
+    "deltaELimit": 2.03
+  },
+  {
+    "id": "PATCH-370",
+    "purpose": "skin-tone",
+    "lab": [
+      60.45,
+      7.71,
+      0.61
+    ],
+    "deltaELimit": 2.19
+  },
+  {
+    "id": "PATCH-371",
+    "purpose": "overprint",
+    "lab": [
+      59.85,
+      -14.54,
+      -2.2
+    ],
+    "deltaELimit": 1.12
+  },
+  {
+    "id": "PATCH-372",
+    "purpose": "skin-tone",
+    "lab": [
+      68.03,
+      -7.24,
+      -17.61
+    ],
+    "deltaELimit": 2.05
+  },
+  {
+    "id": "PATCH-373",
+    "purpose": "rich-black",
+    "lab": [
+      54.24,
+      8.89,
+      11.97
+    ],
+    "deltaELimit": 2.52
+  },
+  {
+    "id": "PATCH-374",
+    "purpose": "solid",
+    "lab": [
+      59.54,
+      9.18,
+      11.56
+    ],
+    "deltaELimit": 2.65
+  },
+  {
+    "id": "PATCH-375",
+    "purpose": "overprint",
+    "lab": [
+      78.12,
+      -14.73,
+      3.45
+    ],
+    "deltaELimit": 1.02
+  },
+  {
+    "id": "PATCH-376",
+    "purpose": "overprint",
+    "lab": [
+      64.85,
+      -8.77,
+      11.78
+    ],
+    "deltaELimit": 2.14
+  },
+  {
+    "id": "PATCH-377",
+    "purpose": "rich-black",
+    "lab": [
+      55.11,
+      -15.85,
+      -4.75
+    ],
+    "deltaELimit": 2.71
+  },
+  {
+    "id": "PATCH-378",
+    "purpose": "solid",
+    "lab": [
+      58.56,
+      6.71,
+      -14.79
+    ],
+    "deltaELimit": 2.86
+  },
+  {
+    "id": "PATCH-379",
+    "purpose": "rich-black",
+    "lab": [
+      69.21,
+      -7.28,
+      -15.19
+    ],
+    "deltaELimit": 3.63
+  },
+  {
+    "id": "PATCH-380",
+    "purpose": "overprint",
+    "lab": [
+      68.48,
+      -14.92,
+      3.38
+    ],
+    "deltaELimit": 3.37
+  },
+  {
+    "id": "PATCH-381",
+    "purpose": "skin-tone",
+    "lab": [
+      65.36,
+      8.32,
+      -3.12
+    ],
+    "deltaELimit": 3.89
+  },
+  {
+    "id": "PATCH-382",
+    "purpose": "skin-tone",
+    "lab": [
+      53.24,
+      16.4,
+      -10.29
+    ],
+    "deltaELimit": 4.2
+  },
+  {
+    "id": "PATCH-383",
+    "purpose": "solid",
+    "lab": [
+      73.97,
+      19.5,
+      3.98
+    ],
+    "deltaELimit": 2.02
+  },
+  {
+    "id": "PATCH-384",
+    "purpose": "skin-tone",
+    "lab": [
+      56.14,
+      16.4,
+      -1.95
+    ],
+    "deltaELimit": 2.52
+  },
+  {
+    "id": "PATCH-385",
+    "purpose": "skin-tone",
+    "lab": [
+      72.1,
+      18.62,
+      18.11
+    ],
+    "deltaELimit": 4.42
+  },
+  {
+    "id": "PATCH-386",
+    "purpose": "skin-tone",
+    "lab": [
+      53.35,
+      -0.46,
+      -19.46
+    ],
+    "deltaELimit": 3.15
+  },
+  {
+    "id": "PATCH-387",
+    "purpose": "rich-black",
+    "lab": [
+      60.86,
+      17.6,
+      -16.46
+    ],
+    "deltaELimit": 3.78
+  },
+  {
+    "id": "PATCH-388",
+    "purpose": "trap",
+    "lab": [
+      60.07,
+      11.58,
+      5.93
+    ],
+    "deltaELimit": 1.15
+  },
+  {
+    "id": "PATCH-389",
+    "purpose": "overprint",
+    "lab": [
+      69.2,
+      2.88,
+      13.71
+    ],
+    "deltaELimit": 3.37
+  },
+  {
+    "id": "PATCH-390",
+    "purpose": "overprint",
+    "lab": [
+      71.62,
+      16.43,
+      18.91
+    ],
+    "deltaELimit": 4.28
+  },
+  {
+    "id": "PATCH-391",
+    "purpose": "trap",
+    "lab": [
+      76.29,
+      -12.07,
+      16.97
+    ],
+    "deltaELimit": 2.32
+  },
+  {
+    "id": "PATCH-392",
+    "purpose": "rich-black",
+    "lab": [
+      70.39,
+      5.84,
+      -8.82
+    ],
+    "deltaELimit": 1.95
+  },
+  {
+    "id": "PATCH-393",
+    "purpose": "solid",
+    "lab": [
+      69.98,
+      -8.15,
+      -18.96
+    ],
+    "deltaELimit": 2.66
+  },
+  {
+    "id": "PATCH-394",
+    "purpose": "rich-black",
+    "lab": [
+      52.87,
+      4.43,
+      0.45
+    ],
+    "deltaELimit": 1.56
+  },
+  {
+    "id": "PATCH-395",
+    "purpose": "skin-tone",
+    "lab": [
+      57.24,
+      2.08,
+      7.64
+    ],
+    "deltaELimit": 4.07
+  },
+  {
+    "id": "PATCH-396",
+    "purpose": "rich-black",
+    "lab": [
+      70.89,
+      16.13,
+      14.06
+    ],
+    "deltaELimit": 1.95
+  },
+  {
+    "id": "PATCH-397",
+    "purpose": "rich-black",
+    "lab": [
+      69.65,
+      4.32,
+      -8.86
+    ],
+    "deltaELimit": 3.74
+  },
+  {
+    "id": "PATCH-398",
+    "purpose": "overprint",
+    "lab": [
+      78.37,
+      -19.54,
+      18.36
+    ],
+    "deltaELimit": 3.21
+  },
+  {
+    "id": "PATCH-399",
+    "purpose": "skin-tone",
+    "lab": [
+      51.88,
+      -17.33,
+      -5.02
+    ],
+    "deltaELimit": 3.25
+  },
+  {
+    "id": "PATCH-400",
+    "purpose": "skin-tone",
+    "lab": [
+      68.13,
+      -1.41,
+      2.47
+    ],
+    "deltaELimit": 3.03
+  },
+  {
+    "id": "PATCH-401",
+    "purpose": "solid",
+    "lab": [
+      77.08,
+      8.3,
+      -17.48
+    ],
+    "deltaELimit": 4.23
+  },
+  {
+    "id": "PATCH-402",
+    "purpose": "skin-tone",
+    "lab": [
+      79.13,
+      16.9,
+      1.48
+    ],
+    "deltaELimit": 3.69
+  },
+  {
+    "id": "PATCH-403",
+    "purpose": "solid",
+    "lab": [
+      55.24,
+      18.58,
+      -11.66
+    ],
+    "deltaELimit": 2.68
+  },
+  {
+    "id": "PATCH-404",
+    "purpose": "rich-black",
+    "lab": [
+      74.23,
+      10.4,
+      -15.55
+    ],
+    "deltaELimit": 1.11
+  },
+  {
+    "id": "PATCH-405",
+    "purpose": "overprint",
+    "lab": [
+      53.68,
+      0.59,
+      2.13
+    ],
+    "deltaELimit": 1.41
+  },
+  {
+    "id": "PATCH-406",
+    "purpose": "skin-tone",
+    "lab": [
+      63.06,
+      9.23,
+      3.77
+    ],
+    "deltaELimit": 3.61
+  },
+  {
+    "id": "PATCH-407",
+    "purpose": "overprint",
+    "lab": [
+      65.63,
+      18.45,
+      14.98
+    ],
+    "deltaELimit": 1.14
+  },
+  {
+    "id": "PATCH-408",
+    "purpose": "overprint",
+    "lab": [
+      70.79,
+      -13.75,
+      9.62
+    ],
+    "deltaELimit": 3.02
+  },
+  {
+    "id": "PATCH-409",
+    "purpose": "trap",
+    "lab": [
+      53.39,
+      -4.62,
+      -8.2
+    ],
+    "deltaELimit": 1.99
+  },
+  {
+    "id": "PATCH-410",
+    "purpose": "trap",
+    "lab": [
+      52.18,
+      -4.44,
+      10.08
+    ],
+    "deltaELimit": 2.01
+  },
+  {
+    "id": "PATCH-411",
+    "purpose": "overprint",
+    "lab": [
+      53.95,
+      -10.71,
+      -4.08
+    ],
+    "deltaELimit": 3.9
+  },
+  {
+    "id": "PATCH-412",
+    "purpose": "trap",
+    "lab": [
+      68.99,
+      -15.61,
+      -13.65
+    ],
+    "deltaELimit": 2.52
+  },
+  {
+    "id": "PATCH-413",
+    "purpose": "rich-black",
+    "lab": [
+      69.24,
+      6.08,
+      -19.76
+    ],
+    "deltaELimit": 3.78
+  },
+  {
+    "id": "PATCH-414",
+    "purpose": "trap",
+    "lab": [
+      52.89,
+      -11.4,
+      -2.32
+    ],
+    "deltaELimit": 3.96
+  },
+  {
+    "id": "PATCH-415",
+    "purpose": "skin-tone",
+    "lab": [
+      63.36,
+      7.32,
+      18.28
+    ],
+    "deltaELimit": 3.89
+  },
+  {
+    "id": "PATCH-416",
+    "purpose": "skin-tone",
+    "lab": [
+      50.02,
+      -19.11,
+      -4.58
+    ],
+    "deltaELimit": 3.15
+  },
+  {
+    "id": "PATCH-417",
+    "purpose": "rich-black",
+    "lab": [
+      74.71,
+      10.32,
+      -14.96
+    ],
+    "deltaELimit": 3.17
+  },
+  {
+    "id": "PATCH-418",
+    "purpose": "solid",
+    "lab": [
+      74.06,
+      -5.24,
+      11.27
+    ],
+    "deltaELimit": 1.39
+  },
+  {
+    "id": "PATCH-419",
+    "purpose": "skin-tone",
+    "lab": [
+      58.91,
+      18.52,
+      -9
+    ],
+    "deltaELimit": 2.88
+  },
+  {
+    "id": "PATCH-420",
+    "purpose": "overprint",
+    "lab": [
+      52.64,
+      -9.29,
+      11.11
+    ],
+    "deltaELimit": 2.84
+  },
+  {
+    "id": "PATCH-421",
+    "purpose": "solid",
+    "lab": [
+      71.1,
+      -11.63,
+      18.42
+    ],
+    "deltaELimit": 1.82
+  },
+  {
+    "id": "PATCH-422",
+    "purpose": "overprint",
+    "lab": [
+      61.41,
+      18.82,
+      -10.89
+    ],
+    "deltaELimit": 2.84
+  },
+  {
+    "id": "PATCH-423",
+    "purpose": "solid",
+    "lab": [
+      69.17,
+      12.64,
+      18.65
+    ],
+    "deltaELimit": 1.96
+  },
+  {
+    "id": "PATCH-424",
+    "purpose": "rich-black",
+    "lab": [
+      76.48,
+      -1.53,
+      13.65
+    ],
+    "deltaELimit": 2.12
+  },
+  {
+    "id": "PATCH-425",
+    "purpose": "trap",
+    "lab": [
+      55.04,
+      16.4,
+      -9.81
+    ],
+    "deltaELimit": 3.06
+  },
+  {
+    "id": "PATCH-426",
+    "purpose": "trap",
+    "lab": [
+      59.13,
+      13.38,
+      -2.69
+    ],
+    "deltaELimit": 3.93
+  },
+  {
+    "id": "PATCH-427",
+    "purpose": "trap",
+    "lab": [
+      63.85,
+      -9.66,
+      13.86
+    ],
+    "deltaELimit": 3.71
+  },
+  {
+    "id": "PATCH-428",
+    "purpose": "rich-black",
+    "lab": [
+      64.17,
+      -1.41,
+      3.43
+    ],
+    "deltaELimit": 1.33
+  },
+  {
+    "id": "PATCH-429",
+    "purpose": "rich-black",
+    "lab": [
+      68.38,
+      15.52,
+      -5.84
+    ],
+    "deltaELimit": 2.64
+  },
+  {
+    "id": "PATCH-430",
+    "purpose": "skin-tone",
+    "lab": [
+      66.09,
+      19.81,
+      13.65
+    ],
+    "deltaELimit": 3.45
+  },
+  {
+    "id": "PATCH-431",
+    "purpose": "overprint",
+    "lab": [
+      58.74,
+      9.8,
+      11.73
+    ],
+    "deltaELimit": 3.94
+  },
+  {
+    "id": "PATCH-432",
+    "purpose": "trap",
+    "lab": [
+      71.07,
+      18.29,
+      -16.01
+    ],
+    "deltaELimit": 2.36
+  },
+  {
+    "id": "PATCH-433",
+    "purpose": "skin-tone",
+    "lab": [
+      69.49,
+      -5.13,
+      -1.72
+    ],
+    "deltaELimit": 2.41
+  },
+  {
+    "id": "PATCH-434",
+    "purpose": "rich-black",
+    "lab": [
+      63.09,
+      4.69,
+      15.88
+    ],
+    "deltaELimit": 3.59
+  },
+  {
+    "id": "PATCH-435",
+    "purpose": "trap",
+    "lab": [
+      53.9,
+      -4.9,
+      12.59
+    ],
+    "deltaELimit": 2.62
+  },
+  {
+    "id": "PATCH-436",
+    "purpose": "rich-black",
+    "lab": [
+      62.89,
+      -3.71,
+      0.27
+    ],
+    "deltaELimit": 3.85
+  },
+  {
+    "id": "PATCH-437",
+    "purpose": "rich-black",
+    "lab": [
+      64.45,
+      -4.57,
+      9.92
+    ],
+    "deltaELimit": 1.06
+  },
+  {
+    "id": "PATCH-438",
+    "purpose": "trap",
+    "lab": [
+      75.75,
+      19.51,
+      5.16
+    ],
+    "deltaELimit": 3.91
+  },
+  {
+    "id": "PATCH-439",
+    "purpose": "trap",
+    "lab": [
+      68.87,
+      -10.08,
+      10.16
+    ],
+    "deltaELimit": 1.82
+  },
+  {
+    "id": "PATCH-440",
+    "purpose": "trap",
+    "lab": [
+      54.52,
+      -1.12,
+      -17.68
+    ],
+    "deltaELimit": 1.46
+  },
+  {
+    "id": "PATCH-441",
+    "purpose": "skin-tone",
+    "lab": [
+      50.14,
+      8.74,
+      -7.89
+    ],
+    "deltaELimit": 1.74
+  },
+  {
+    "id": "PATCH-442",
+    "purpose": "trap",
+    "lab": [
+      73.85,
+      5.16,
+      -3.51
+    ],
+    "deltaELimit": 3.95
+  },
+  {
+    "id": "PATCH-443",
+    "purpose": "overprint",
+    "lab": [
+      76.81,
+      9.01,
+      -6.71
+    ],
+    "deltaELimit": 1.44
+  },
+  {
+    "id": "PATCH-444",
+    "purpose": "rich-black",
+    "lab": [
+      67.75,
+      -17.75,
+      10.32
+    ],
+    "deltaELimit": 1.11
+  },
+  {
+    "id": "PATCH-445",
+    "purpose": "overprint",
+    "lab": [
+      57.62,
+      -14.3,
+      17.51
+    ],
+    "deltaELimit": 2.62
+  },
+  {
+    "id": "PATCH-446",
+    "purpose": "trap",
+    "lab": [
+      72.3,
+      18.83,
+      16.79
+    ],
+    "deltaELimit": 4.42
+  },
+  {
+    "id": "PATCH-447",
+    "purpose": "trap",
+    "lab": [
+      75.72,
+      10.27,
+      -17.77
+    ],
+    "deltaELimit": 1.53
+  },
+  {
+    "id": "PATCH-448",
+    "purpose": "trap",
+    "lab": [
+      67.49,
+      -15.04,
+      -10.11
+    ],
+    "deltaELimit": 2.69
+  },
+  {
+    "id": "PATCH-449",
+    "purpose": "overprint",
+    "lab": [
+      76.15,
+      -8.99,
+      2.92
+    ],
+    "deltaELimit": 2.36
+  },
+  {
+    "id": "PATCH-450",
+    "purpose": "skin-tone",
+    "lab": [
+      69.3,
+      2.38,
+      3.76
+    ],
+    "deltaELimit": 2.27
+  },
+  {
+    "id": "PATCH-451",
+    "purpose": "overprint",
+    "lab": [
+      52.21,
+      9.26,
+      -16.06
+    ],
+    "deltaELimit": 1.97
+  },
+  {
+    "id": "PATCH-452",
+    "purpose": "skin-tone",
+    "lab": [
+      57.12,
+      0.37,
+      -9.86
+    ],
+    "deltaELimit": 2.36
+  },
+  {
+    "id": "PATCH-453",
+    "purpose": "rich-black",
+    "lab": [
+      74.3,
+      2.6,
+      -14.75
+    ],
+    "deltaELimit": 1.34
+  },
+  {
+    "id": "PATCH-454",
+    "purpose": "solid",
+    "lab": [
+      58.57,
+      13.99,
+      0.06
+    ],
+    "deltaELimit": 2.9
+  },
+  {
+    "id": "PATCH-455",
+    "purpose": "skin-tone",
+    "lab": [
+      59.72,
+      12.76,
+      -10.55
+    ],
+    "deltaELimit": 4.3
+  },
+  {
+    "id": "PATCH-456",
+    "purpose": "overprint",
+    "lab": [
+      60.95,
+      -12.81,
+      14.04
+    ],
+    "deltaELimit": 3.53
+  },
+  {
+    "id": "PATCH-457",
+    "purpose": "solid",
+    "lab": [
+      65.62,
+      16.9,
+      -18.59
+    ],
+    "deltaELimit": 3.99
+  },
+  {
+    "id": "PATCH-458",
+    "purpose": "solid",
+    "lab": [
+      78.89,
+      16.77,
+      5.61
+    ],
+    "deltaELimit": 1.33
+  },
+  {
+    "id": "PATCH-459",
+    "purpose": "solid",
+    "lab": [
+      64.99,
+      0.01,
+      -11.61
+    ],
+    "deltaELimit": 3.38
+  },
+  {
+    "id": "PATCH-460",
+    "purpose": "overprint",
+    "lab": [
+      73.63,
+      -3.65,
+      -15.94
+    ],
+    "deltaELimit": 1.02
+  },
+  {
+    "id": "PATCH-461",
+    "purpose": "solid",
+    "lab": [
+      66.13,
+      -12.99,
+      9.94
+    ],
+    "deltaELimit": 2.22
+  },
+  {
+    "id": "PATCH-462",
+    "purpose": "rich-black",
+    "lab": [
+      68.52,
+      -2.39,
+      10.46
+    ],
+    "deltaELimit": 3.43
+  },
+  {
+    "id": "PATCH-463",
+    "purpose": "overprint",
+    "lab": [
+      76.24,
+      -13.7,
+      -0.14
+    ],
+    "deltaELimit": 1.6
+  },
+  {
+    "id": "PATCH-464",
+    "purpose": "rich-black",
+    "lab": [
+      60.36,
+      9.42,
+      -14.26
+    ],
+    "deltaELimit": 3.48
+  },
+  {
+    "id": "PATCH-465",
+    "purpose": "rich-black",
+    "lab": [
+      63.56,
+      14.95,
+      8.73
+    ],
+    "deltaELimit": 2.41
+  },
+  {
+    "id": "PATCH-466",
+    "purpose": "skin-tone",
+    "lab": [
+      78.71,
+      6.23,
+      16.27
+    ],
+    "deltaELimit": 3.47
+  },
+  {
+    "id": "PATCH-467",
+    "purpose": "rich-black",
+    "lab": [
+      77.72,
+      -2.43,
+      -15.16
+    ],
+    "deltaELimit": 3.53
+  },
+  {
+    "id": "PATCH-468",
+    "purpose": "trap",
+    "lab": [
+      54.07,
+      9.14,
+      -6.56
+    ],
+    "deltaELimit": 1.43
+  },
+  {
+    "id": "PATCH-469",
+    "purpose": "skin-tone",
+    "lab": [
+      76.64,
+      4.21,
+      7.06
+    ],
+    "deltaELimit": 4.14
+  },
+  {
+    "id": "PATCH-470",
+    "purpose": "trap",
+    "lab": [
+      54.13,
+      19.54,
+      -10.09
+    ],
+    "deltaELimit": 2.83
+  },
+  {
+    "id": "PATCH-471",
+    "purpose": "skin-tone",
+    "lab": [
+      50.31,
+      11.32,
+      2.53
+    ],
+    "deltaELimit": 1.97
+  },
+  {
+    "id": "PATCH-472",
+    "purpose": "overprint",
+    "lab": [
+      67.23,
+      1.32,
+      3.16
+    ],
+    "deltaELimit": 3.13
+  },
+  {
+    "id": "PATCH-473",
+    "purpose": "trap",
+    "lab": [
+      60.45,
+      11.2,
+      7.08
+    ],
+    "deltaELimit": 3.55
+  },
+  {
+    "id": "PATCH-474",
+    "purpose": "trap",
+    "lab": [
+      62,
+      8.44,
+      1.95
+    ],
+    "deltaELimit": 3.99
+  },
+  {
+    "id": "PATCH-475",
+    "purpose": "rich-black",
+    "lab": [
+      70.9,
+      8.68,
+      -15.79
+    ],
+    "deltaELimit": 2.02
+  },
+  {
+    "id": "PATCH-476",
+    "purpose": "trap",
+    "lab": [
+      65.7,
+      -7.33,
+      12.25
+    ],
+    "deltaELimit": 2.02
+  },
+  {
+    "id": "PATCH-477",
+    "purpose": "skin-tone",
+    "lab": [
+      55.3,
+      -7.54,
+      -17.99
+    ],
+    "deltaELimit": 1.06
+  },
+  {
+    "id": "PATCH-478",
+    "purpose": "trap",
+    "lab": [
+      55.71,
+      -0.21,
+      4.35
+    ],
+    "deltaELimit": 1.77
+  },
+  {
+    "id": "PATCH-479",
+    "purpose": "overprint",
+    "lab": [
+      57.45,
+      12.07,
+      17.89
+    ],
+    "deltaELimit": 3.84
+  }
+];
