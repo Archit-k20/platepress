@@ -125,3 +125,129 @@ function pipeline(block: IccReader, method: GridInterpolation) {
   const stages: CompiledStage[] = [];
   if (a) stages.push(curveStage(area(a, "A curves"), aCount, "A curves"));
   if (clut) {
+    const data = area(clut, "CLUT");
+    const dimensions = Array.from({ length: inputs }, (_, i) => data.u8(i));
+    const precision = data.u8(16);
+    if (precision !== 1 && precision !== 2) throw new Error("Invalid ICC CLUT byte precision");
+    const grid = normalizedGrid(data, 20, dimensions, outputs, precision, method);
+    stages.push({ name: "CLUT", apply: grid.sample });
+  }
+  if (m) stages.push(curveStage(area(m, "M curves"), bCount, "M curves"));
+  if (matrix) stages.push(matrixStage(area(matrix, "matrix"), 0, true));
+  stages.push(curveStage(area(b, "B curves"), bCount, "B curves"));
+  return forward ? stages : stages.reverse();
+}
+/** Evaluate encoded tag values. The caller controls the tag, interpolation and
+ * PCS encoding; there is no automatic fallback between rendering intents. */
+export function compileIccLut(
+  bytes: Uint8Array,
+  signature: string,
+  method: GridInterpolation = "simplex"
+): LutTransform {
+  if (!/^([AB]2[BA][012])$/.test(signature) || signature[0] === signature[2])
+    throw new Error("Expected an A2B or B2A tag for intent 0, 1 or 2");
+  const profile = inspectIcc(bytes),
+    tags = profile.tags.filter((t) => t.signature === signature);
+  if (tags.length !== 1) throw new Error("Missing or ambiguous ICC transform " + signature);
+  const tag = tags[0];
+  if (!tag.value) throw new Error("ICC transform has invalid data");
+  if (!["mft1", "mft2", "mAB ", "mBA "].includes(tag.type))
+    throw new Error("Unsupported ICC transform type " + tag.type);
+  if (
+    (tag.type === "mAB " && signature.startsWith("B2A")) ||
+    (tag.type === "mBA " && signature.startsWith("A2B"))
+  )
+    throw new Error("ICC pipeline direction differs from transform signature");
+  const block = new IccReader(bytes).sub(tag.offset, tag.length, signature);
+  const inputs = block.u8(8),
+    outputs = block.u8(9);
+  const stages = tag.type.startsWith("mf")
+    ? classicLut(block, profile, signature, method)
+    : pipeline(block, method);
+  const walk = (input: readonly number[], onStage?: (name: string, values: number[]) => void) => {
+    validateTuple(input, inputs, "ICC transform");
+    let values = [...input];
+    for (const step of stages) {
+      values = step.apply(values);
+      if (values.some((x) => !Number.isFinite(x)))
+        throw new Error("ICC transform produced nonfinite values at " + step.name);
+      onStage?.(step.name, values);
+    }
+    validateTuple(values, outputs, "ICC output");
+    return values;
+  };
+  return {
+    profileId: profile.sha256,
+    signature,
+    type: tag.type,
+    interpolation: method,
+    inputs,
+    outputs,
+    stages: stages.map((x) => x.name),
+    evaluate: (input) => walk(input),
+    trace: (input) => {
+      const result: { stage: string; output: number[] }[] = [];
+      walk(input, (stage, output) => result.push({ stage, output }));
+      return result;
+    },
+  };
+}
+export function probeIccLut(
+  bytes: Uint8Array,
+  tag: string,
+  samples: readonly number[][],
+  method: GridInterpolation = "simplex"
+) {
+  if (!Array.isArray(samples) || !samples.length || samples.length > 16384)
+    throw new Error("Supply one to 16,384 device or PCS tuples");
+  const transform = compileIccLut(bytes, tag, method);
+  if (method === "multilinear" && 2 ** transform.inputs * samples.length > 8_000_000)
+    throw new Error("Multilinear probe exceeds evaluation budget");
+  return {
+    profile: transform.profileId,
+    tag,
+    method,
+    inputs: transform.inputs,
+    outputs: transform.outputs,
+    stages: transform.stages,
+    samples: samples.map((input) => {
+      const trace = transform.trace(input);
+      return { input: [...input], trace, output: trace[trace.length - 1].output };
+    }),
+  };
+}
+export function compareIccLuts(
+  before: Uint8Array,
+  after: Uint8Array,
+  tag: string,
+  samples: readonly number[][],
+  method: GridInterpolation = "simplex"
+) {
+  const first = probeIccLut(before, tag, samples, method),
+    second = probeIccLut(after, tag, samples, method);
+  if (first.inputs !== second.inputs || first.outputs !== second.outputs)
+    throw new Error("Compared ICC transforms have different channel dimensions");
+  const changes = first.samples.map((s, i) => {
+    const target = second.samples[i].output,
+      shift = target.map((v, ch) => v - s.output[ch]);
+    return {
+      input: s.input,
+      before: s.output,
+      after: target,
+      shift,
+      maximumAbsolute: Math.max(...shift.map(Math.abs)),
+    };
+  });
+  return {
+    before: first.profile,
+    after: second.profile,
+    tag,
+    method,
+    changes,
+    maximumAbsolute: distribution(changes.map((x) => x.maximumAbsolute)),
+    byChannel: Array.from({ length: first.outputs }, (_, i) => ({
+      channel: i + 1,
+      signed: distribution(changes.map((x) => x.shift[i])),
+    })),
+  };
+}
