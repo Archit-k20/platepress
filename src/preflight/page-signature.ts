@@ -1,0 +1,104 @@
+import { createHash } from "node:crypto";
+import {
+  PDFArray,
+  PDFBool,
+  PDFContext,
+  PDFDict,
+  PDFDocument,
+  PDFHexString,
+  PDFName,
+  PDFNull,
+  PDFNumber,
+  PDFRef,
+  PDFStream,
+  PDFString,
+  type PDFObject,
+} from "pdf-lib";
+import {
+  asDict,
+  dictAt,
+  elements,
+  entry,
+  filters,
+  nameAt,
+  numberAt,
+  streamBytes,
+} from "./objects.js";
+import { receiptHash } from "./fingerprint.js";
+import { readLabels } from "./labels.js";
+
+const sha = (bytes: Uint8Array) => createHash("sha256").update(bytes).digest("hex");
+const ROOT_MAX_BYTES = 256 * 1024 * 1024;
+function objectDigest(context: PDFContext) {
+  const cache = new WeakMap<PDFObject, string>(),
+    stack = new Map<PDFObject, number>();
+  let processed = 0,
+    decoded = 0;
+  const warn = new Set<string>();
+  function visit(value: PDFObject | undefined): string {
+    if (!value) return receiptHash(["absent"]);
+    if (value instanceof PDFRef) {
+      const actual = context.lookup(value);
+      if (!actual) throw new Error("An artwork dependency reference is unresolved");
+      value = actual;
+    }
+    if (value === PDFNull) return receiptHash(["null"]);
+    const existing = cache.get(value);
+    if (existing) return existing;
+    if (++processed > 500000) throw new Error("Artwork object graph exceeds object limit");
+    if (stack.size > 128) throw new Error("Artwork object graph exceeds depth limit");
+    const cycle = stack.get(value);
+    if (cycle !== undefined) {
+      warn.add("Cyclic dependency graph uses traversal-relative references");
+      return receiptHash(["back-reference", stack.size - cycle]);
+    }
+    stack.set(value, stack.size);
+    try {
+      let digest: string;
+      if (value instanceof PDFNumber) digest = receiptHash(["number", value.asNumber()]);
+      else if (value instanceof PDFBool) digest = receiptHash(["boolean", value.asBoolean()]);
+      else if (value instanceof PDFName) digest = receiptHash(["name", value.decodeText()]);
+      else if (value instanceof PDFString || value instanceof PDFHexString)
+        digest = receiptHash(["string", sha(value.asBytes())]);
+      else if (value instanceof PDFArray)
+        digest = receiptHash(["array", value.asArray().map(visit)]);
+      else if (value instanceof PDFDict || value instanceof PDFStream) {
+        const stream = value instanceof PDFStream ? value : null;
+        const dict = value instanceof PDFDict ? value : value.dict;
+        let body: string | null = null,
+          ignoreEncoding = false;
+        if (stream) {
+          const f = filters(dict);
+          // Preserve opaque codecs and predictors as stored to avoid declaring
+          // pixel equality after decoding only part of a filter pipeline.
+          const simple =
+            f.every((x) =>
+              [
+                "FlateDecode",
+                "ASCII85Decode",
+                "ASCIIHexDecode",
+                "RunLengthDecode",
+                "LZWDecode",
+              ].includes(x)
+            ) && !entry(dict, "DecodeParms");
+          if (simple) {
+            const data = streamBytes(stream, ROOT_MAX_BYTES - decoded);
+            decoded += data.length;
+            body = sha(data);
+            ignoreEncoding = true;
+          } else body = sha(stream.getContents());
+        }
+        const entries = dict
+          .keys()
+          .map((k) => ({ name: k.decodeText(), key: k }))
+          .filter(
+            ({ name }) =>
+              !(
+                stream &&
+                (name === "Length" ||
+                  (ignoreEncoding && (name === "Filter" || name === "DecodeParms")))
+              )
+          );
+        entries.sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
+        digest = receiptHash([
+          stream ? "stream" : "dictionary",
