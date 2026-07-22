@@ -144,3 +144,148 @@ export class ContentReader {
     if (word === "false") return false;
     if (word === "null") return null;
     if (/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(word)) {
+      const value = Number(word);
+      if (!Number.isFinite(value)) this.fail("Nonfinite PDF number");
+      return value;
+    }
+    return word;
+  }
+  private value(depth: number): Operand {
+    const value = this.token(depth);
+    if (typeof value === "string") this.fail("Operator within composite operand");
+    return value;
+  }
+  private name(): NameToken {
+    this.pos++;
+    const bytes: number[] = [];
+    while (
+      this.pos < this.data.length &&
+      !space(this.data[this.pos]) &&
+      !delimiter(this.data[this.pos])
+    ) {
+      if (this.data[this.pos] === 35) {
+        if (!hex(this.data[this.pos + 1]) || !hex(this.data[this.pos + 2]))
+          this.fail("Invalid escape in PDF name");
+        bytes.push(parseInt(latin(this.data.subarray(this.pos + 1, this.pos + 3)), 16));
+        this.pos += 3;
+      } else bytes.push(this.data[this.pos++]);
+    }
+    return { kind: "name", value: Buffer.from(bytes).toString("latin1") };
+  }
+  private stringLiteral(): BytesToken {
+    this.pos++;
+    let nest = 1,
+      bytes = 0;
+    while (this.pos < this.data.length) {
+      const b = this.data[this.pos++];
+      if (b === 92) {
+        if (this.pos === this.data.length) this.fail("Unterminated string escape");
+        const after = this.data[this.pos++];
+        if (after === 10) continue;
+        if (after === 13) {
+          if (this.data[this.pos] === 10) this.pos++;
+          continue;
+        }
+        if (octal(after)) for (let i = 0; i < 2 && octal(this.data[this.pos]); i++) this.pos++;
+      } else if (b === 40) nest++;
+      else if (b === 41 && --nest === 0) return { kind: "bytes", bytes };
+      else if (b === 13 && this.data[this.pos] === 10) this.pos++;
+      bytes++;
+    }
+    return this.fail("Unterminated literal string");
+  }
+  private hexString(): BytesToken {
+    this.pos++;
+    let digits = 0;
+    while (this.pos < this.data.length) {
+      const b = this.data[this.pos++];
+      if (b === 62) return { kind: "bytes", bytes: Math.ceil(digits / 2) };
+      if (!space(b)) {
+        if (!hex(b)) this.fail("Invalid hexadecimal string");
+        digits++;
+      }
+    }
+    return this.fail("Unterminated hexadecimal string");
+  }
+
+  private inline(): DictToken {
+    const fields = new Map<string, Operand>();
+    for (;;) {
+      this.skipSpace();
+      if (this.data[this.pos] !== 47) {
+        if (this.word() !== "ID") this.fail("Expected ID in inline image");
+        break;
+      }
+      fields.set(this.name().value, this.value(1));
+    }
+    if (!space(this.data[this.pos])) this.fail("Missing inline image data separator");
+    if (this.data[this.pos++] === 13 && this.data[this.pos] === 10) this.pos++;
+    const field = (short: string, long: string) => fields.get(short) ?? fields.get(long);
+    const filters = field("F", "Filter");
+    const filter = Array.isArray(filters) ? operandName(filters[0]) : operandName(filters);
+    const start = this.pos;
+    if (!filters) {
+      const w = field("W", "Width"),
+        h = field("H", "Height");
+      const mask = field("IM", "ImageMask") === true;
+      const bits = field("BPC", "BitsPerComponent") ?? (mask ? 1 : undefined);
+      const color = field("CS", "ColorSpace");
+      const cs = Array.isArray(color) ? operandName(color[0]) : operandName(color);
+      const channels =
+        mask || ["G", "DeviceGray", "I", "Indexed"].includes(cs ?? "")
+          ? 1
+          : ["RGB", "DeviceRGB"].includes(cs ?? "")
+            ? 3
+            : ["CMYK", "DeviceCMYK"].includes(cs ?? "")
+              ? 4
+              : 0;
+      if (
+        typeof w !== "number" ||
+        typeof h !== "number" ||
+        typeof bits !== "number" ||
+        !Number.isInteger(w) ||
+        !Number.isInteger(h) ||
+        w < 1 ||
+        h < 1 ||
+        ![1, 2, 4, 8, 16].includes(bits) ||
+        !channels
+      ) {
+        this.fail("Cannot determine unfiltered inline image length");
+      }
+      this.pos += Math.ceil((w * bits * channels) / 8) * h;
+    } else if (filter === "AHx" || filter === "ASCIIHexDecode") {
+      const end = this.data.indexOf(62, start);
+      if (end < 0) this.fail("Unterminated ASCIIHex inline image");
+      this.pos = end + 1;
+    } else if (filter === "A85" || filter === "ASCII85Decode") {
+      while (
+        this.pos < this.data.length &&
+        !(this.data[this.pos] === 126 && this.data[this.pos + 1] === 62)
+      )
+        this.pos++;
+      this.pos += 2;
+    } else if (filter === "RL" || filter === "RunLengthDecode") {
+      for (;;) {
+        if (this.pos >= this.data.length) this.fail("Unterminated RunLength image");
+        const n = this.data[this.pos++];
+        if (n === 128) break;
+        this.pos += n < 128 ? n + 1 : 1;
+      }
+    } else if (filter === "Fl" || filter === "FlateDecode") {
+      try {
+        const decoded = inflateSync(this.data.subarray(start), {
+          info: true,
+          maxOutputLength: 32 * 1024 * 1024,
+        }) as unknown as { engine: { bytesWritten: number } };
+        this.pos += decoded.engine.bytesWritten;
+      } catch {
+        this.fail("Cannot determine Flate inline image boundary");
+      }
+    } else this.fail("Unsupported inline image filter: " + (filter ?? "unknown"));
+    if (this.pos > this.data.length || !space(this.data[this.pos]))
+      this.fail("Invalid inline image length");
+    this.skipSpace();
+    if (this.word() !== "EI") this.fail("Expected EI after inline image data");
+    return { kind: "dict", entries: fields };
+  }
+}
