@@ -6,9 +6,3 @@
   "squareFore": 2000,
   "joint": 6500,
   "overhang": 1500,
-  "turnIn": 15000,
-  "cornerKeep": 2500,
-  "spineExtra": 2200,
-  "spineBoard": 1800,
-  "safe": 1500
-}
