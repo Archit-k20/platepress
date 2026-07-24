@@ -102,3 +102,42 @@ function objectDigest(context: PDFContext) {
         entries.sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
         digest = receiptHash([
           stream ? "stream" : "dictionary",
+          entries.map(({ name, key }) => [name, visit(dict.get(key))]),
+          body,
+        ]);
+      } else throw new Error("Unsupported PDF dependency object " + value.constructor.name);
+      cache.set(value, digest);
+      return digest;
+    } finally {
+      stack.delete(value);
+    }
+  }
+  return { visit, warnings: warn };
+}
+export interface PageSignature {
+  number: number;
+  label: string;
+  explicitLabel: boolean;
+  geometry: string | null;
+  content: string | null;
+  resources: string | null;
+  annotations: string | null;
+  artwork: string | null;
+  issue: string | null;
+}
+export interface ArtworkManifest {
+  source: string;
+  size: number;
+  pages: PageSignature[];
+  outputIntents: string;
+  layers: string;
+  warnings: string[];
+}
+/** Hash page-local print dependencies independently of PDF object numbering.
+ * A changed digest means a structural dependency changed; visual equivalence
+ * after clipping and color management requires a rendered comparison. */
+export async function artworkManifest(bytes: Uint8Array): Promise<ArtworkManifest> {
+  if (bytes.length > ROOT_MAX_BYTES) throw new Error("Artwork manifest input exceeds 256 MiB");
+  const doc = await PDFDocument.load(bytes, { updateMetadata: false }),
+    labels = readLabels(doc);
+  if (doc.getPageCount() > 4096) throw new Error("Artwork manifest page size limit exceeded");
