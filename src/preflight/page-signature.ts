@@ -141,3 +141,144 @@ export async function artworkManifest(bytes: Uint8Array): Promise<ArtworkManifes
   const doc = await PDFDocument.load(bytes, { updateMetadata: false }),
     labels = readLabels(doc);
   if (doc.getPageCount() > 4096) throw new Error("Artwork manifest page size limit exceeded");
+  const graph = objectDigest(doc.context);
+  const explicit = labels.ranges[0]?.first ?? Infinity;
+  const outputIntents = graph.visit(entry(doc.catalog, "OutputIntents"));
+  const layers = graph.visit(entry(doc.catalog, "OCProperties"));
+  const pages: PageSignature[] = [];
+  let contentBytes = 0;
+  const contents = new WeakMap<PDFStream, Uint8Array>();
+  for (const [i, page] of doc.getPages().entries()) {
+    const record: PageSignature = {
+      number: i + 1,
+      label: labels.pages[i].label,
+      explicitLabel: i + 1 >= explicit,
+      geometry: null,
+      content: null,
+      resources: null,
+      annotations: null,
+      artwork: null,
+      issue: null,
+    };
+    try {
+      const boxes = [
+        page.getMediaBox(),
+        page.getCropBox(),
+        page.getTrimBox(),
+        page.getBleedBox(),
+        page.getArtBox(),
+      ];
+      record.geometry = receiptHash({
+        boxes,
+        rotate: page.getRotation().angle,
+        unit: numberAt(page.node, "UserUnit") ?? 1,
+      });
+      const raw = entry(page.node, "Contents"),
+        streams = raw instanceof PDFArray ? elements(raw) : raw ? [raw] : [];
+      const contentHash = createHash("sha256");
+      for (const [index, value] of streams.entries()) {
+        if (!(value instanceof PDFStream)) throw new Error("Page has an invalid content stream");
+        let data = contents.get(value);
+        if (!data) {
+          data = streamBytes(value, ROOT_MAX_BYTES - contentBytes);
+          contents.set(value, data);
+          contentBytes += data.length;
+        }
+        if (index) contentHash.update("\n");
+        contentHash.update(data);
+      }
+      record.content = contentHash.digest("hex");
+      record.resources = receiptHash([
+        graph.visit(page.node.Resources()),
+        graph.visit(entry(page.node, "Group")),
+      ]);
+      const print = elements(entry(page.node, "Annots")).flatMap((obj) => {
+        const a = asDict(obj),
+          f = numberAt(a, "F") ?? 0;
+        if (!a || !(f & 4) || f & 3) return [];
+        // Preserve printing attributes and appearance stream dependencies while
+        // excluding page/field backlinks, which would pull in unrelated pages.
+        const attrs = [
+          "Subtype",
+          "Rect",
+          "F",
+          "AP",
+          "AS",
+          "Border",
+          "BS",
+          "C",
+          "CA",
+          "OC",
+          "MK",
+          "Contents",
+          "DA",
+          "Q",
+          "QuadPoints",
+          "InkList",
+          "Vertices",
+          "L",
+          "LE",
+          "RD",
+          "LL",
+          "LLE",
+          "IC",
+          "BE",
+          "IT",
+          "Open",
+          "Name",
+          "CL",
+          "Measure",
+        ];
+        const attributes = attrs.map((k) => [k, graph.visit(entry(a, k))]);
+        if (nameAt(a, "Subtype") === "Widget") {
+          const seen = new Set<PDFDict>();
+          let field: PDFDict | undefined = a;
+          while (field) {
+            if (seen.has(field) || seen.size > 64)
+              throw new Error("Widget field hierarchy is cyclic or over-deep");
+            seen.add(field);
+            for (const key of [
+              "FT",
+              "Ff",
+              "V",
+              "DV",
+              "DR",
+              "DA",
+              "Q",
+              "Opt",
+              "MaxLen",
+              "TI",
+              "I",
+            ]) {
+              const value = entry(field, key);
+              if (value) attributes.push(["field/" + seen.size + "/" + key, graph.visit(value)]);
+            }
+            field = dictAt(field, "Parent");
+          }
+          const acro = dictAt(doc.catalog, "AcroForm");
+          for (const key of ["NeedAppearances", "DR", "DA", "Q", "XFA"])
+            attributes.push(["acro/" + key, graph.visit(entry(acro, key))]);
+        }
+        return [receiptHash(attributes)];
+      });
+      record.annotations = receiptHash(print);
+      record.artwork = receiptHash([
+        record.geometry,
+        record.content,
+        record.resources,
+        record.annotations,
+      ]);
+    } catch (e) {
+      record.issue = e instanceof Error ? e.message : String(e);
+    }
+    pages.push(record);
+  }
+  return {
+    source: sha(bytes),
+    size: bytes.length,
+    pages,
+    outputIntents,
+    layers,
+    warnings: [...labels.warnings, ...graph.warnings],
+  };
+}
