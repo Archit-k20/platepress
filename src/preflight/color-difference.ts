@@ -44,15 +44,3 @@ export function deltaE00(reference: Lab, measured: Lab) {
     0.2 * cos(4 * meanHue - 63);
   const lightness =
     (l2 - l1) / (1 + (0.015 * (meanL - 50) ** 2) / Math.sqrt(20 + (meanL - 50) ** 2));
-  const chroma = (cp2 - cp1) / (1 + 0.045 * meanC);
-  const hue = (2 * Math.sqrt(cp1 * cp2) * sin(dh / 2)) / (1 + 0.015 * meanC * t);
-  const theta = 30 * Math.exp(-(((meanHue - 275) / 25) ** 2));
-  const rotation = -2 * Math.sqrt(seventh(meanC)) * sin(2 * theta);
-  return Math.sqrt(Math.max(0, lightness ** 2 + chroma ** 2 + hue ** 2 + rotation * chroma * hue));
-}
-export function colorDifference(
-  reference: Lab,
-  measured: Lab,
-  formula: DifferenceFormula = "de00"
-): ColorDifference {
-  if (![...reference, ...measured].every(Number.isFinite))
