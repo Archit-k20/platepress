@@ -102,3 +102,105 @@ function robust(pairs: Correspondence[], mode: FitMode, threshold: number) {
   // Tighten on the consensus fit. Removed observations cannot oscillate in and out.
   while (true) {
     const m = fitAffine(best, mode),
+      trimmed = best.filter((p) => residual(m, p).distance <= threshold);
+    if (trimmed.length === best.length) return { m, used: best };
+    if (trimmed.length < need) throw new Error("Refit left too few calibration marks");
+    best = trimmed;
+  }
+}
+function hullArea(points: { x: number; y: number }[]) {
+  const p = [...points].sort((a, b) => a.x - b.x || a.y - b.y);
+  if (p.length < 3) return 0;
+  const cross = (a: (typeof p)[number], b: (typeof p)[number], c: (typeof p)[number]) =>
+    (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);
+  function half(order: typeof p) {
+    const out: typeof p = [];
+    for (const point of order) {
+      while (out.length >= 2 && cross(out[out.length - 2], out[out.length - 1], point) <= 0)
+        out.pop();
+      out.push(point);
+    }
+    out.pop();
+    return out;
+  }
+  const hull = [...half(p), ...half([...p].reverse())];
+  let twice = 0;
+  for (let i = 0; i < hull.length; i++) {
+    const a = hull[i],
+      b = hull[(i + 1) % hull.length];
+    twice += a.x * b.y - a.y * b.x;
+  }
+  return Math.abs(twice) / 2;
+}
+export function calibrate(input: unknown, sample: unknown) {
+  const target = registrationTarget(input),
+    data = measurementSet.parse(sample);
+  if (data.fingerprint !== target.fingerprint)
+    throw new Error("Measurements belong to a different target");
+  if (data.face === "back" && !target.duplex) throw new Error("Simplex target has no reverse face");
+  const marks = new Map(target.marks.map((m) => [m.id, m]));
+  const measured = new Set<string>();
+  const pairs: Correspondence[] = data.measurements
+    .map((v) => {
+      const m = marks.get(v.id);
+      if (!m) throw new Error("Unknown measured mark: " + v.id);
+      if (measured.has(v.id)) throw new Error("Duplicate measured mark: " + v.id);
+      measured.add(v.id);
+      return {
+        id: v.id,
+        expected: { x: m.x, y: m.y },
+        observed: { x: v.x, y: v.y },
+        weight: v.weight,
+      };
+    })
+    .sort((a, b) => (a.id < b.id ? -1 : 1));
+  const opts = data.options;
+  const fit =
+    opts.rejectDistance === undefined
+      ? { m: fitAffine(pairs, opts.mode), used: pairs }
+      : robust(pairs, opts.mode, opts.rejectDistance);
+  const used = new Set(fit.used.map((p) => p.id));
+  const residuals = pairs.map((p) => ({ ...residual(fit.m, p), used: used.has(p.id) }));
+  const errors = stats(residuals.filter((r) => r.used).map((r) => r.distance));
+  const coverage =
+    hullArea(fit.used.map((p) => p.expected)) /
+    ((target.width - 2 * target.margin) * (target.height - 2 * target.margin));
+  const correction = inverse(fit.m);
+  const corners = [
+    { x: 0, y: 0 },
+    { x: 0, y: target.height },
+    { x: target.width, y: 0 },
+    { x: target.width, y: target.height },
+  ];
+  const maxCorrection = Math.max(
+    ...corners.map((p) => {
+      const q = project(correction, p);
+      return Math.hypot(q.x - p.x, q.y - p.y);
+    })
+  );
+  const reasons: string[] = [];
+  if (describe(fit.m).mirrored) reasons.push("reflected");
+  if (coverage + 1e-12 < opts.minCoverage) reasons.push("coverage");
+  if (errors.rms > opts.maxRms + 1e-8) reasons.push("rms");
+  if (errors.max > opts.maxError + 1e-8) reasons.push("residual");
+  if (maxCorrection > opts.maxCorrection) reasons.push("travel");
+  return {
+    version: 1 as const,
+    fingerprint: target.fingerprint,
+    face: data.face,
+    width: target.width,
+    height: target.height,
+    mode: opts.mode,
+    forward: fit.m,
+    correction,
+    parameters: describe(fit.m),
+    errors,
+    coverage,
+    maxCorrection,
+    accepted: !reasons.length,
+    reasons,
+    residuals,
+    missing: target.marks.filter((m) => !measured.has(m.id)).map((m) => m.id),
+  };
+}
+export type Calibration = ReturnType<typeof calibrate>;
