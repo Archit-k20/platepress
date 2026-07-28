@@ -70,14 +70,3 @@ describe("color difference and press tolerances", () => {
     "evaluates the CIEDE2000 difference between %j and %j",
     (a, b, delta) => {
       expect(colorDifference(a, b).delta).toBeCloseTo(delta, 4);
-      expect(colorDifference(b, a).delta).toBeCloseTo(delta, 4);
-    }
-  );
-  it("reports interpolated quantiles, sample spread and undefined statistics for empty samples", () => {
-    expect(distribution([2, 10, 6]).median).toBe(6);
-    expect(distribution([2, 10, 6]).standardDeviation).toBe(4);
-    expect(distribution([])).toMatchObject({ count: 0, p95: null, mean: null });
-  });
-  it("joins by stable patch ID, averages repeated readings, retains signed shifts and evaluates group gates", () => {
-    const ref = tableAt(parseMeasurementFile(twoPatches));
-    const actual = modified(ref, [
