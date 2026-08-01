@@ -135,3 +135,139 @@ export async function proofSpotColors(bytes: Uint8Array, input: unknown = {}) {
         if (ink === "None") continue;
         for (const tone of ramp)
           evaluate(
+            "ramp",
+            ink,
+            record.inks.map((_, i) => (i === index ? tone : 0))
+          );
+      }
+      for (const recipe of options.recipes) {
+        const keys = Object.keys(recipe.inks);
+        if (!keys.length || keys.some((k) => !record.inks.includes(k))) continue;
+        evaluate(
+          "recipe",
+          recipe.name,
+          record.inks.map((n) => (Object.hasOwn(recipe.inks, n) ? recipe.inks[n] : 0))
+        );
+        matchedRecipes.add(recipe.name);
+      }
+    } catch (e) {
+      record.issue = e instanceof Error ? e.message : String(e);
+    }
+  }
+  for (const number of pages) {
+    if (number > pdf.getPageCount()) throw new Error("Spot proof selected page outside document");
+    if (seenPages.has(number)) continue;
+    seenPages.add(number);
+    const visited = new Set<PDFDict>();
+    function walk(res: PDFDict | undefined, path: string, depth: number) {
+      if (!res || visited.has(res)) return;
+      if (depth > 48 || ++resourcesVisited > 200000)
+        throw new Error("Spot resource traversal budget exceeded");
+      visited.add(res);
+      const group = dictAt(res, "ColorSpace");
+      for (const key of group?.keys() ?? []) {
+        const position = path + "/ColorSpace/" + encodeURIComponent(key.decodeText());
+        try {
+          const obj = unalias(group!.lookup(key), res);
+          if (!(obj instanceof PDFArray)) continue;
+          const family = asName(obj.lookup(0));
+          if (family === "Separation" || family === "DeviceN") {
+            makeDefinition(obj, res, number, position);
+            const parts = dictAt(asDict(obj.lookup(4)), "Colorants");
+            for (const nested of parts?.keys() ?? []) {
+              const single = unalias(parts!.lookup(nested), res);
+              if (single instanceof PDFArray && asName(single.lookup(0)) === "Separation")
+                makeDefinition(
+                  single,
+                  res,
+                  number,
+                  position + "/Colorants/" + encodeURIComponent(nested.decodeText())
+                );
+            }
+          } else if (family === "Indexed" || family === "Pattern") {
+            const base = unalias(obj.lookup(1), res);
+            if (
+              base instanceof PDFArray &&
+              ["Separation", "DeviceN"].includes(asName(base.lookup(0)) ?? "")
+            )
+              makeDefinition(base, res, number, position + "/base");
+          }
+        } catch (e) {
+          warnings.push(position + ": " + (e instanceof Error ? e.message : String(e)));
+        }
+      }
+      for (const name of ["XObject", "Pattern", "Font"]) {
+        const group = dictAt(res, name);
+        for (const key of group?.keys() ?? []) {
+          const value = asDict(group!.lookup(key));
+          walk(
+            dictAt(value, "Resources"),
+            path + "/" + name + "/" + encodeURIComponent(key.decodeText()),
+            depth + 1
+          );
+        }
+      }
+    }
+    walk(pdf.getPage(number - 1).node.Resources(), "page", 0);
+  }
+  const inks = new Map<string, { definition: number; family: string; ramp: Sample[] }[]>();
+  for (const definition of definitions) {
+    for (const name of new Set(definition.inks)) {
+      const entry = {
+        definition: definition.id,
+        family: definition.alternate,
+        ramp: definition.samples.filter((s) => s.source === "ramp" && s.name === name),
+      };
+      const bucket = inks.get(name);
+      if (bucket) bucket.push(entry);
+      else inks.set(name, [entry]);
+    }
+  }
+  const conflicts: {
+    ink: string;
+    baseline: number;
+    other: number;
+    reason: string;
+    maximumDifference: number | null;
+  }[] = [];
+  for (const [ink, variants] of inks) {
+    const base = variants.find((s) => s.ramp.length === ramp.length);
+    if (!base) continue;
+    for (const other of variants) {
+      if (other === base || other.ramp.length !== ramp.length) continue;
+      if (
+        base.family !== other.family ||
+        !["DeviceCMYK", "DeviceGray", "DeviceRGB"].includes(base.family)
+      ) {
+        conflicts.push({
+          ink,
+          baseline: base.definition,
+          other: other.definition,
+          reason: "Alternates need a common calibrated color space",
+          maximumDifference: null,
+        });
+        continue;
+      }
+      const max = Math.max(
+        ...base.ramp.flatMap((s, i) =>
+          s.alternate.map((v, j) => Math.abs(v - other.ramp[i].alternate[j]))
+        )
+      );
+      if (max > options.comparisonTolerance)
+        conflicts.push({
+          ink,
+          baseline: base.definition,
+          other: other.definition,
+          reason: "Single-ink tint ramps differ",
+          maximumDifference: max,
+        });
+    }
+  }
+  return {
+    pages: [...seenPages],
+    definitions,
+    conflicts,
+    warnings,
+    unmatchedRecipes: options.recipes.map((r) => r.name).filter((n) => !matchedRecipes.has(n)),
+  };
+}
