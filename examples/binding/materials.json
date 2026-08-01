@@ -14,18 +14,3 @@
       "minus": 10,
       "plus": 10,
       "gsm": 150
-    }
-  ],
-  "inserts": [
-    {
-      "id": "endpapers",
-      "stock": "endpaper",
-      "leaves": 4,
-      "width": 100000,
-      "height": 140000
-    }
-  ],
-  "adhesive": 70,
-  "swellPerSignature": 25,
-  "roundTo": 10
-}
