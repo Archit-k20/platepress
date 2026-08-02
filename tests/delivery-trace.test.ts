@@ -30,3 +30,9 @@ function delivery() {
       { id: "arrive", kind: "arrive", stop: "store", seal: "s", vehicle, at },
       { id: "pod", kind: "deliver", receipt: "signed-01", tags, vehicle, at },
     ],
+  };
+  const spec = {
+    order: journal.order,
+    fingerprint: plan.fingerprint,
+    asOf: at,
+    shipment,
