@@ -147,31 +147,3 @@ function measurementRows(table: CgatsTable, s: z.infer<typeof spec>, ch: z.infer
       d = fieldNumber(row[density], ch.densityField, name);
     if (t < 0 || t > 100) throw new Error("Nominal plate tint outside 0–100 at " + name);
     if (d < -1 || d > 10) throw new Error("Optical density outside supported range at " + name);
-    rows.push({ row: index + 1, id: name, tint: t, density: d });
-  }
-  return rows;
-}
-const mean = (v: number[]) => v.reduce((a, x) => a + x, 0) / v.length;
-function targetResponse(curve: z.infer<typeof target>) {
-  const points = [...curve].sort((a, b) => a.nominal - b.nominal);
-  if (
-    points[0].nominal !== 0 ||
-    points[0].desired !== 0 ||
-    points.at(-1)!.nominal !== 100 ||
-    points.at(-1)!.desired !== 100
-  )
-    throw new Error("Target must include paper 0→0 and solid 100→100");
-  return toneResponse(
-    points.map((p) => ({
-      input: p.nominal,
-      fitted: p.desired,
-      observed: p.desired,
-      weight: 1,
-      block: 0,
-    }))
-  );
-}
-function fitChannel(table: CgatsTable, config: z.infer<typeof spec>, ch: z.infer<typeof channel>) {
-  const rows = measurementRows(table, config, ch);
-  const byTint = new Map<number, Read[]>();
-  for (const row of rows) {
