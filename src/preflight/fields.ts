@@ -105,3 +105,32 @@ export async function inspectFields(bytes: Uint8Array) {
       if (dict && nameAt(dict, "Subtype") === "Widget") {
         if (pageOf.has(dict))
           issueList.push({
+            path: "page/" + (i + 1),
+            reason: "Widget appears in multiple annotation arrays",
+          });
+        pageOf.set(dict, i + 1);
+        allWidgets.add(dict);
+      }
+    }
+  });
+  const visitedFields = new Set<PDFDict>(),
+    attachedWidgets = new Set<PDFDict>(),
+    names = new Set<string>();
+  function widget(item: PDFDict, field: FieldInventory): WidgetInventory {
+    const declared = dictAt(item, "P"),
+      listed = pageOf.get(item) ?? null,
+      declaredPage = declared ? (pageNumbers.get(declared) ?? null) : null;
+    if (declared && listed !== declaredPage)
+      issueList.push({
+        path: field.name,
+        reason: "Widget page pointer disagrees with annotation index",
+      });
+    if (!listed)
+      issueList.push({
+        path: field.name,
+        reason: "Field widget is absent from all page annotation arrays",
+      });
+    if (attachedWidgets.has(item))
+      issueList.push({ path: field.name, reason: "Widget occurs in multiple field branches" });
+    attachedWidgets.add(item);
+    const page = listed ?? declaredPage;
