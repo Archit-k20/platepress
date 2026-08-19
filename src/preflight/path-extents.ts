@@ -35,3 +35,38 @@ export function cubicExtent(start: Point, one: Point, two: Point, end: Point) {
   ]);
   const points: Point[] = [start, end];
   for (const x of t)
+    points.push([
+      bezier(start[0], one[0], two[0], end[0], x),
+      bezier(start[1], one[1], two[1], end[1], x),
+    ]);
+  return enclosure(points);
+}
+export class PathExtents {
+  private cursor: Point | null = null;
+  private start: Point | null = null;
+  bounds: Bounds | null = null;
+  move(p: Point) {
+    this.cursor = p;
+    this.start = p;
+  }
+  line(p: Point) {
+    if (!this.cursor) throw new Error("Line segment without a current point");
+    this.bounds = union(this.bounds, enclosure([this.cursor, p]));
+    this.cursor = p;
+  }
+  curve(one: Point | null, two: Point | null, end: Point) {
+    if (!this.cursor) throw new Error("Curve segment without a current point");
+    this.bounds = union(this.bounds, cubicExtent(this.cursor, one ?? this.cursor, two ?? end, end));
+    this.cursor = end;
+  }
+  close() {
+    if (this.start && this.cursor) this.line(this.start);
+  }
+  rectangle(matrix: Matrix, x: number, y: number, width: number, height: number) {
+    this.move(transform(matrix, x, y));
+    this.line(transform(matrix, x + width, y));
+    this.line(transform(matrix, x + width, y + height));
+    this.line(transform(matrix, x, y + height));
+    this.close();
+  }
+}
