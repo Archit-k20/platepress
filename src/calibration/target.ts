@@ -32,3 +32,49 @@ export function registrationTarget(input: unknown) {
   const marks: Mark[] = [];
   for (let row = 0; row < spec.rows; row++)
     for (let col = 0; col < spec.columns; col++) {
+      marks.push({
+        id: "R" + (row + 1) + "C" + (col + 1),
+        row: row + 1,
+        column: col + 1,
+        x: spec.margin + col * dx,
+        y: spec.margin + row * dy,
+      });
+    }
+  const fingerprint = createHash("sha256").update(JSON.stringify(spec)).digest("hex");
+  return { ...spec, marks, fingerprint };
+}
+export type RegistrationTarget = ReturnType<typeof registrationTarget>;
+
+export async function renderRegistrationTarget(input: unknown) {
+  const t = registrationTarget(input);
+  const doc = await PDFDocument.create({ updateMetadata: false });
+  doc.setTitle("Platepress registration target");
+  doc.setProducer("Platepress");
+  const font = await doc.embedFont(StandardFonts.Helvetica);
+  for (const face of t.duplex ? ["front", "back"] : ["front"]) {
+    const page = doc.addPage([pt(t.width), pt(t.height)]);
+    const fontSize = Math.min(8, pt(t.radius) * 1.1);
+    for (const mark of t.marks) {
+      page.drawCircle({ x: pt(mark.x), y: pt(mark.y), size: pt(t.radius), color: rgb(0, 0, 0) });
+      page.drawText(mark.id, {
+        x: pt(mark.x + 1.8 * t.radius),
+        y: pt(mark.y) - fontSize / 2,
+        size: fontSize,
+        font,
+      });
+    }
+    const label = face.toUpperCase() + "  " + t.fingerprint.slice(0, 12) + "  +X right  +Y up";
+    const labelSize = Math.min(
+      10,
+      pt(t.margin) / 3,
+      (pt(t.width) * 0.7) / font.widthOfTextAtSize(label, 1)
+    );
+    page.drawText(label, {
+      x: pt(t.width) / 2 - font.widthOfTextAtSize(label, labelSize) / 2,
+      y: pt(t.margin) / 3,
+      size: labelSize,
+      font,
+    });
+  }
+  return doc.save({ addDefaultPage: false });
+}
