@@ -27,24 +27,3 @@ export async function runCalibrationCli(args: string[]) {
     fit: 2,
     drift: 3,
     correct: 4,
-  };
-  if (!Object.hasOwn(sizes, cmd) || files.length !== sizes[cmd]) throw new Error(calibrationHelp);
-  const spec = await readJson(files[0]);
-  switch (cmd) {
-    case "target":
-      return report(registrationTarget(spec));
-    case "print":
-      return publish(files[1], await renderRegistrationTarget(spec));
-    case "measure":
-      return report(measureScan(spec, await readFile(files[1]), await readJson(files[2])));
-    case "fit":
-      return report(calibrate(spec, await readJson(files[1])));
-    case "drift":
-      return report(compareRegistration(spec, await readJson(files[1]), await readJson(files[2])));
-    case "correct": {
-      const samples = await readJson(files[2]);
-      if (!Array.isArray(samples)) throw new Error("SAMPLES must be an array of face measurements");
-      return publish(files[3], await compensatePdf(await readFile(files[1]), spec, samples));
-    }
-  }
-}
