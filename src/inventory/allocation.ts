@@ -79,9 +79,3 @@ export function allocateStock(ledger: unknown, input: unknown) {
         if (expiry) return expiry;
       }
       return (
-        compare(left.received, right.received) ||
-        (bins ? bins.get(a.bin)! - bins.get(b.bin)! : 0) ||
-        compare(a.lot, b.lot) ||
-        compare(a.bin, b.bin)
-      );
-    };
