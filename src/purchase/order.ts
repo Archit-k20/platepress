@@ -57,3 +57,63 @@ export function issueOrders(input: unknown, picks: unknown): PurchaseOrder[] {
   const vendors = new Map(request.vendors.map((v) => [v.id, v]));
   const offers = new Map(request.offers.map((o) => [o.id, o]));
   const groups = new Map<string, PurchaseOrder["lines"]>();
+  for (const pick of selected) {
+    const offer = offers.get(pick.offer);
+    if (!offer) throw new Error("Unknown selected offer " + pick.offer);
+    const demand = needed.get(offer.stock);
+    if (!demand) throw new Error("Unexpected or repeated purchase stock " + offer.stock);
+    needed.delete(offer.stock);
+    const r = rangeFor(offer, vendors.get(offer.vendor)!, demand, request.at);
+    if ("reason" in r) throw new Error("Offer cannot serve order: " + r.reason);
+    if (pick.packs < r.first || pick.packs > r.last || pick.packs % offer.orderMultiple)
+      throw new Error("Selected pack count outside offer or demand limits");
+    const priced = priceChoice(r, pick.packs);
+    const line = {
+      stock: demand.stock,
+      offer: offer.id,
+      packSize: offer.packSize,
+      packs: pick.packs,
+      ordered: priced.quantity,
+      required: demand.quantity,
+      arrival: r.arrival,
+      goods: priced.goods,
+      setup: offer.setup,
+    };
+    const lines = groups.get(offer.vendor);
+    if (lines) lines.push(line);
+    else groups.set(offer.vendor, [line]);
+  }
+  if (needed.size) throw new Error("Missing purchase stock " + [...needed.keys()].join(", "));
+  if (groups.size > request.maxVendors) throw new Error("Too many purchase vendors");
+  const orders: PurchaseOrder[] = [];
+  for (const [id, lines] of groups) {
+    const v = vendors.get(id)!;
+    const subtotal = safeAmount(lines.reduce((n, l) => n + l.goods + l.setup, 0));
+    if (subtotal < v.minimum) throw new Error("Purchase below vendor minimum for " + id);
+    const freight = v.freeFreightAt !== undefined && subtotal >= v.freeFreightAt ? 0 : v.freight;
+    orders.push(
+      orderSchema.parse({
+        version: 1,
+        id: documentId("po", [request.id, id]),
+        request: request.id,
+        placed: request.at,
+        vendor: id,
+        currency: request.currency,
+        lines: lines.sort((a, b) => (a.stock < b.stock ? -1 : 1)),
+        freight,
+        total: safeAmount(subtotal + freight),
+      })
+    );
+  }
+  return orders.sort((a, b) => (a.vendor < b.vendor ? -1 : 1));
+}
+export function prorate(goods: number, units: number, ordered: number) {
+  if (
+    ![goods, units, ordered].every((n) => Number.isSafeInteger(n) && n >= 0) ||
+    !ordered ||
+    units > ordered
+  )
+    throw new Error("Invalid purchase line proration");
+  const denominator = BigInt(ordered);
+  return Number((2n * BigInt(goods) * BigInt(units) + denominator) / (2n * denominator));
+}
