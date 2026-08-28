@@ -5,5 +5,3 @@
   "minimumBleedPt": 8.5,
   "minimumTextPt": 5,
   "minimumStrokePt": 0.22,
-  "maximumInkPercent": 280,
-  "uniformTrim": "match-first",
