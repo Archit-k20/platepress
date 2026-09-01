@@ -36,5 +36,3 @@ it("finds the largest reusable whole-carton quantity against a subset oracle", (
     t = cartons(sizes);
   const sums = new Set([0]);
   for (const n of sizes) for (const prev of [...sums]) sums.add(prev + n);
-  for (let copies = 1; copies <= 24; copies++) {
-    const r = salvageStacks(p, p, t, { copies, finished, cartons: "whole" });

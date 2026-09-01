@@ -95,3 +95,26 @@ export interface DeskSnapshot {
   acceptedValue: number;
 }
 function lineFor(state: Map<string, LineAccount>, id: string) {
+  const l = state.get(id);
+  if (!l) throw new Error("Stock is absent from purchase order: " + id);
+  return l;
+}
+function ensureOpen(l: LineAccount, quantity: number) {
+  if (quantity > l.open) throw new Error("Quantity exceeds open balance for " + l.stock);
+}
+function tx(order: string, event: ReceiptEvent, operations: StockOperation[]): StockTransaction {
+  return { id: documentId("delivery", [order, event.id]), at: event.at, operations };
+}
+export function receivingDesk(input: unknown, asOf?: string): DeskSnapshot {
+  const journal = receivingLog.parse(input),
+    o = journal.order;
+  if (asOf && instant.parse(asOf) < o.placed) throw new Error("As-of precedes purchase order");
+  const lines = new Map(
+    o.lines.map((l) => [
+      l.stock,
+      {
+        stock: l.stock,
+        ordered: l.ordered,
+        required: l.required,
+        accepted: 0,
+        held: 0,
