@@ -118,3 +118,121 @@ export function receivingDesk(input: unknown, asOf?: string): DeskSnapshot {
         required: l.required,
         accepted: 0,
         held: 0,
+        refused: 0,
+        cancelled: 0,
+        open: l.ordered,
+        expected: l.arrival + "T23:59:59Z",
+        receivedValue: 0,
+      },
+    ])
+  );
+  const lots = new Map<string, ReceivedLot>();
+  const seen = new Map<string, string>();
+  const stockTransactions: StockTransaction[] = [];
+  let cursor = o.placed;
+  for (const e of journal.events) {
+    if (asOf && asOf < e.at) continue;
+    const serialized = JSON.stringify(e);
+    const prior = seen.get(e.id);
+    if (prior === serialized) continue;
+    if (prior) throw new Error("Conflicting purchase event " + e.id);
+    if (e.at < cursor) throw new Error("Out-of-order purchase event " + e.id);
+    cursor = e.at;
+    seen.set(e.id, serialized);
+    if (e.kind === "inspect") {
+      const lot = lots.get(e.lot);
+      if (!lot || lot.inspection !== "held")
+        throw new Error("Inspection requires a held purchase lot");
+      const l = lineFor(lines, lot.stock);
+      l.held -= lot.quantity;
+      if (e.decision === "accept") {
+        lot.inspection = "accepted";
+        l.accepted += lot.quantity;
+        stockTransactions.push(
+          tx(o.id, e, [{ kind: "grade", lot: e.lot, status: "released", reason: e.reason }])
+        );
+      } else {
+        lot.inspection = "rejected";
+        l.open += lot.quantity;
+        l.refused += lot.quantity;
+        stockTransactions.push(
+          tx(o.id, e, [
+            { kind: "scrap", lot: e.lot, bin: lot.bin, quantity: lot.quantity, reason: e.reason },
+          ])
+        );
+      }
+      continue;
+    }
+    const l = lineFor(lines, e.stock);
+    if (e.kind === "promise") {
+      if (!l.open || e.expected < e.at)
+        throw new Error("Promise requires pending sheets and a future delivery");
+      l.expected = e.expected;
+      continue;
+    }
+    ensureOpen(l, e.quantity);
+    if (e.kind === "cancel") {
+      l.cancelled += e.quantity;
+      l.open -= e.quantity;
+      continue;
+    }
+    if (e.kind === "refuse") {
+      l.refused += e.quantity;
+      continue;
+    }
+    if (lots.has(e.lot)) throw new Error("Repeated delivery lot " + e.lot);
+    if (e.expires && e.expires <= e.at) throw new Error("Purchase lot already expired");
+    const accepted = e.inspection === "accept";
+    lots.set(e.lot, {
+      lot: e.lot,
+      stock: e.stock,
+      bin: e.bin,
+      quantity: e.quantity,
+      received: e.at,
+      inspection: accepted ? "accepted" : "held",
+      deliveryNote: e.deliveryNote,
+    });
+    l.open -= e.quantity;
+    if (accepted) l.accepted += e.quantity;
+    else l.held += e.quantity;
+    stockTransactions.push(
+      tx(o.id, e, [
+        {
+          kind: "receive",
+          lot: e.lot,
+          bin: e.bin,
+          stock: e.stock,
+          quantity: e.quantity,
+          status: accepted ? "released" : "quarantine",
+          supplier: o.vendor,
+          ...(e.expires ? { expires: e.expires } : {}),
+        },
+      ])
+    );
+  }
+  const accounts = [...lines.values()];
+  let acceptedValue = 0;
+  for (const item of o.lines) {
+    const l = lines.get(item.stock)!;
+    l.receivedValue = prorate(item.goods, l.accepted, l.ordered) + (l.accepted ? item.setup : 0);
+    acceptedValue += l.receivedValue;
+  }
+  return {
+    order: o,
+    lines: accounts,
+    lots: [...lots.values()],
+    stockTransactions,
+    events: seen.size,
+    asOf: asOf ?? cursor,
+    acceptedValue,
+    status: accounts.some((l) => l.open)
+      ? "open"
+      : accounts.some((l) => l.held)
+        ? "inspection"
+        : "complete",
+  };
+}
+export function postPurchaseStock(ledger: unknown, input: unknown) {
+  const desk = receivingDesk(input);
+  return appendStockTransactions(ledger, desk.stockTransactions);
+}
