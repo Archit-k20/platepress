@@ -197,3 +197,200 @@ export async function runPreflightCli(args: string[]): Promise<void> {
       if (
         !Array.isArray(samples) ||
         !samples.every((t) => Array.isArray(t) && t.every((x) => typeof x === "number"))
+      )
+        throw new Error("Expected a JSON array of numeric tuples");
+      const source = await readFile(files[0]);
+      report(
+        command === "icc-probe"
+          ? probeIccLut(source, files[index], samples, method)
+          : compareIccLuts(source, await readFile(files[1]), files[index], samples, method)
+      );
+      return;
+    }
+    case "review-open":
+      if (files.length >= 3 && files.length <= 4) {
+        const record = openReview(
+          await preflightPdf(await readFile(files[0]), await profileArg(files[1])),
+          files[3] ? await readJson(files[3]) : {}
+        );
+        await publish(files[2], JSON.stringify(record, null, 2) + "\n");
+        report({ caseId: record.caseId, items: record.case.items.length });
+        return;
+      }
+      break;
+    case "review-apply":
+      if (files.length === 3) {
+        const updated = applyReview(await readJson(files[0]), await readJson(files[1]));
+        await publish(files[2], JSON.stringify(updated, null, 2) + "\n");
+        report({ head: updated.history.at(-1)!.id });
+        return;
+      }
+      break;
+    case "review-status":
+      if (files.length === 2) {
+        report(reviewStatus(await readJson(files[0]), files[1]));
+        return;
+      }
+      break;
+    case "review-revision":
+      if (files.length === 4) {
+        report(
+          reviewRevision(
+            await readJson(files[0]),
+            await preflightPdf(await readFile(files[1]), await profileArg(files[2])),
+            files[3]
+          )
+        );
+        return;
+      }
+      break;
+    case "rasters":
+      if (files.length >= 1 && files.length <= 2) {
+        report(
+          await inspectRasters(await readFile(files[0]), files[1] ? await readJson(files[1]) : {})
+        );
+        return;
+      }
+      break;
+    case "chart":
+      if (files.length === 1 || files.length === 2) {
+        const table = tableAt(
+          parseMeasurementFile(await readFile(files[0], "utf8")),
+          files[1] === undefined ? 1 : Number(files[1])
+        );
+        report({
+          identifier: table.identifier,
+          fields: table.fields,
+          metadata: table.properties,
+          ...measurementChart(table),
+        });
+        return;
+      }
+      break;
+    case "compare-charts":
+    case "compare-spectra":
+      if (
+        (command === "compare-charts" && files.length >= 2 && files.length <= 3) ||
+        (command === "compare-spectra" && files.length === 3)
+      ) {
+        const [target, actual] = await Promise.all(
+          files
+            .slice(0, 2)
+            .map(async (file) => tableAt(parseMeasurementFile(await readFile(file, "utf8"))))
+        );
+        const options = files[2] ? await readJson(files[2]) : {};
+        if (command === "compare-spectra") {
+          if (!Array.isArray(options)) throw new Error("Spectral conditions must be an array");
+          report(compareSpectralCharts(target, actual, options));
+        } else report(compareMeasurements(target, actual, options));
+        return;
+      }
+      break;
+    case "labels":
+      if (files.length === 1) {
+        report(await inspectPageLabels(await readFile(files[0])));
+        return;
+      }
+      break;
+    case "pages":
+      if (files.length === 2) {
+        report(
+          selectPhysicalPages(
+            await inspectPageLabels(await readFile(files[0])),
+            await readJson(files[1])
+          )
+        );
+        return;
+      }
+      break;
+    case "icc":
+      if (files.length === 1) {
+        report(inspectIcc(await readFile(files[0])));
+        return;
+      }
+      break;
+    case "icc-sample":
+      if (files.length >= 2) {
+        report(
+          sampleMatrixProfile(inspectIcc(await readFile(files[0])), files.slice(1).map(Number))
+        );
+        return;
+      }
+      break;
+    case "output-intents":
+      if (files.length === 1) {
+        report(await embeddedIntents(await readFile(files[0])));
+        return;
+      }
+      break;
+    case "repair-plan":
+      if (files.length === 2) {
+        report(await previewPdfRepair(await readFile(files[0]), await readJson(files[1])));
+        return;
+      }
+      break;
+    case "repair":
+      if (files.length === 3) {
+        const result = await applyPdfRepair(await readFile(files[0]), await readJson(files[1]));
+        await publish(files[2], result.bytes);
+        report(result.plan);
+        return;
+      }
+      break;
+    case "profile":
+      if (files.length <= 1) {
+        report(parseProfile(files[0]));
+        return;
+      }
+      break;
+    case "scan":
+    case "summary":
+      if (files.length >= 1 && files.length <= 2) {
+        const profile = await profileArg(files[1]);
+        const result = evaluatePreflight(await analyzePdf(await readFile(files[0])), profile);
+        report(command === "scan" ? result : summarizePreflight(result));
+        return;
+      }
+      break;
+    case "inks":
+      if (files.length === 1) {
+        report(separationInventory(await analyzePdf(await readFile(files[0]))));
+        return;
+      }
+      break;
+    case "diff":
+      if (files.length >= 2 && files.length <= 3) {
+        const profile = await profileArg(files[2]);
+        const [a, b] = await Promise.all([
+          preflightPdf(await readFile(files[0]), profile),
+          preflightPdf(await readFile(files[1]), profile),
+        ]);
+        report(comparePreflights(a, b));
+        return;
+      }
+      break;
+    case "job":
+      if (files.length >= 1 && files.length <= 3) {
+        const root = await realpath(dirname(resolve(files[0])));
+        const profile = await profileArg(files[1]);
+        report(
+          await preflightJob(
+            await readJson(files[0]),
+            async (source) => {
+              if (isAbsolute(source.file)) throw new Error("Expected a relative artwork path");
+              const resolved = await realpath(resolve(root, source.file));
+              const rel = relative(root, resolved);
+              if (rel === ".." || rel.startsWith(".." + sep) || isAbsolute(rel))
+                throw new Error("Artwork outside job directory");
+              return readFile(resolved);
+            },
+            profile,
+            files[2] ? await readJson(files[2]) : undefined
+          )
+        );
+        return;
+      }
+      break;
+  }
+  throw new Error("Invalid preflight command or arguments.\n" + preflightHelp);
+}
