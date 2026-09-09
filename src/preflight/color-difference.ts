@@ -44,3 +44,64 @@ export function deltaE00(reference: Lab, measured: Lab) {
     0.2 * cos(4 * meanHue - 63);
   const lightness =
     (l2 - l1) / (1 + (0.015 * (meanL - 50) ** 2) / Math.sqrt(20 + (meanL - 50) ** 2));
+  const chroma = (cp2 - cp1) / (1 + 0.045 * meanC);
+  const hue = (2 * Math.sqrt(cp1 * cp2) * sin(dh / 2)) / (1 + 0.015 * meanC * t);
+  const theta = 30 * Math.exp(-(((meanHue - 275) / 25) ** 2));
+  const rotation = -2 * Math.sqrt(seventh(meanC)) * sin(2 * theta);
+  return Math.sqrt(Math.max(0, lightness ** 2 + chroma ** 2 + hue ** 2 + rotation * chroma * hue));
+}
+export function colorDifference(
+  reference: Lab,
+  measured: Lab,
+  formula: DifferenceFormula = "de00"
+): ColorDifference {
+  if (![...reference, ...measured].every(Number.isFinite))
+    throw new Error("Color difference requires finite Lab coordinates");
+  const [dl, da, db] = measured.map((v, i) => v - reference[i]);
+  const c1 = Math.hypot(reference[1], reference[2]),
+    c2 = Math.hypot(measured[1], measured[2]);
+  const dc = c2 - c1,
+    dh = Math.sqrt(Math.max(0, da * da + db * db - dc * dc));
+  let delta: number;
+  switch (formula) {
+    case "de76":
+      delta = Math.hypot(dl, da, db);
+      break;
+    case "de94-graphic":
+      delta = Math.hypot(dl, dc / (1 + 0.045 * c1), dh / (1 + 0.015 * c1));
+      break;
+    case "de00":
+      delta = deltaE00(reference, measured);
+      break;
+    default:
+      throw new Error("Unsupported color difference formula");
+  }
+  return { formula, delta, dL: dl, da, db, dChroma: dc, hueDistance: dh };
+}
+export function quantile(sorted: readonly number[], p: number) {
+  if (p < 0 || p > 1 || !Number.isFinite(p))
+    throw new Error("Quantile must lie between zero and one");
+  if (!sorted.length) return null;
+  const at = (sorted.length - 1) * p,
+    lower = Math.floor(at),
+    frac = at - lower;
+  return sorted[lower] * (1 - frac) + sorted[Math.min(lower + 1, sorted.length - 1)] * frac;
+}
+export function distribution(values: readonly number[]) {
+  if (!values.every(Number.isFinite)) throw new Error("Nonfinite observation in distribution");
+  const sorted = [...values].sort((a, b) => a - b);
+  const mean = sorted.length ? sorted.reduce((s, x) => s + x, 0) / sorted.length : null;
+  const variance =
+    mean !== null && sorted.length >= 2
+      ? sorted.reduce((s, x) => s + (x - mean) ** 2, 0) / (sorted.length - 1)
+      : null;
+  return {
+    count: sorted.length,
+    min: sorted[0] ?? null,
+    max: sorted.at(-1) ?? null,
+    mean,
+    median: quantile(sorted, 0.5),
+    p95: quantile(sorted, 0.95),
+    standardDeviation: variance === null ? null : Math.sqrt(variance),
+  };
+}
