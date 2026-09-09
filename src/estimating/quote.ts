@@ -106,14 +106,3 @@ const event = z.discriminatedUnion("kind", [
   }),
   z.strictObject({
     ...eventHead,
-    kind: z.literal("deposit"),
-    reference: stockroomId,
-    minor: amount.min(1),
-  }),
-  z.strictObject({
-    ...eventHead,
-    kind: z.literal("refund"),
-    reference: stockroomId,
-    against: stockroomId,
-    minor: amount.min(1),
-  }),
