@@ -106,3 +106,109 @@ const event = z.discriminatedUnion("kind", [
   }),
   z.strictObject({
     ...eventHead,
+    kind: z.literal("deposit"),
+    reference: stockroomId,
+    minor: amount.min(1),
+  }),
+  z.strictObject({
+    ...eventHead,
+    kind: z.literal("refund"),
+    reference: stockroomId,
+    against: stockroomId,
+    minor: amount.min(1),
+  }),
+]);
+const quoteJournal = z.strictObject({ events: z.array(event).max(100_000) });
+export function quoteDesk(input: unknown, asOf: string) {
+  const journal = quoteJournal.parse(input);
+  instant.parse(asOf);
+  let current: QuoteDocument | null = null,
+    withdrawn = false,
+    cursor = "";
+  let chosen: (z.output<typeof option> & { customerPO: string; at: string }) | null = null;
+  const seen = new Map<string, string>(),
+    revisions: QuoteDocument[] = [];
+  const receipts = new Map<string, { paid: number; refunded: number }>();
+  const references = new Set<string>();
+  let paid = 0;
+  for (const e of journal.events) {
+    if (e.at > asOf) continue;
+    const value = e.kind === "issue" ? { ...e, quote: normalize(e.quote) } : e;
+    const key = JSON.stringify(value);
+    if (seen.get(e.id) === key) continue;
+    if (seen.has(e.id)) throw new Error("Conflicting quote event " + e.id);
+    if (e.at < cursor) throw new Error("Out-of-order quote event " + e.id);
+    seen.set(e.id, key);
+    cursor = e.at;
+    if (e.kind === "issue") {
+      const q = normalize(e.quote);
+      if (chosen) throw new Error("Accepted quote already binds this order");
+      if (!current && (q.revision !== 1 || q.previous !== null))
+        throw new Error("First quote revision must be one");
+      if (
+        current &&
+        (q.revision !== current.revision + 1 ||
+          q.previous !== current.digest ||
+          q.id !== current.id ||
+          q.customer !== current.customer ||
+          q.currency !== current.currency ||
+          q.job !== current.job)
+      )
+        throw new Error("Quote revision is disconnected from its predecessor");
+      if (e.at !== q.issued) throw new Error("Issue time differs from quote");
+      current = q;
+      revisions.push(q);
+      withdrawn = false;
+      continue;
+    }
+    if (!current) throw new Error("No quote has been issued");
+    if (e.kind === "withdraw" || e.kind === "accept") {
+      if (e.digest !== current.digest) throw new Error("Quote action names superseded terms");
+      if (chosen || withdrawn) throw new Error("Quote no longer open");
+      if (e.kind === "withdraw") {
+        withdrawn = true;
+        continue;
+      }
+      if (e.at >= current.expires) throw new Error("Quote expired before acceptance");
+      const selected = current.options.find((o) => o.copies === e.copies);
+      if (!selected) throw new Error("Requested quantity was not quoted");
+      chosen = { ...selected, customerPO: e.customerPO, at: e.at };
+      continue;
+    }
+    if (!chosen) throw new Error("Payment requires an accepted quote");
+    if (references.has(e.reference))
+      throw new Error("Payment reference already used " + e.reference);
+    references.add(e.reference);
+    if (e.kind === "deposit") {
+      if (e.minor > chosen.net - paid) throw new Error("Payment exceeds unpaid quote balance");
+      receipts.set(e.reference, { paid: e.minor, refunded: 0 });
+      paid += e.minor;
+    } else {
+      const p = receipts.get(e.against);
+      if (!p || e.minor > p.paid - p.refunded) throw new Error("Refund exceeds referenced receipt");
+      p.refunded += e.minor;
+      paid -= e.minor;
+    }
+  }
+  const status = !current
+    ? "draft"
+    : chosen
+      ? "accepted"
+      : withdrawn
+        ? "withdrawn"
+        : asOf >= current.expires
+          ? "expired"
+          : "offered";
+  return {
+    asOf,
+    status,
+    current,
+    revisionCount: revisions.length,
+    history: revisions.map((r) => ({ revision: r.revision, digest: r.digest, issued: r.issued })),
+    accepted: chosen,
+    paid,
+    depositDue: chosen ? Math.max(0, chosen.deposit - paid) : 0,
+    balanceDue: chosen ? chosen.net - paid : 0,
+    releaseReady: !!chosen && paid >= chosen.deposit,
+  };
+}
