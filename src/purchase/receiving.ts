@@ -118,3 +118,23 @@ export function receivingDesk(input: unknown, asOf?: string): DeskSnapshot {
         required: l.required,
         accepted: 0,
         held: 0,
+        refused: 0,
+        cancelled: 0,
+        open: l.ordered,
+        expected: l.arrival + "T23:59:59Z",
+        receivedValue: 0,
+      },
+    ])
+  );
+  const lots = new Map<string, ReceivedLot>();
+  const seen = new Map<string, string>();
+  const stockTransactions: StockTransaction[] = [];
+  let cursor = o.placed;
+  for (const e of journal.events) {
+    if (asOf && asOf < e.at) continue;
+    const serialized = JSON.stringify(e);
+    const prior = seen.get(e.id);
+    if (prior === serialized) continue;
+    if (prior) throw new Error("Conflicting purchase event " + e.id);
+    if (e.at < cursor) throw new Error("Out-of-order purchase event " + e.id);
+    cursor = e.at;
