@@ -100,3 +100,103 @@ class FinishedStacks {
     let i = this.size + index;
     this.tree[i] = value;
     while (i > 1) {
+      i = Math.floor(i / 2);
+      this.updateParent(i);
+    }
+  }
+  get minimum() {
+    return this.tree[1];
+  }
+}
+
+export function reconcileRun(plan: Plan, input: unknown) {
+  const log = logSchema.parse(input);
+  if (log.fingerprint !== plan.fingerprint)
+    throw new Error("Press log belongs to a different plan revision");
+  const counts = new Map(
+    plan.sheets.map((s) => [
+      s.id,
+      {
+        sheet: s.id,
+        stock: s.stock,
+        issued: 0,
+        awaitingBack: 0,
+        finished: 0,
+        waste: 0,
+      },
+    ])
+  );
+  const seen = new Map<string, string>();
+  const index = new Map(plan.sheets.map((s, i) => [s.id, i]));
+  const stacks = new FinishedStacks(plan.sheets.length);
+  let bound = 0,
+    shipped = 0,
+    rejectedBooks = 0;
+  for (const event of log.events) {
+    const identity = JSON.stringify(["sheet" in event ? event.sheet : null, event.activity]);
+    if (seen.has(event.id)) {
+      if (seen.get(event.id) !== identity)
+        throw new Error("Conflicting replay of event " + event.id);
+      continue;
+    }
+    seen.set(event.id, identity);
+    if (!("sheet" in event)) {
+      const { action, count } = event.activity;
+      if (action === "bind") {
+        if (count > stacks.minimum - bound) throw new Error("Incomplete gatherings at " + event.id);
+        bound += count;
+      } else {
+        if (count > bound - shipped - rejectedBooks)
+          throw new Error("Insufficient bound books at " + event.id);
+        if (action === "ship") shipped += count;
+        else rejectedBooks += count;
+      }
+      continue;
+    }
+    const row = counts.get(event.sheet);
+    if (!row) throw new Error("Unknown press log sheet: " + event.sheet);
+    const op = event.activity;
+    if (op.action === "front") {
+      row.issued += op.good + op.waste;
+      row.awaitingBack += op.good;
+      row.waste += op.waste;
+    } else if (op.action === "back") {
+      if (op.good + op.waste > row.awaitingBack)
+        throw new Error("Insufficient front-printed stock at " + event.id);
+      row.awaitingBack -= op.good + op.waste;
+      row.finished += op.good;
+      stacks.set(index.get(row.sheet)!, row.finished);
+      row.waste += op.waste;
+    } else {
+      const stage = op.stage === "front" ? "awaitingBack" : "finished";
+      const available = row[stage] - (stage === "finished" ? bound : 0);
+      if (op.count > available) throw new Error("Discard exceeds stock at " + event.id);
+      row[stage] -= op.count;
+      if (stage === "finished") stacks.set(index.get(row.sheet)!, row.finished);
+      row.waste += op.count;
+    }
+  }
+  const boundOnHand = bound - shipped - rejectedBooks;
+  const remainingDemand = Math.max(0, log.copies - shipped - boundOnHand);
+  const sheets = [...counts.values()].map((row) => {
+    const finished = row.finished - bound;
+    return {
+      ...row,
+      finished,
+      incorporated: bound,
+      missingFinished: Math.max(0, remainingDemand - finished),
+      newFrontsNeeded: Math.max(0, remainingDemand - finished - row.awaitingBack),
+    };
+  });
+  const collatable = stacks.minimum - bound;
+  return {
+    fingerprint: plan.fingerprint,
+    acceptedEvents: seen.size,
+    collatable,
+    boundOnHand,
+    shipped,
+    rejectedBooks,
+    deliverable: Math.min(Math.max(0, log.copies - shipped), boundOnHand + collatable),
+    sheets,
+  };
+}
