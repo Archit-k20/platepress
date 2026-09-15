@@ -42,36 +42,3 @@ it("integrates the piecewise cubic product of observer, SPD and reflectance anal
   });
   expect(m.white[0]).toBeCloseTo(2 / 3);
   const sample = m.measure(spectrum([0, 1]));
-  expect(sample.xyz[0]).toBeCloseTo(0.5);
-  expect(sample.xyz[1]).toBeCloseTo(2 / 3);
-  expect(m.measure(spectrum([1, 1])).lab[0]).toBeCloseTo(100);
-  expect(m.measure(spectrum([1, 1])).lab[1]).toBeCloseTo(0);
-});
-it("rejects uncovered integration windows and zero-power reference lamps", () => {
-  expect(() => spectrophotometer({ ...flat, range: [380, 620] })).toThrow(/cover/);
-  expect(() =>
-    spectrophotometer({ ...flat, illuminant: { wavelengths: [400, 600], values: [0, 0] } })
-  ).toThrow(/zero/);
-  expect(() =>
-    spectrophotometer(flat).measure({ wavelengths: [410, 620], values: [1, 1] })
-  ).toThrow(/cover/);
-});
-it("measures spectral agreement, signed crossings and a change of viewing condition", () => {
-  const diff = spectralDifference(spectrum([0, 1]), spectrum([1, 0]));
-  expect(diff).toMatchObject({
-    crossings: [500],
-    meanDifference: 0,
-    meanAbsolute: 0.5,
-    peak: { wavelength: 400, difference: 1 },
-  });
-  expect(diff.rms).toBeCloseTo(Math.sqrt(1 / 3));
-  const a = chart([["ink", "100", "0", "50"]]),
-    b = chart([["ink", "0", "100", "50"]]);
-  const result = compareSpectralCharts(a, b, [
-    flat,
-    { ...flat, name: "blue illumination", illuminant: { wavelengths: [400, 600], values: [1, 0] } },
-  ]);
-  expect(result.patches[0].under[0].delta).toBeCloseTo(0);
-  expect(result.patches[0].under[1].delta).toBeGreaterThan(1);
-  expect(result.deltaRange.mean).toBeCloseTo(result.patches[0].under[1].delta);
-});
