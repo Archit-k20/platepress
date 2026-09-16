@@ -22,3 +22,21 @@ export async function readJson(file: string): Promise<unknown> {
 
 export function report(value: unknown) {
   process.stdout.write(JSON.stringify(value, null, 2) + "\n");
+}
+
+export async function publish(file: string, bytes: string | Uint8Array) {
+  // Link a completed sibling into place: concurrent operators can never clobber
+  // each other's output, and readers never observe a partly written PDF.
+  const temp = join(dirname(file), "." + basename(file) + "." + randomUUID() + ".tmp");
+  const handle = await open(temp, "wx");
+  try {
+    try {
+      await handle.writeFile(bytes);
+    } finally {
+      await handle.close();
+    }
+    await link(temp, file);
+  } finally {
+    await unlink(temp);
+  }
+}
