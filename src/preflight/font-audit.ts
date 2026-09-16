@@ -115,3 +115,118 @@ export async function auditDocumentFonts(bytes: Uint8Array, input: unknown = {})
       programs: [],
       unicode: inspectUnicode(font, sample),
       metricSets: [],
+    };
+    records.set(font, item);
+    fonts.push(item);
+    const parts =
+      item.font.subtype === "Type0" ? elements(entry(font, "DescendantFonts")).map(asDict) : [font];
+    for (const part of parts) {
+      if (!part) continue;
+      const metrics: FontRecord["metricSets"][number] = {
+        font: nameAt(part, "BaseFont") ?? "Unnamed",
+        kind: null,
+        horizontalRuns: 0,
+        verticalRuns: 0,
+        advances: [],
+        issue: null,
+      };
+      try {
+        const map = pdfWidthMap(part);
+        metrics.kind = map.kind;
+        metrics.horizontalRuns = map.horizontalRuns;
+        metrics.verticalRuns = map.verticalRuns;
+        metrics.advances = settings.metricCodes
+          .filter((code) => map.kind === "cid" || code <= 255)
+          .map(map.lookup);
+      } catch (e) {
+        metrics.issue = e instanceof Error ? e.message : String(e);
+      }
+      item.metricSets.push(metrics);
+      const descriptor = dictAt(part, "FontDescriptor");
+      for (const k of ["FontFile", "FontFile2", "FontFile3"]) {
+        const stream = entry(descriptor, k);
+        if (stream instanceof PDFStream)
+          item.programs.push({
+            stream: k,
+            subtype: nameAt(stream.dict, "Subtype") ?? null,
+            ...program(stream),
+          });
+      }
+    }
+  }
+  for (const page of new Set(pages)) {
+    const active = new Set<PDFDict>(),
+      seenEdges = new Set<PDFDict>();
+    function traverse(resources: PDFDict | undefined, path: string, depth: number) {
+      if (!resources) return;
+      if (depth > 64 || active.has(resources)) {
+        issues.push({ page, path, reason: "Resource recursion or depth limit" });
+        return;
+      }
+      if (++visits > 200000) throw new Error("Font resource traversal budget exceeded");
+      // Shared dictionaries expose the same declarations. Record the first path
+      // per page and skip re-expanding DAGs with many repeated references.
+      if (seenEdges.has(resources)) return;
+      seenEdges.add(resources);
+      active.add(resources);
+      const declarations = dictAt(resources, "Font");
+      for (const [key] of declarations?.entries() ?? []) {
+        const font = asDict(declarations!.lookup(key)),
+          location = path + "/Font/" + encodeURIComponent(key.decodeText());
+        if (!font) {
+          issues.push({ page, path: location, reason: "Font resource is not a dictionary" });
+          continue;
+        }
+        visitFont(font, page, location);
+        if (nameAt(font, "Subtype") === "Type3")
+          traverse(dictAt(font, "Resources"), location, depth + 1);
+      }
+      const gstates = dictAt(resources, "ExtGState");
+      for (const [key] of gstates?.entries() ?? []) {
+        const gs = asDict(gstates!.lookup(key)),
+          font = asDict(elements(entry(gs, "Font"))[0]);
+        if (font)
+          visitFont(font, page, path + "/ExtGState/" + encodeURIComponent(key.decodeText()));
+        const group = asDict(entry(dictAt(gs, "SMask"), "G"));
+        if (group)
+          traverse(
+            dictAt(group, "Resources"),
+            path + "/SMask/" + encodeURIComponent(key.decodeText()),
+            depth + 1
+          );
+      }
+      for (const category of ["XObject", "Pattern"]) {
+        const group = dictAt(resources, category);
+        for (const [key] of group?.entries() ?? []) {
+          const object = asDict(group!.lookup(key));
+          traverse(
+            dictAt(object, "Resources"),
+            path + "/" + category + "/" + encodeURIComponent(key.decodeText()),
+            depth + 1
+          );
+        }
+      }
+      active.delete(resources);
+    }
+    const pg = doc.getPage(page - 1);
+    traverse(pg.node.Resources(), "page", 0);
+    for (const [i, a] of elements(entry(pg.node, "Annots")).entries()) {
+      const appearances = dictAt(asDict(a), "AP");
+      for (const [k] of appearances?.entries() ?? []) {
+        const value = appearances!.lookup(k),
+          path = "annotation/" + (i + 1) + "/" + k.decodeText();
+        if (value instanceof PDFStream) traverse(dictAt(value.dict, "Resources"), path, 0);
+        else if (value instanceof PDFDict)
+          for (const [state] of value.entries()) {
+            const v = asDict(value.lookup(state));
+            traverse(
+              dictAt(v, "Resources"),
+              path + "/" + encodeURIComponent(state.decodeText()),
+              0
+            );
+          }
+      }
+    }
+  }
+  return { pages: [...new Set(pages)], fonts, programs, decodedBytes, issues };
+}
