@@ -84,3 +84,61 @@ const valuation = z.strictObject({
   asOf: instant.optional(),
   lots: z
     .array(
+      z.strictObject({
+        lot: stockroomId,
+        minor: z.number().int().nonnegative(),
+        perSheets: z.number().int().positive(),
+      })
+    )
+    .max(100_000),
+});
+export function costStockIssues(ledger: unknown, input: unknown) {
+  const v = valuation.parse(input),
+    snap = inventoryAt(ledger, v.asOf);
+  const rates = new Map(v.lots.map((l) => [l.lot, l]));
+  if (rates.size !== v.lots.length) throw new Error("Repeated lot valuation");
+  const lots = new Map(snap.lots.map((l) => [l.id, l]));
+  const groups = new Map<string, { lot: string; stock: string; units: number; priceLot: string }>();
+  const costOrigins = new Map<string, string>();
+  function rateLot(id: string) {
+    const chain: string[] = [];
+    let current = id;
+    while (!rates.has(current) && !costOrigins.has(current)) {
+      chain.push(current);
+      const parent = lots.get(current)?.origin;
+      if (!parent) throw new Error("Missing valuation for lot " + id);
+      current = parent;
+    }
+    const source = costOrigins.get(current) ?? current;
+    for (const c of chain) costOrigins.set(c, source);
+    return source;
+  }
+  for (const e of snap.issues) {
+    if (e.order !== v.order || e.returned === e.quantity) continue;
+    let row = groups.get(e.lot);
+    if (!row) {
+      row = { lot: e.lot, stock: lots.get(e.lot)!.stock, units: 0, priceLot: rateLot(e.lot) };
+      groups.set(e.lot, row);
+    }
+    row.units = sum([row.units, e.quantity - e.returned]);
+  }
+  const issues = [...groups.values()].map((r) => {
+    const rate = rates.get(r.priceLot)!;
+    return { ...r, amount: ratio(r.units, rate.minor, rate.perSheets) };
+  });
+  const charges: Row[] = issues.map((r) => ({
+    category: "material",
+    stage: "paper",
+    resource: r.stock,
+    basis: "sheet",
+    units: r.units,
+    amount: r.amount,
+  }));
+  return {
+    order: v.order,
+    asOf: snap.asOf,
+    issues,
+    charges,
+    total: sum(charges.map((l) => l.amount)),
+  };
+}
