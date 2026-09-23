@@ -45,3 +45,9 @@ export function planJob(input: unknown): Plan {
   let firstFolio = 1;
   for (const group of gather(job)) {
     let start = 0;
+    for (const end of partition(group, job.distribution)) {
+      const pages = group.pages.slice(start, end);
+      start = end;
+      contentPages += pages.filter((p) => p.kind === "content").length;
+      while (pages.length % 4) pages.push({ kind: "blank", reason: "fold-padding" });
+      const number = signatures.length + 1;
