@@ -148,3 +148,152 @@ export function decodeTag(r: IccReader): IccTagValue {
       const count = r.u32(8);
       return { kind: "text", text: cstring(r.ascii(12, count)) };
     }
+    case "mluc": {
+      const count = r.u32(8),
+        recordSize = r.u32(12);
+      if (recordSize < 12) throw new Error("Localized string record is too short");
+      const strings = offsets(r, 16, count, recordSize, 4096).map((at) => {
+        const length = r.u32(at + 4),
+          offset = r.u32(at + 8);
+        if (offset < 16 + count * recordSize)
+          throw new Error("Localized string overlaps directory");
+        return {
+          language: r.ascii(at, 2),
+          country: r.ascii(at + 2, 2),
+          text: r.utf16(offset, length),
+        };
+      });
+      return { kind: "localized", strings };
+    }
+    case "XYZ ": {
+      if ((r.bytes.length - 8) % 12) throw new Error("Incomplete XYZ tuple");
+      return {
+        kind: "xyz",
+        values: offsets(r, 8, (r.bytes.length - 8) / 12, 12).map((at) => r.xyz(at)),
+      };
+    }
+    case "sf32": {
+      if ((r.bytes.length - 8) % 4) throw new Error("Incomplete fixed-point value");
+      return {
+        kind: "fixed",
+        values: offsets(r, 8, (r.bytes.length - 8) / 4, 4).map((at) => r.fixed(at)),
+      };
+    }
+    case "curv":
+    case "para":
+      return { kind: "curve", curve: readCurve(r) };
+    case "sig ":
+      return { kind: "signature", value: r.signature(8) };
+    case "chrm": {
+      const n = r.u16(8),
+        colorant = r.u16(10);
+      return {
+        kind: "chromaticity",
+        colorant,
+        coordinates: offsets(r, 12, n, 8).map((at) => [r.u32(at) / 65536, r.u32(at + 4) / 65536]),
+      };
+    }
+    case "clrt": {
+      const count = r.u32(8),
+        entries = offsets(r, 12, count, 38).map((at) => ({
+          name: cstring(r.ascii(at, 32)),
+          pcs: [r.u16(at + 32), r.u16(at + 34), r.u16(at + 36)],
+        }));
+      return { kind: "colorants", entries };
+    }
+    case "clro": {
+      const mapping = offsets(r, 12, r.u32(8), 1, 16).map((at) => r.u8(at));
+      if (new Set(mapping).size !== mapping.length || mapping.some((n) => n >= mapping.length))
+        throw new Error("Invalid colorant permutation");
+      return { kind: "colorant-order", mapping };
+    }
+    case "ncl2": {
+      const count = r.u32(12),
+        deviceCoordinates = r.u32(16);
+      if (deviceCoordinates > 15) throw new Error("Too many device color coordinates");
+      const prefix = cstring(r.ascii(20, 32)),
+        suffix = cstring(r.ascii(52, 32));
+      const swatches = offsets(r, 84, count, 38 + 2 * deviceCoordinates, 65535).map((at) => {
+        const name = prefix + cstring(r.ascii(at, 32)) + suffix;
+        const pcs: [number, number, number] = [r.u16(at + 32), r.u16(at + 34), r.u16(at + 36)];
+        const device = Array.from(
+          { length: deviceCoordinates },
+          (_, i) => r.u16(at + 38 + i * 2) / 65535
+        );
+        return { name, pcs, device };
+      });
+      return { kind: "named", prefix, suffix, deviceCoordinates, swatches };
+    }
+    case "mft1":
+    case "mft2": {
+      const inputChannels = r.u8(8),
+        outputChannels = r.u8(9),
+        points = r.u8(10);
+      if (
+        !inputChannels ||
+        inputChannels > 15 ||
+        !outputChannels ||
+        outputChannels > 15 ||
+        points < 2
+      )
+        throw new Error("Invalid CLUT dimensions");
+      const high = type === "mft2",
+        inputEntries = high ? r.u16(48) : 256,
+        outputEntries = high ? r.u16(50) : 256;
+      if (inputEntries < 2 || outputEntries < 2) throw new Error("Invalid LUT table sizes");
+      const entries =
+        inputChannels * inputEntries +
+        points ** inputChannels * outputChannels +
+        outputChannels * outputEntries;
+      r.require(high ? 52 : 48, entries * (high ? 2 : 1));
+      return {
+        kind: "lut",
+        inputChannels,
+        outputChannels,
+        grid: Array(inputChannels).fill(points),
+        inputEntries,
+        outputEntries,
+        precisionBits: high ? 16 : 8,
+        matrix: offsets(r, 12, 9, 4).map((at) => r.fixed(at)),
+      };
+    }
+    case "mAB ":
+    case "mBA ": {
+      const inputChannels = r.u8(8),
+        outputChannels = r.u8(9);
+      if (!inputChannels || inputChannels > 15 || !outputChannels || outputChannels > 15)
+        throw new Error("Invalid pipeline channel count");
+      const stages = ["B curves", "matrix", "M curves", "CLUT", "A curves"].flatMap((name, i) => {
+        const offset = r.u32(12 + i * 4);
+        if (!offset) return [];
+        if (offset < 32 || offset % 4) throw new Error("Invalid pipeline stage offset");
+        r.require(offset, 8);
+        return [{ name, offset }];
+      });
+      return {
+        kind: "pipeline",
+        inputChannels,
+        outputChannels,
+        stages: type === "mAB " ? stages.reverse() : stages,
+      };
+    }
+    case "meas":
+      return {
+        kind: "measurement",
+        observer: r.u32(8),
+        backing: r.xyz(12),
+        geometry: r.u32(24),
+        flare: r.u32(28) / 65536,
+        illuminant: r.u32(32),
+      };
+    case "view":
+      return {
+        kind: "viewing",
+        illuminant: r.xyz(8),
+        surround: r.xyz(20),
+        illuminantType: r.u32(32),
+      };
+    default:
+      return { kind: "opaque", type };
+  }
+}
