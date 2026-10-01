@@ -8,18 +8,3 @@ Predecessors and drying lags define release times. The scheduler selects among e
 
 ```sh
 node dist/cli.js schedule plan examples/schedule/day.json
-node dist/cli.js schedule load examples/schedule/day.json 60
-node dist/cli.js schedule export examples/schedule/day.json dispatch.csv
-```
-
-An unscheduled operation records insufficient capacity or its failed predecessors. The independent verifier checks precedence, machine overlap, calendar membership, material changeovers, restart timing, unit conservation and full-batch durations in an externally supplied proposal. Load reports clip segments at bucket boundaries; closed time does not enter utilization. Compare schedules after a capacity or volume change to see which orders move.
-
-Use `schedule route JOB PROFILE` to derive front, reverse, fold and bind operations from a booklet plan. Supply machine routes for the four stages, the order ID and desired copies. A reprint can list existing unselected forms already available. Binding is included only once all forms are either scheduled or explicitly on hand.
-
-## Shop travelers and recovery
-
-`schedule actual SPEC JOURNAL UTC` reconstructs production from completed work intervals known at the requested UTC minute. The journal contains version 1 and entries of kind `book` or `void`. A booking gives an ID, recording time and work with operation, machine, start, end, good units, scrap, optional setup minutes and crew. A void names an earlier entry and gives a reason. An operator can void an incorrect ticket and record its replacement at the same recording time. Work must respect release, drying lags, available routes and exclusive use of machines and crew. Work outside calendar hours is counted explicitly. Payroll export produces employee tickets for the costing time book.
-
-`schedule recover SPEC JOURNAL CHANGES` starts a forecast at the specified `asOf`, subtracts accepted output, preserves completed predecessor lags and applies machine outages and revised release times. A partially finished operation needs a new setup on resumption. The latest booked material family determines the machine changeover. The output includes a standalone revised specification for the independent verifier.
-
-`schedule pressure SPEC` traces how much elapsed delay can propagate along the existing order of work before a deadline or horizon is breached. Negative slack measures an existing miss. Later availability windows can further restrict physical rescheduling. `schedule capacity SPEC SCENARIOS` reruns dispatch with chosen machine openings, outages, speed changes, release delays or priority rules. It reports newly feasible and displaced operations, changes in finish times and the resulting tardiness.
