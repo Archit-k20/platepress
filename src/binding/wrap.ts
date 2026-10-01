@@ -133,17 +133,3 @@ export function coverLayout(block: BookBlock, input: unknown): CoverLayout {
       turn = s.turnIn;
       clip = turn - s.cornerKeep;
       strips = [
-        strip("back", face),
-        strip("back-joint", s.joint, false),
-        strip("spine", spine),
-        strip("front-joint", s.joint, false),
-        strip("front", face),
-      ];
-      break;
-    }
-    case "jacket": {
-      const face = width + s.squareFore + s.fitPerPanel + s.board;
-      spine += s.spineExtra + 2 * s.board;
-      if (Math.max(s.frontFlap, s.backFlap) > face)
-        throw new Error("Jacket flap exceeds board face");
-      faceHeight += s.squareHead + s.squareFoot;
