@@ -22,3 +22,11 @@
       "front": {
         "machine": "press",
         "ratePerHour": 1800,
+        "setupMinutes": 6,
+        "setupSheets": 4,
+        "spoilageBps": 200,
+        "plates": 1,
+        "plateEach": 600
+      },
+      "back": {
+        "machine": "press",
