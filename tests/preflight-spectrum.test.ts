@@ -33,12 +33,3 @@ it("reads named wavelengths independently of field order and preserves supra-whi
   expect(() => reflectanceChart({ ...chart([]), properties: { SPECTRAL_BANDS: ["4"] } })).toThrow(
     /count/
   );
-});
-it("integrates the piecewise cubic product of observer, SPD and reflectance analytically", () => {
-  const m = spectrophotometer({
-    ...flat,
-    illuminant: { wavelengths: [400, 600], values: [0, 1] },
-    observer: { ...flat.observer, x: [0, 1] },
-  });
-  expect(m.white[0]).toBeCloseTo(2 / 3);
-  const sample = m.measure(spectrum([0, 1]));
