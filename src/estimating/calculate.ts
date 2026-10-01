@@ -125,3 +125,11 @@ function calculate(plan: Plan, card: RateCard, copies: number) {
     const inputBooks = Math.ceil(inputUnits / f.unitsPerBook);
     lines.work("finish/" + f.id, f.machine, f.setupMinutes, process, f.ratePerHour);
     if (f.costPerThousand)
+      lines.line(
+        "consumable",
+        "finish/" + f.id,
+        f.id,
+        "process unit",
+        inputUnits,
+        ratio(inputUnits, f.costPerThousand, 1000)
+      );
