@@ -114,3 +114,117 @@ export function compileCalculator(source: string, outputs: number) {
             if (!b) throw new Error("Integer division by zero");
             const value = ins === "idiv" ? Math.trunc(a / b) : a % b;
             if (!integer(value)) throw new Error("Integer result outside range");
+            put(value);
+            break;
+          }
+          case "gt":
+          case "lt":
+          case "ge":
+          case "le": {
+            const r = popNumber(),
+              l = popNumber();
+            stack.push(
+              ins === "gt" ? l > r : ins === "lt" ? l < r : ins === "ge" ? l >= r : l <= r
+            );
+            break;
+          }
+          case "eq":
+          case "ne": {
+            const a = pop(),
+              b = pop();
+            stack.push(ins === "eq" ? a === b : a !== b);
+            break;
+          }
+          case "not": {
+            const a = pop();
+            if (typeof a === "boolean") stack.push(!a);
+            else if (typeof a === "number" && integer(a)) stack.push(~a);
+            else throw new Error("not expects boolean or integer");
+            break;
+          }
+          case "and":
+          case "or":
+          case "xor": {
+            const b = pop(),
+              a = pop();
+            if (typeof a === "boolean" && typeof b === "boolean")
+              stack.push(ins === "and" ? a && b : ins === "or" ? a || b : a !== b);
+            else if (typeof a === "number" && typeof b === "number" && integer(a) && integer(b))
+              stack.push(ins === "and" ? a & b : ins === "or" ? a | b : a ^ b);
+            else
+              throw new Error(
+                "Bitwise operator operands must have matching boolean or integer type"
+              );
+            break;
+          }
+          case "bitshift": {
+            const k = popInt(),
+              v = popInt();
+            stack.push(Math.abs(k) >= 32 ? 0 : k >= 0 ? v << k : (v >>> -k) | 0);
+            break;
+          }
+          case "dup": {
+            const a = pop();
+            stack.push(a, a);
+            break;
+          }
+          case "exch": {
+            const a = pop(),
+              b = pop();
+            stack.push(a, b);
+            break;
+          }
+          case "pop":
+            pop();
+            break;
+          case "index": {
+            const n = popInt();
+            if (n < 0 || n >= stack.length) throw new Error("Invalid calculator stack index");
+            stack.push(stack[stack.length - 1 - n]);
+            break;
+          }
+          case "copy": {
+            const n = count(popInt());
+            if (stack.length + n > 1024) throw new Error("Calculator stack capacity exceeded");
+            if (n) stack.push(...stack.slice(-n));
+            break;
+          }
+          case "roll": {
+            const displacement = popInt(),
+              n = count(popInt());
+            if (n) {
+              const shift = ((displacement % n) + n) % n;
+              if (shift) {
+                const tail = stack.splice(stack.length - shift, shift);
+                stack.splice(stack.length - (n - shift), 0, ...tail);
+              }
+            }
+            break;
+          }
+          case "if": {
+            const then = procedure(),
+              test = popBool();
+            if (test) run(then);
+            break;
+          }
+          case "ifelse": {
+            const otherwise = procedure(),
+              then = procedure(),
+              test = popBool();
+            run(test ? then : otherwise);
+            break;
+          }
+          default:
+            throw new Error("Unsupported calculator operator " + ins);
+        }
+      }
+    }
+    run(code);
+    if (
+      stack.length !== outputs ||
+      !stack.every((v): v is number => typeof v === "number" && Number.isFinite(v))
+    )
+      throw new Error("Calculator result does not match function range");
+    return stack;
+  };
+}
