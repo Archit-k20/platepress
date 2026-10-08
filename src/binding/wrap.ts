@@ -133,3 +133,137 @@ export function coverLayout(block: BookBlock, input: unknown): CoverLayout {
       turn = s.turnIn;
       clip = turn - s.cornerKeep;
       strips = [
+        strip("back", face),
+        strip("back-joint", s.joint, false),
+        strip("spine", spine),
+        strip("front-joint", s.joint, false),
+        strip("front", face),
+      ];
+      break;
+    }
+    case "jacket": {
+      const face = width + s.squareFore + s.fitPerPanel + s.board;
+      spine += s.spineExtra + 2 * s.board;
+      if (Math.max(s.frontFlap, s.backFlap) > face)
+        throw new Error("Jacket flap exceeds board face");
+      faceHeight += s.squareHead + s.squareFoot;
+      strips = [
+        strip("back-flap", s.backFlap),
+        strip("back-turn", s.turnAllowance, false),
+        strip("back", face),
+        strip("spine", spine),
+        strip("front", face),
+        strip("front-turn", s.turnAllowance, false),
+        strip("front-flap", s.frontFlap),
+      ];
+      break;
+    }
+    case "band": {
+      if (s.height > height) throw new Error("Band exceeds book height");
+      if (s.overlap > width) throw new Error("Glue overlap exceeds book face");
+      faceHeight = s.height;
+      spine += s.spineAllowance;
+      strips = [
+        strip("glue-tab", s.overlap, false),
+        strip("back", width + s.faceAllowance),
+        strip("spine", spine),
+        strip("front", width + s.faceAllowance),
+        strip("fore-edge", spine),
+      ];
+      break;
+    }
+  }
+  strips = strips.filter((r) => r.width > 0);
+  if (s.direction === "right") strips.reverse();
+  const trim = {
+    x: s.bleed,
+    y: s.bleed,
+    width: strips.reduce((n, r) => n + r.width, 2 * turn),
+    height: faceHeight + 2 * turn,
+  };
+  const sheet = { x: 0, y: 0, width: trim.width + 2 * s.bleed, height: trim.height + 2 * s.bleed };
+  let x = trim.x + turn;
+  const y = trim.y + turn,
+    panels: Panel[] = [],
+    guides: Guide[] = [];
+  const vertical = (kind: Guide["kind"], v: number) =>
+    guides.push({ kind, x1: v, y1: y, x2: v, y2: y + faceHeight });
+  const horizontal = (kind: Guide["kind"], a: number, b: number, v: number) =>
+    guides.push({ kind, x1: a, y1: v, x2: b, y2: v });
+  for (const [i, r] of strips.entries()) {
+    const box = { x, y, width: r.width, height: faceHeight };
+    const safe = r.visible ? inset(box, s.safe) : null;
+    if (r.visible && !safe) warnings.push("No safe artwork area for " + r.id);
+    panels.push({ id: r.id, box, safe });
+    if (s.kind === "case") {
+      if (r.id === "front" || r.id === "back") {
+        vertical("board", x);
+        vertical("board", x + r.width);
+        horizontal("board", x, x + r.width, y);
+        horizontal("board", x, x + r.width, y + faceHeight);
+      } else if (r.id === "spine" && s.spineBoard) {
+        const left = x + (r.width - s.spineBoard) / 2;
+        vertical("board", left);
+        vertical("board", left + s.spineBoard);
+        horizontal("board", left, left + s.spineBoard, y);
+        horizontal("board", left, left + s.spineBoard, y + faceHeight);
+      }
+    } else if (i > 0) {
+      const borderingTab = r.id === "glue-tab" || strips[i - 1].id === "glue-tab";
+      vertical(borderingTab ? "glue" : "fold", x);
+    }
+    x += r.width;
+  }
+  const spinePanel = panels.find((p) => p.id === "spine")!;
+  if (s.kind === "paperback" && s.hinge) {
+    vertical("hinge", spinePanel.box.x - s.hinge);
+    vertical("hinge", spinePanel.box.x + spine + s.hinge);
+    for (const p of panels.filter((p) => p.id === "front" || p.id === "back")) {
+      const b = { ...p.box, width: p.box.width - s.hinge };
+      if (b.x > spinePanel.box.x) b.x += s.hinge;
+      p.safe = inset(b, s.safe);
+      if (!p.safe && !warnings.includes("No safe artwork area for " + p.id))
+        warnings.push("No safe artwork area for " + p.id);
+    }
+  }
+  const l = trim.x,
+    r = l + trim.width,
+    b = trim.y,
+    t = b + trim.height;
+  const corners = clip
+    ? [
+        [l + clip, b],
+        [r - clip, b],
+        [r, b + clip],
+        [r, t - clip],
+        [r - clip, t],
+        [l + clip, t],
+        [l, t - clip],
+        [l, b + clip],
+      ]
+    : [
+        [l, b],
+        [r, b],
+        [r, t],
+        [l, t],
+      ];
+  const cutPath = corners.map(([x, y]) => ({ x, y }));
+  for (let i = 0; i < cutPath.length; i++) {
+    const p = cutPath[i],
+      q = cutPath[(i + 1) % cutPath.length];
+    guides.push({ kind: "cut", x1: p.x, y1: p.y, x2: q.x, y2: q.y });
+  }
+  return {
+    job: block.job,
+    fingerprint: block.fingerprint,
+    kind: s.kind,
+    direction: s.direction,
+    spine,
+    sheet,
+    trim,
+    panels,
+    guides,
+    cutPath,
+    warnings,
+  };
+}
