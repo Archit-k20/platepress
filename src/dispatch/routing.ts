@@ -90,3 +90,5 @@ export function splitDelivery(run: PalletRun, input: unknown) {
       .map((p, index) => ({ p, index }))
       .filter((v) => !d.cartons || d.cartons.includes(v.p.carton))
       .map((v) => v.index)
+  );
+  const order = s.stops
