@@ -92,3 +92,95 @@ export function splitDelivery(run: PalletRun, input: unknown) {
       .map((v) => v.index)
   );
   const order = s.stops
+    .map((d, index) => ({ index, choices: choices[index].length, required: d.required }))
+    .sort((a, b) => a.choices - b.choices || a.required - b.required || a.index - b.index);
+  const selected = s.stops.map(() => new Map<number, number>());
+  let visited = 0,
+    limited = false;
+  // Use explicit frames since a large number of carton variants can exceed the
+  // JavaScript call stack. A frame owns and rolls back its current take count.
+  interface Frame {
+    stop: number;
+    kind: number;
+    need: number;
+    pool: number;
+    next: number;
+    floor: number;
+    taken: number;
+  }
+  const stack: Frame[] = [];
+  function push(stop: number, kind: number, need: number) {
+    const idx = order[stop].index,
+      pool = choices[idx][kind];
+    let later = 0;
+    for (let i = kind + 1; i < choices[idx].length; i++) {
+      const g = choices[idx][i];
+      later += remaining[g] * pools[g].copies;
+    }
+    if (pool === undefined) return false;
+    const size = pools[pool].copies,
+      upper = Math.min(remaining[pool], Math.floor(need / size));
+    const floor = Math.max(0, Math.ceil((need - later) / size));
+    if (upper < floor) return false;
+    stack.push({ stop, kind, need, pool, next: upper, floor, taken: 0 });
+    return true;
+  }
+  push(0, 0, order[0].required);
+  let solved = false;
+  while (stack.length) {
+    const f = stack.at(-1)!,
+      i = order[f.stop].index;
+    if (f.taken) {
+      remaining[f.pool] += f.taken;
+      selected[i].delete(f.pool);
+      f.taken = 0;
+    }
+    if (f.next < f.floor) {
+      stack.pop();
+      continue;
+    }
+    if (visited >= s.searchLimit) {
+      limited = true;
+      break;
+    }
+    visited++;
+    const n = f.next--;
+    f.taken = n;
+    if (n) {
+      remaining[f.pool] -= n;
+      selected[i].set(f.pool, n);
+    }
+    const needed = f.need - n * pools[f.pool].copies;
+    if (needed === 0) {
+      if (f.stop + 1 === order.length) {
+        solved = true;
+        break;
+      }
+      push(f.stop + 1, 0, order[f.stop + 1].required);
+    } else if (f.kind + 1 < choices[i].length) push(f.stop, f.kind + 1, needed);
+  }
+  const cursors = pools.map(() => 0);
+  const stops = solved
+    ? s.stops.map((d, i) => {
+        const tags: TaggedParcel[] = [];
+        for (const [g, n] of selected[i]) {
+          const first = cursors[g];
+          cursors[g] += n;
+          for (const p of pools[g].parcels.slice(first, first + n)) tags.push(p);
+        }
+        return {
+          stop: d.id,
+          copies: d.required,
+          packages: tags.length,
+          tags: tags.map((p) => p.tag).sort(),
+        };
+      })
+    : [];
+  return {
+    shipment: run.shipment,
+    fingerprint: manifest.fingerprint,
+    status: solved ? ("assigned" as const) : limited ? ("limit" as const) : ("infeasible" as const),
+    visited,
+    stops,
+  };
+}
