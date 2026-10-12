@@ -108,3 +108,112 @@ const adjustment = z.discriminatedUnion("kind", [
   z.strictObject({ kind: z.literal("outage"), machine: identifier, window: datedSpan }),
   z.strictObject({
     kind: z.literal("speed"),
+    machine: identifier,
+    numerator: z.number().int().min(1).max(10_000),
+    denominator: z.number().int().min(1).max(10_000),
+  }),
+  z.strictObject({ kind: z.literal("release"), order: identifier, at: minuteStamp }),
+  z.strictObject({ kind: z.literal("rule"), rule: z.enum(["due-date", "shortest", "priority"]) }),
+]);
+const scenario = z.strictObject({ id: identifier, changes: z.array(adjustment).min(1).max(128) });
+function applyScenario(input: unknown, c: z.output<typeof scenario>) {
+  const s = specSchema.parse(input);
+  const calendars = new Map(s.calendars.map((c) => [c.id, c]));
+  const perMachine = s.machines.map((m, i) => ({
+    id: "scenario-" + i,
+    availability: structuredClone(calendars.get(m.calendar)!.availability),
+  }));
+  const machines = new Map(s.machines.map((m, i) => [m.id, i]));
+  const knownOrders = new Set(s.operations.map((o) => o.order));
+  for (const change of c.changes) {
+    if (change.kind === "rule") {
+      s.rule = change.rule;
+      continue;
+    }
+    if (change.kind === "release") {
+      if (!knownOrders.has(change.order))
+        throw new Error("Scenario names unknown order " + change.order);
+      for (const op of s.operations)
+        if (op.order === change.order && (!op.ready || op.ready < change.at)) op.ready = change.at;
+      continue;
+    }
+    const idx = machines.get(change.machine);
+    if (idx === undefined) throw new Error("Scenario names unknown machine " + change.machine);
+    const cal = perMachine[idx].availability;
+    if (change.kind === "opening") cal.openings.push(change.window);
+    else if (change.kind === "outage") cal.closures.push(change.window);
+    else {
+      for (const op of s.operations)
+        for (const r of op.routes) {
+          if (r.machine === change.machine)
+            r.batchMinutes = Math.max(
+              1,
+              Math.ceil((r.batchMinutes * change.denominator) / change.numerator)
+            );
+        }
+    }
+  }
+  return {
+    ...s,
+    calendars: perMachine,
+    machines: s.machines.map((m, i) => ({ ...m, calendar: perMachine[i].id })),
+  };
+}
+function metrics(result: ReturnType<typeof scheduleOrders>) {
+  const completed = result.orders.filter((o) => o.complete);
+  const final = completed.reduce((time, o) => (o.finish! > time ? o.finish! : time), "");
+  return {
+    unplaced: result.unscheduled.length,
+    unfinishedOrders: result.orders.length - completed.length,
+    lateOperations: result.scheduled.filter((o) => o.tardyMinutes > 0).length,
+    tardyMinutes: result.scheduled.reduce((n, o) => n + o.tardyMinutes, 0),
+    elapsedMinutes: final ? toMinute(final) - toMinute(result.start) : 0,
+    setupMinutes: result.machines.reduce((n, m) => n + m.setupMinutes, 0),
+  };
+}
+export function compareCapacity(input: unknown, alternatives: unknown) {
+  parseSchedule(input);
+  const cases = z.array(scenario).min(1).max(256).parse(alternatives);
+  if (new Set(cases.map((s) => s.id)).size !== cases.length)
+    throw new Error("Repeated capacity scenario");
+  const baseline = scheduleOrders(input),
+    base = metrics(baseline);
+  const old = new Map(baseline.scheduled.map((o) => [o.id, o]));
+  const options = cases.map((c) => {
+    const r = scheduleOrders(applyScenario(input, c)),
+      summary = metrics(r);
+    const newIds = new Set(r.scheduled.map((o) => o.id));
+    const moved = r.scheduled
+      .filter(
+        (o) =>
+          old.get(o.id)?.machine !== o.machine ||
+          old.get(o.id)?.start !== o.start ||
+          old.get(o.id)?.finish !== o.finish
+      )
+      .map((o) => ({
+        operation: o.id,
+        prior: old.get(o.id)?.finish ?? null,
+        finish: o.finish,
+        machine: o.machine,
+      }));
+    return {
+      id: c.id,
+      ...summary,
+      deltaTardy: summary.tardyMinutes - base.tardyMinutes,
+      deltaSetup: summary.setupMinutes - base.setupMinutes,
+      newlyScheduled: r.scheduled.filter((o) => !old.has(o.id)).map((o) => o.id),
+      displaced: [...old.keys()].filter((id) => !newIds.has(id)),
+      moved,
+    };
+  });
+  options.sort(
+    (a, b) =>
+      a.unfinishedOrders - b.unfinishedOrders ||
+      a.unplaced - b.unplaced ||
+      a.tardyMinutes - b.tardyMinutes ||
+      a.elapsedMinutes - b.elapsedMinutes ||
+      a.setupMinutes - b.setupMinutes ||
+      (a.id < b.id ? -1 : 1)
+  );
+  return { baseline: base, options };
+}
