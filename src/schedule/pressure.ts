@@ -108,11 +108,3 @@ const adjustment = z.discriminatedUnion("kind", [
   z.strictObject({ kind: z.literal("outage"), machine: identifier, window: datedSpan }),
   z.strictObject({
     kind: z.literal("speed"),
-    machine: identifier,
-    numerator: z.number().int().min(1).max(10_000),
-    denominator: z.number().int().min(1).max(10_000),
-  }),
-  z.strictObject({ kind: z.literal("release"), order: identifier, at: minuteStamp }),
-  z.strictObject({ kind: z.literal("rule"), rule: z.enum(["due-date", "shortest", "priority"]) }),
-]);
-const scenario = z.strictObject({ id: identifier, changes: z.array(adjustment).min(1).max(128) });
