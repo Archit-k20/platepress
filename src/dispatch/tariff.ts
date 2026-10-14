@@ -36,3 +36,51 @@ export function parcelCharge(c: Carton, t: Tariff, actualGrams: number) {
     total: tier.price + c.cost,
   };
 }
+export interface LoadBand {
+  carton: string;
+  from: number;
+  through: number;
+  capacity: number;
+  freight: number;
+  material: number;
+  total: number;
+}
+export function loadBands(p: Product, c: Carton, t: Tariff) {
+  const d = parcelDimensions(c.outside, t),
+    fit = fitCarton(p, c);
+  const bands: LoadBand[] = [];
+  let first = 1;
+  if (d.acceptable && fit.capacity) {
+    for (const tier of t.tiers) {
+      const limit = Math.floor(tier.throughGrams / t.weightStep) * t.weightStep;
+      if (limit < d.volumeGrams) continue;
+      const through = Math.min(fit.capacity, Math.floor((limit - c.tareGrams) / p.grams));
+      if (through < first) continue;
+      const prior = bands.at(-1);
+      if (prior && prior.freight === tier.price) prior.through = through;
+      else
+        bands.push({
+          carton: c.id,
+          from: first,
+          through,
+          capacity: fit.capacity,
+          freight: tier.price,
+          material: c.cost,
+          total: tier.price + c.cost,
+        });
+      first = through + 1;
+      if (first > fit.capacity) break;
+    }
+  }
+  return {
+    bands,
+    fit,
+    reason: !fit.capacity
+      ? "physical fit"
+      : !d.acceptable
+        ? "carrier dimensions"
+        : !bands.length
+          ? "carrier weight"
+          : null,
+  };
+}
