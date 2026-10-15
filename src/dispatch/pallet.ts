@@ -75,3 +75,26 @@ class ColumnHeap {
       tail = this.data.pop()!;
     if (this.data.length) {
       let i = 0;
+      for (;;) {
+        const a = 2 * i + 1,
+          b = a + 1;
+        if (a >= this.data.length) break;
+        const next = b < this.data.length && this.prefer(this.data[b], this.data[a]) ? b : a;
+        if (!this.prefer(this.data[next], tail)) break;
+        this.data[i] = this.data[next];
+        i = next;
+      }
+      this.data[i] = tail;
+    }
+    return root;
+  }
+}
+export function buildPallets(input: unknown, manifest: unknown, palletInput: unknown) {
+  const s = shipment.parse(input),
+    m = weighManifest(s, manifest),
+    p = settings.parse(palletInput);
+  const limits = new Map(p.constraints.map((c) => [c.carton, c]));
+  if (limits.size !== p.constraints.length) throw new Error("Repeated pallet stacking constraint");
+  const cartons = new Map(s.cartons.map((c) => [c.id, c]));
+  const records: PalletRecord[] = [];
+  const byCarton = new Map<string, typeof m.lots>();
