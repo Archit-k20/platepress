@@ -51,3 +51,67 @@ export function planJob(input: unknown): Plan {
       contentPages += pages.filter((p) => p.kind === "content").length;
       while (pages.length % 4) pages.push({ kind: "blank", reason: "fold-padding" });
       const number = signatures.length + 1;
+      const sheetIds: string[] = [];
+      const stock = group.stock;
+      for (let depth = 0; depth < pages.length / 4; depth++) {
+        const lo = depth * 2;
+        const hi = pages.length - 1 - lo;
+        const front = face(job, stock, depth, [pages[hi], pages[lo]], false);
+        const back = face(
+          job,
+          stock,
+          depth,
+          [pages[lo + 1], pages[hi - 1]],
+          job.back === "rotate-180"
+        );
+        const id =
+          "S" + number.toString().padStart(3, "0") + "-" + (depth + 1).toString().padStart(2, "0");
+        const media = [
+          1,
+          stock.id,
+          stock.width,
+          stock.height,
+          job.trim.width,
+          job.trim.height,
+          job.fit,
+        ];
+        const frontHash = digest([...media, faceIdentity(front, hashes)]);
+        const backHash = digest([...media, faceIdentity(back, hashes)]);
+        const printHash = digest([frontHash, backHash]);
+        sheets.push({
+          id,
+          stock: stock.id,
+          signature: number,
+          depth,
+          width: stock.width,
+          height: stock.height,
+          front,
+          back,
+          frontHash,
+          backHash,
+          printHash,
+        });
+        sheetIds.push(id);
+      }
+      signatures.push({ number, stock: stock.id, firstFolio, pages: pages.length, sheetIds });
+      firstFolio += pages.length;
+    }
+  }
+  // Bind reprint requests to logical addresses as well as the printable job.
+  const fingerprint = digest([
+    1,
+    job.id,
+    sheets.map((s) => [s.id, s.printHash, [...s.front, ...s.back].map((p) => p.page)]),
+  ]);
+  return {
+    version: 1,
+    jobId: job.id,
+    fingerprint,
+    trim: job.trim,
+    fit: job.fit,
+    signatures,
+    sheets,
+    contentPages,
+    blankPages: sheets.length * 4 - contentPages,
+  };
+}
