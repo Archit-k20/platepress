@@ -159,3 +159,163 @@ class Inventory {
       const issued = this.issues.get(op.issue);
       if (!issued || issued.quantity - issued.returned < op.quantity)
         throw new Error("Return exceeds issued stock: " + op.issue);
+      if (this.lots.has(op.lot)) throw new Error("Returned stock requires a new lot ID");
+      const old = this.lot(issued.lot);
+      this.lots.set(op.lot, {
+        ...old,
+        id: op.lot,
+        origin: issued.lot,
+        received: tx.at,
+        status: "quarantine",
+      });
+      issued.returned += op.quantity;
+      update(this.position(op.lot, op.bin), op.quantity);
+      return;
+    }
+    const lot = this.lot(op.lot);
+    if (op.kind === "grade") {
+      lot.status = op.status;
+      return;
+    }
+    const p = this.position(op.lot, op.bin);
+    switch (op.kind) {
+      case "move":
+        if (op.to === op.bin) throw new Error("Transfer requires distinct bins");
+        update(p, -op.quantity);
+        update(this.position(op.lot, op.to), op.quantity);
+        break;
+      case "scrap":
+        update(p, -op.quantity);
+        break;
+      case "count":
+        update(p, op.observed - p.onHand);
+        break;
+      case "reserve": {
+        this.writable(op.lot, tx.at);
+        if (op.until && op.until <= tx.at) throw new Error("Reservation already expired");
+        if (lot.expires && op.until && op.until > lot.expires)
+          throw new Error("Reservation extends beyond lot expiry");
+        const until = op.until ?? lot.expires;
+        const k = key(op.lot, op.bin, op.order);
+        const old = this.holds.get(k);
+        if (old && old.until !== until)
+          throw new Error("Existing reservation has a different deadline");
+        update(p, 0, op.quantity);
+        if (old) old.quantity += op.quantity;
+        else {
+          this.holds.set(k, {
+            lot: op.lot,
+            bin: op.bin,
+            order: op.order,
+            quantity: op.quantity,
+            until,
+          });
+          if (until) this.pushExpiry(until, k);
+        }
+        break;
+      }
+      case "release":
+      case "issue": {
+        const k = key(op.lot, op.bin, op.order);
+        const hold = this.holds.get(k);
+        if (!hold || hold.quantity < op.quantity)
+          throw new Error("Order has insufficient reserved stock: " + op.order);
+        if (op.kind === "issue") {
+          this.writable(op.lot, tx.at);
+          if (this.issues.has(op.issue)) throw new Error("Duplicate issue ID: " + op.issue);
+          this.issues.set(op.issue, {
+            id: op.issue,
+            lot: op.lot,
+            bin: op.bin,
+            order: op.order,
+            quantity: op.quantity,
+            returned: 0,
+            at: tx.at,
+          });
+        }
+        update(p, op.kind === "issue" ? -op.quantity : 0, -op.quantity);
+        hold.quantity -= op.quantity;
+        if (!hold.quantity) this.holds.delete(k);
+        break;
+      }
+    }
+  }
+  snapshot(asOf?: string): StockSnapshot {
+    if (asOf) this.advance(asOf);
+    const lots = [...this.lots.values()].sort((a, b) => byKey(a.id, b.id));
+    const balances: StockBalance[] = [...this.positions.values()]
+      .map((p) => {
+        const lot = this.lot(p.lot);
+        const free = p.onHand - p.reserved;
+        const eligible = lot.status === "released" && (!lot.expires || lot.expires > this.clock!);
+        return { ...p, stock: lot.stock, free, usable: eligible ? free : 0 };
+      })
+      .sort((a, b) => byKey(a.stock, b.stock) || byKey(a.lot, b.lot) || byKey(a.bin, b.bin));
+    const totals = new Map<string, StockSnapshot["totals"][number]>();
+    for (const p of balances) {
+      let t = totals.get(p.stock);
+      if (!t)
+        totals.set(
+          p.stock,
+          (t = { stock: p.stock, onHand: 0, reserved: 0, usable: 0, unavailable: 0 })
+        );
+      t.onHand += p.onHand;
+      t.reserved += p.reserved;
+      t.usable += p.usable;
+      t.unavailable += p.free - p.usable;
+    }
+    return {
+      asOf: this.clock,
+      transactions: this.seen.size,
+      lots,
+      balances,
+      totals: [...totals.values()],
+      holds: [...this.holds.values()].sort(
+        (a, b) => byKey(a.order, b.order) || byKey(a.lot, b.lot) || byKey(a.bin, b.bin)
+      ),
+      issues: [...this.issues.values()],
+    };
+  }
+  movements() {
+    return this.rows;
+  }
+}
+
+function replay(input: unknown, asOf: string | undefined, audit: boolean) {
+  const journal = ledger.parse(input);
+  if (asOf) instant.parse(asOf);
+  const state = new Inventory(audit);
+  for (const tx of journal.transactions) {
+    if (!asOf || tx.at <= asOf) state.apply(tx);
+  }
+  const snapshot = state.snapshot(asOf);
+  return { snapshot, movements: state.movements() };
+}
+export function inventoryAt(input: unknown, asOf?: string): StockSnapshot {
+  return replay(input, asOf, false).snapshot;
+}
+export function inventoryAudit(input: unknown, asOf?: string) {
+  return replay(input, asOf, true);
+}
+export function appendStockTransaction(input: unknown, proposal: unknown) {
+  return appendStockTransactions(input, [proposal]);
+}
+export function appendStockTransactions(input: unknown, proposals: readonly unknown[]) {
+  const journal = ledger.parse(input);
+  const state = new Inventory(false);
+  const seen = new Set<string>();
+  for (const tx of journal.transactions) {
+    state.apply(tx);
+    seen.add(tx.id);
+  }
+  for (const proposal of proposals) {
+    const tx = transaction.parse(proposal);
+    state.apply(tx);
+    if (!seen.has(tx.id)) {
+      journal.transactions.push(tx);
+      seen.add(tx.id);
+    }
+  }
+  if (journal.transactions.length > 100_000) throw new Error("Stock journal limit exceeded");
+  return journal;
+}
