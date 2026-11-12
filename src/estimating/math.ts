@@ -36,3 +36,40 @@ export interface Share {
   id: string;
   weight: number;
 }
+export function apportion(total: number, shares: readonly Share[]) {
+  if (!Number.isSafeInteger(total) || total < 0)
+    throw new Error("Expected nonnegative allocation amount");
+  if (new Set(shares.map((s) => s.id)).size !== shares.length)
+    throw new Error("Duplicate allocation recipient");
+  if (shares.some((s) => !Number.isSafeInteger(s.weight) || s.weight < 0))
+    throw new Error("Invalid allocation weight");
+  const denom = shares.reduce((n, s) => n + BigInt(s.weight), 0n);
+  if (!denom && total) throw new Error("Cannot apportion to zero weights");
+  const amounts = shares.map((s, i) => {
+    const numerator = BigInt(total) * BigInt(s.weight);
+    return {
+      id: s.id,
+      index: i,
+      value: denom ? integer(numerator / denom) : 0,
+      remainder: denom ? numerator % denom : 0n,
+    };
+  });
+  let left = total - sum(amounts.map((a) => a.value));
+  const ranked = [...amounts].sort((a, b) =>
+    a.remainder !== b.remainder
+      ? a.remainder > b.remainder
+        ? -1
+        : 1
+      : a.id < b.id
+        ? -1
+        : a.id > b.id
+          ? 1
+          : 0
+  );
+  for (const a of ranked) {
+    if (!left) break;
+    a.value++;
+    left--;
+  }
+  return amounts.map(({ id, value }) => ({ id, value }));
+}
