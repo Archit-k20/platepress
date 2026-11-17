@@ -96,3 +96,85 @@ export function planParcels(input: unknown) {
         b.copies - a.copies
     )
     .map((e) => {
+      const c = types.get(e.band.carton)!;
+      const grossGrams = c.tareGrams + e.copies * s.product.grams,
+        charge = parcelCharge(c, s.tariff, grossGrams);
+      return {
+        carton: c.id,
+        copies: e.copies,
+        packages: e.packages,
+        grossGrams,
+        chargeableGrams: charge.chargeableGrams,
+        freightEach: charge.freight,
+        materialEach: c.cost,
+        total: charge.total * e.packages,
+      };
+    });
+  const freight = lots.reduce((n, l) => n + l.packages * l.freightEach, 0),
+    material = lots.reduce((n, l) => n + l.packages * l.materialEach, 0);
+  return {
+    shipment: s.id,
+    product: s.product.id,
+    tariff: s.tariff.id,
+    currency: s.tariff.currency,
+    copies: s.copies,
+    packages: scores[s.copies].boxes,
+    freight,
+    material,
+    total: freight + material,
+    lots,
+    constraints,
+  };
+}
+const declaration = z
+  .array(
+    z.strictObject({
+      carton: z.string().min(1),
+      copies: z.number().int().min(1).max(100000),
+      packages: z.number().int().min(1).max(100000),
+    })
+  )
+  .min(1)
+  .max(100000);
+export function weighManifest(input: unknown, contents: unknown) {
+  const s = shipment.parse(input),
+    lots = declaration.parse(contents);
+  const types = new Map(s.cartons.map((c) => [c.id, { carton: c, fit: fitCarton(s.product, c) }]));
+  let copies = 0,
+    packages = 0,
+    mass = 0,
+    freight = 0,
+    material = 0;
+  const result = lots.map((l) => {
+    const item = types.get(l.carton);
+    if (!item) throw new Error("Unknown manifest carton " + l.carton);
+    if (l.copies > item.fit.capacity) throw new Error("Manifest carton exceeds physical capacity");
+    const gross = item.carton.tareGrams + l.copies * s.product.grams;
+    const c = parcelCharge(item.carton, s.tariff, gross);
+    copies += l.copies * l.packages;
+    packages += l.packages;
+    if (copies > s.copies) throw new Error("Manifest contains more copies than ordered");
+    mass += l.packages * gross;
+    freight += c.freight * l.packages;
+    material += c.material * l.packages;
+    return {
+      ...l,
+      grossGrams: gross,
+      chargeableGrams: c.chargeableGrams,
+      freightEach: c.freight,
+      materialEach: c.material,
+    };
+  });
+  return {
+    shipment: s.id,
+    currency: s.tariff.currency,
+    copies,
+    missing: s.copies - copies,
+    packages,
+    massGrams: mass,
+    freight,
+    material,
+    total: material + freight,
+    lots: result,
+  };
+}

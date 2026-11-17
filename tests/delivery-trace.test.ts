@@ -36,3 +36,55 @@ function delivery() {
     fingerprint: plan.fingerprint,
     asOf: at,
     shipment,
+    deck,
+    contents,
+    route,
+  };
+  return { plan, stock, journal, spec, tag };
+}
+it("joins a signed delivery to the original paper traveler and reconciles on retry", () => {
+  const { plan, stock, journal, spec, tag } = delivery();
+  const first = deliveryReconciliation(plan, stock, journal, spec);
+  expect(first.events).toMatchObject([
+    { packages: [tag], delivery: "signed-01", destination: "store" },
+  ]);
+  journal.events.push(...first.events);
+  expect(deliveryReconciliation(plan, stock, journal, spec)).toMatchObject({
+    matched: [tag],
+    issues: [],
+    events: [],
+  });
+});
+it("reports a physical hold or a receipt for the wrong number of books", () => {
+  const { plan, stock, journal, spec } = delivery();
+  const carton = journal.events.at(-1);
+  journal.events.push({
+    kind: "inspect",
+    id: "hold",
+    at: carton.at,
+    batch: carton.id,
+    decision: "hold",
+    reason: "wet edge",
+  });
+  const review = deliveryReconciliation(plan, stock, journal, spec);
+  expect(review.issues[0].code).toBe("held");
+  expect(review.events).toEqual([]);
+  journal.events.pop();
+  carton.picks[0].quantity = 9;
+  expect(deliveryReconciliation(plan, stock, journal, spec).issues[0].code).toBe("quantity");
+});
+it("keeps receipt proposals out of a historical replay preceding later entries", () => {
+  const { plan, stock, journal, spec } = delivery();
+  journal.events.push({
+    kind: "inspect",
+    id: "later",
+    at: "2026-02-21T12:00:00Z",
+    batch: "bound-A",
+    decision: "hold",
+    reason: "paint marks",
+  });
+  expect(deliveryReconciliation(plan, stock, journal, spec)).toMatchObject({
+    historical: true,
+    events: [],
+  });
+});

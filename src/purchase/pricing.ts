@@ -51,3 +51,49 @@ export interface RejectedOffer {
 }
 export function rangeFor(
   offer: Offer,
+  supplier: Vendor,
+  demand: Demand,
+  at: string
+): ChoiceRange | RejectedOffer {
+  if (demand.allowedVendors && !demand.allowedVendors.includes(offer.vendor))
+    return { offer: offer.id, reason: "vendor" };
+  const day = at.slice(0, 10);
+  if (offer.validThrough && offer.validThrough < day) return { offer: offer.id, reason: "expired" };
+  if (offer.validFrom && offer.validFrom > day) return { offer: offer.id, reason: "future" };
+  const arrival = deliveryDate(at, supplier, offer.leadDays);
+  if (arrival > demand.requiredOn) return { offer: offer.id, reason: "late" };
+  const first =
+    offer.orderMultiple *
+    Math.ceil(
+      Math.max(offer.minimumPacks, Math.ceil(demand.quantity / offer.packSize)) /
+        offer.orderMultiple
+    );
+  const last =
+    offer.orderMultiple *
+    Math.floor(
+      Math.min(
+        offer.availablePacks,
+        Math.floor((demand.quantity + demand.maxSurplus) / offer.packSize)
+      ) / offer.orderMultiple
+    );
+  if (last < first) return { offer: offer.id, reason: "quantity" };
+  return { offer, demand, arrival, first, last };
+}
+export function priceChoice(r: ChoiceRange, packs: number): OfferChoice {
+  const quantity = packs * r.offer.packSize;
+  const goods = goodsCost(r.offer, packs);
+  return {
+    stock: r.demand.stock,
+    offer: r.offer.id,
+    vendor: r.offer.vendor,
+    packs,
+    packSize: r.offer.packSize,
+    quantity,
+    required: r.demand.quantity,
+    surplus: quantity - r.demand.quantity,
+    arrival: r.arrival,
+    goods,
+    setup: r.offer.setup,
+    subtotal: safeAmount(goods + r.offer.setup),
+  };
+}

@@ -79,3 +79,100 @@ export function allocateStock(ledger: unknown, input: unknown) {
         if (expiry) return expiry;
       }
       return (
+        compare(left.received, right.received) ||
+        (bins ? bins.get(a.bin)! - bins.get(b.bin)! : 0) ||
+        compare(a.lot, b.lot) ||
+        compare(a.bin, b.bin)
+      );
+    };
+    candidates.sort(rank);
+    let remaining = item.quantity;
+    const picks: { lot: string; bin: string; quantity: number }[] = [];
+    for (const position of candidates) {
+      if (!remaining) break;
+      const quantity = Math.min(position.usable, remaining);
+      const pick = { lot: position.lot, bin: position.bin, quantity };
+      picks.push(pick);
+      operations.push({
+        kind: "reserve",
+        ...pick,
+        order: request.order,
+        ...(request.until ? { until: request.until } : {}),
+      });
+      position.usable -= quantity;
+      remaining -= quantity;
+    }
+    rows.push({
+      stock: item.stock,
+      requested: item.quantity,
+      reserved: item.quantity - remaining,
+      shortfall: remaining,
+      picks,
+    });
+  }
+  const complete = rows.every((r) => !r.shortfall);
+  let transaction: StockTransaction | null = null;
+  if (operations.length && (complete || request.allowPartial)) {
+    transaction = { id: request.id, at: request.at, operations };
+    appendStockTransaction(ledger, transaction);
+  }
+  return { order: request.order, asOf: request.at, complete, rows, transaction };
+}
+
+const orderSchema = z.strictObject({
+  id: stockroomId,
+  order: stockroomId,
+  at: instant,
+  until: instant.optional(),
+  copies: z.number().int().min(1).max(1_000_000),
+  selection: z.unknown().optional(),
+  strategy: z.enum(["fifo", "expiry", "fewest-picks"]).default("expiry"),
+  allowPartial: z.boolean().default(false),
+  stocks: z.array(
+    z.strictObject({
+      id: stockroomId,
+      packSize: z.number().int().min(1).max(1_000_000),
+      setup: z.number().int().min(0).max(1_000_000).default(0),
+      spoilageBps: z.number().int().min(0).max(9999).default(0),
+    })
+  ),
+});
+export function allocatePrintRun(plan: Plan, ledger: unknown, input: unknown) {
+  const spec = orderSchema.parse(input);
+  // Estimate requirements independently of stock caps; the lot allocator applies
+  // release status, expiry and existing reservations when determining availability.
+  const estimate = estimateRun(plan, {
+    copies: spec.copies,
+    selection: spec.selection,
+    stocks: spec.stocks.map((s) => ({ ...s, onHand: 0 })),
+  });
+  const allocation = allocateStock(ledger, {
+    id: spec.id,
+    order: spec.order,
+    at: spec.at,
+    until: spec.until,
+    strategy: spec.strategy,
+    allowPartial: spec.allowPartial,
+    demands: estimate.stocks.map((s) => ({ stock: s.stock, quantity: s.required })),
+  });
+  const sizes = new Map(spec.stocks.map((s) => [s.id, s.packSize]));
+  return {
+    fingerprint: plan.fingerprint,
+    copies: spec.copies,
+    forms: estimate.sheets,
+    allocation,
+    purchase: allocation.rows
+      .filter((r) => r.shortfall)
+      .map((r) => {
+        const packSize = sizes.get(r.stock)!;
+        const packs = Math.ceil(r.shortfall / packSize);
+        return {
+          stock: r.stock,
+          shortfall: r.shortfall,
+          packs,
+          packSize,
+          excess: packs * packSize - r.shortfall,
+        };
+      }),
+  };
+}

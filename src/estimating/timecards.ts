@@ -105,3 +105,119 @@ function payForEmployee(
         weekly = weekMinutes >= e.weeklyAfter;
       const dayFactor = daily ? e.dailyPayBps : 10000,
         weekFactor = weekly ? e.weeklyPayBps : 10000;
+      const factorBps = Math.max(dayFactor, weekFactor);
+      const band: PaySegment["band"] =
+        factorBps === 10000 ? "ordinary" : weekFactor >= dayFactor ? "weekly" : "daily";
+      const end = Math.min(
+        span.end,
+        (day + 1) * 1440 - offset,
+        daily ? Infinity : cursor + e.dailyAfter - dayMinutes,
+        weekly ? Infinity : cursor + e.weeklyAfter - weekMinutes
+      );
+      const minutes = end - cursor;
+      segments.push({
+        ticket: span.ticket,
+        employee: e.id,
+        start: toStamp(cursor),
+        end: toStamp(end),
+        minutes,
+        factorBps,
+        band,
+      });
+      const value = byTicket.get(span.ticket) ?? { minutes: 0, numerator: 0n };
+      value.minutes += minutes;
+      value.numerator += BigInt(minutes) * BigInt(e.hour) * BigInt(factorBps);
+      byTicket.set(span.ticket, value);
+      dayMinutes += minutes;
+      weekMinutes += minutes;
+      cursor = end;
+    }
+  }
+  const wages = [...byTicket].map(([ticket, v]) => ({
+    ticket,
+    employee: e.id,
+    minutes: v.minutes,
+    amount: integer((v.numerator + 300000n) / 600000n),
+  }));
+  return { segments, wages };
+}
+function byId<T extends { id: string }>(rows: T[], kind: string) {
+  const map = new Map(rows.map((v) => [v.id, v]));
+  if (map.size !== rows.length) throw new Error("Duplicate " + kind);
+  return map;
+}
+export function costTimecards(input: unknown) {
+  const b = timeBook.parse(input);
+  const employees = byId(b.employees, "employee"),
+    machines = byId(b.machines, "machine");
+  const unique = new Map<string, ActiveTicket>();
+  for (const t of b.tickets) {
+    const prior = unique.get(t.id);
+    if (prior) {
+      if (JSON.stringify(prior.ticket) !== JSON.stringify(t))
+        throw new Error("Conflicting time ticket " + t.id);
+      continue;
+    }
+    if (!machines.has(t.machine)) throw new Error("Unknown timecard machine " + t.machine);
+    for (const e of t.crew) if (!employees.has(e)) throw new Error("Unknown employee " + e);
+    unique.set(t.id, active(t));
+  }
+  const sorted = [...unique.values()].sort(
+    (a, b) => a.start - b.start || a.end - b.end || (a.ticket.id < b.ticket.id ? -1 : 1)
+  );
+  const machineEnd = new Map<string, number>();
+  const byEmployee = new Map<string, { start: number; end: number; ticket: string }[]>();
+  const charges: (CostLine & { order: string; ticket: string })[] = [];
+  for (const a of sorted) {
+    const t = a.ticket,
+      m = machines.get(t.machine)!;
+    if (a.start < (machineEnd.get(m.id) ?? -Infinity))
+      throw new Error("Overlapping machine occupancy: " + m.id);
+    machineEnd.set(m.id, a.end);
+    charges.push({
+      order: t.order,
+      ticket: t.id,
+      stage: t.stage,
+      resource: m.id,
+      category: "machine",
+      basis: "billed minute",
+      units: a.minutes,
+      amount: ratio(a.minutes, m.hour, 60),
+    });
+    for (const id of t.crew) {
+      const spans = byEmployee.get(id) ?? [];
+      byEmployee.set(id, spans);
+      for (const piece of a.work) spans.push({ ...piece, ticket: t.id });
+    }
+  }
+  const labor: PaySegment[] = [];
+  for (const [id, spans] of byEmployee) {
+    const { segments, wages } = payForEmployee(
+      employees.get(id)!,
+      spans,
+      b.offsetMinutes,
+      b.weekStarts
+    );
+    for (const s of segments) labor.push(s);
+    for (const w of wages) {
+      const t = unique.get(w.ticket)!.ticket;
+      charges.push({
+        order: t.order,
+        ticket: t.id,
+        stage: t.stage,
+        resource: t.machine,
+        category: "labor",
+        basis: "operator minute",
+        units: w.minutes,
+        amount: w.amount,
+      });
+    }
+  }
+  return {
+    currency: b.currency,
+    tickets: unique.size,
+    charges,
+    labor,
+    total: sum(charges.map((l) => l.amount)),
+  };
+}

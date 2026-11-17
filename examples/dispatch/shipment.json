@@ -39,3 +39,34 @@
         "height": 150000
       },
       "tareGrams": 320,
+      "maxGrossGrams": 8000,
+      "cost": 130
+    }
+  ],
+  "tariff": {
+    "id": "zone-1",
+    "currency": "USD",
+    "weightStep": 500,
+    "cubicCmPerKg": 5000,
+    "maximumSide": 900000,
+    "maximumLengthGirth": 1800000,
+    "tiers": [
+      {
+        "throughGrams": 2000,
+        "price": 300
+      },
+      {
+        "throughGrams": 3500,
+        "price": 440
+      },
+      {
+        "throughGrams": 5000,
+        "price": 700
+      },
+      {
+        "throughGrams": 8000,
+        "price": 840
+      }
+    ]
+  }
+}

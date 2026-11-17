@@ -70,3 +70,78 @@ describe("color difference and press tolerances", () => {
     "evaluates the CIEDE2000 difference between %j and %j",
     (a, b, delta) => {
       expect(colorDifference(a, b).delta).toBeCloseTo(delta, 4);
+      expect(colorDifference(b, a).delta).toBeCloseTo(delta, 4);
+    }
+  );
+  it("reports interpolated quantiles, sample spread and undefined statistics for empty samples", () => {
+    expect(distribution([2, 10, 6]).median).toBe(6);
+    expect(distribution([2, 10, 6]).standardDeviation).toBe(4);
+    expect(distribution([])).toMatchObject({ count: 0, p95: null, mean: null });
+  });
+  it("joins by stable patch ID, averages repeated readings, retains signed shifts and evaluates group gates", () => {
+    const ref = tableAt(parseMeasurementFile(twoPatches));
+    const actual = modified(ref, [
+      ["K90", "22", "1", "1", "90"],
+      ["paper white", "99", "0", "-1", "0"],
+      ["K90", "20", "1", "1", "90"],
+    ]);
+    expect(() => compareMeasurements(ref, actual)).toThrow(/Repeated/);
+    const r = compareMeasurements(ref, actual, {
+      formula: "de76",
+      repeats: "average",
+      tolerance: { maxPatch: 3, maxRepeatSpread: 1 },
+      groups: [{ name: "shadows", ids: ["K90"], tolerance: { maxAbsoluteLightness: 2.5 } }],
+    });
+    expect(r.verdict).toBe("fail");
+    expect(r.patches[1]).toMatchObject({
+      id: "K90",
+      category: "tint",
+      measuredRows: [1, 3],
+      repeatSpread: 1,
+      difference: { delta: 3, dL: 3 },
+    });
+    expect(r.summary.meanBias.dL).toBe(1.5);
+    expect(r.gates.map((x) => x.passed)).toEqual([true, true, false]);
+  });
+  it("records missing condition metadata and device contamination only when policy permits", () => {
+    const ref = tableAt(parseMeasurementFile(twoPatches));
+    ref.properties.ILLUMINANT = ["D50"];
+    const actual = { ...ref, rows: [["K90", "18", "1", "1", "93"]], properties: {} };
+    expect(() => compareMeasurements(ref, actual)).toThrow(/conditions/);
+    const p = { conditionMismatch: "record", join: "intersection" };
+    expect(() => compareMeasurements(ref, actual, p)).toThrow(/Device coordinates/);
+    const score = compareMeasurements(ref, actual, { ...p, deviceMismatch: "record" });
+    expect(score).toMatchObject({
+      verdict: "ungraded",
+      missing: ["paper white"],
+      mismatchedDevice: ["K90"],
+      conditions: [{ field: "ILLUMINANT", reference: "D50", measured: null }],
+    });
+  });
+  it("normalizes tristimulus coordinates with a declared reference white", () => {
+    const origin = tableAt(parseMeasurementFile(twoPatches));
+    const t = {
+      ...origin,
+      fields: ["SAMPLE_ID", "XYZ_Z", "XYZ_Y", "XYZ_X"],
+      rows: [["paper", "82.49", "100", "96.42"]],
+    };
+    expect(measurementChart(t).patches[0].lab).toEqual([100, 0, 0]);
+  });
+});
+it("declines absolute display XYZ when a relative normalization was not declared", () => {
+  const table = tableAt(parseMeasurementFile(twoPatches));
+  const chart = {
+    ...table,
+    identifier: "CTI3",
+    fields: ["SAMPLE_ID", "XYZ_X", "XYZ_Y", "XYZ_Z"],
+    rows: [["white", "96.42", "100", "82.49"]],
+    properties: { DEVICE_CLASS: ["DISPLAY"] },
+  };
+  expect(() => measurementChart(chart)).toThrow(/Y=100/);
+  expect(
+    measurementChart({
+      ...chart,
+      properties: { ...chart.properties, NORMALIZED_TO_Y_100: ["YES"] },
+    }).patches[0].lab[0]
+  ).toBe(100);
+});

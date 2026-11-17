@@ -35,3 +35,45 @@
       "stock": "text",
       "packSize": 100,
       "availablePacks": 20,
+      "leadDays": 1,
+      "tiers": [
+        {
+          "from": 1,
+          "perPack": 1000
+        },
+        {
+          "from": 4,
+          "perPack": 900
+        }
+      ]
+    },
+    {
+      "id": "local-text",
+      "vendor": "warehouse",
+      "stock": "text",
+      "packSize": 250,
+      "availablePacks": 3,
+      "leadDays": 0,
+      "tiers": [
+        {
+          "from": 1,
+          "perPack": 1680
+        }
+      ]
+    }
+  ],
+  "demand": [
+    {
+      "stock": "cover",
+      "quantity": 90,
+      "maxSurplus": 10,
+      "requiredOn": "2026-02-10"
+    },
+    {
+      "stock": "text",
+      "quantity": 350,
+      "maxSurplus": 150,
+      "requiredOn": "2026-02-10"
+    }
+  ]
+}

@@ -3,3 +3,6 @@
   "tolerance": { "maxPatch": 4, "maxMean": 2, "maxP95": 3 },
   "groups": [
     {"name": "substrate", "ids": ["paper"], "tolerance": {"maxPatch": 1.5}},
+    {"name": "neutral ramp", "ids": ["black", "mid-black"], "tolerance": {"maxAbsoluteLightness": 2}}
+  ]
+}
